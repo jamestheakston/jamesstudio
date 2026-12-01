@@ -504,6 +504,7 @@
         }
 
         .chat-input-area {
+            position: relative;
             padding: 16px 20px;
             border-top: 1px solid #1A1A1A/10;
             display: flex;
@@ -514,6 +515,56 @@
         .chat-input-row {
             display: flex;
             gap: 12px;
+            transition: filter 0.2s ease;
+        }
+
+        .chat-input-area.rate-limited .chat-input-row {
+            filter: blur(4px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .chat-rate-limit-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(250, 249, 246, 0.9);
+            text-align: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .chat-rate-limit-overlay.is-visible {
+            display: flex;
+        }
+
+        .chat-rate-limit-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .chat-rate-limit-countdown {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+            color: #1A1A1A;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chat-rate-limit-explanation {
+            max-width: 290px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #666;
         }
 
         .chat-input {
@@ -1063,8 +1114,8 @@
                 <!-- News Article - Intelligent Suggestions -->
                 <a href="/news/intelligent_suggestions" class="group cursor-pointer block">
                     <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
-                             alt="Intelligent Suggestions"
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80"
+                             alt="Close-up of a computer circuit board"
                              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                              loading="lazy">
                     </div>
@@ -1337,6 +1388,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                         </svg>
                     </button>
+                </div>
+                <div class="chat-rate-limit-overlay" id="chatRateLimitOverlay" role="status" aria-live="polite" aria-hidden="true">
+                    <p class="chat-rate-limit-title">Please wait</p>
+                    <p class="chat-rate-limit-countdown"><span id="chatRateLimitCountdown">0</span>s</p>
+                    <p class="chat-rate-limit-explanation">The AI service is temporarily rate-limited. Your message will be sent again automatically when the wait is over.</p>
                 </div>
                 <div class="chat-powered-by">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1755,6 +1811,8 @@
         const chatStartBtn = document.getElementById('chatStartBtn');
         const chatStartInput = document.getElementById('chatStartInput');
         const chatInputArea = document.getElementById('chatInputArea');
+        const chatRateLimitOverlay = document.getElementById('chatRateLimitOverlay');
+        const chatRateLimitCountdown = document.getElementById('chatRateLimitCountdown');
         const chatFaqItems = document.querySelectorAll('.chat-faq-item');
         const chatUnavailable = document.getElementById('chatUnavailable');
 
@@ -1823,50 +1881,84 @@
 
         // Get AI response from Cloudflare Function
         async function getAIResponse(message) {
-            // Add typing indicator
-            const typingDiv = document.createElement('div');
-            typingDiv.className = 'chat-message bot';
-            typingDiv.id = 'typingIndicator';
-            typingDiv.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
-            chatMessages.appendChild(typingDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            while (true) {
+                // Add typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'chat-message bot';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            try {
-                const response = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ message }),
-                });
+                try {
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ message }),
+                    });
 
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(errorData.error || 'Failed to get response');
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to get response');
+                    }
+
+                    const data = await response.json();
+                    removeTypingIndicator();
+                    addMessage(data.response, 'bot');
+                    return;
+                } catch (error) {
+                    console.error('Error getting AI response:', error);
+                    removeTypingIndicator();
+
+                    const waitSeconds = getRateLimitWaitSeconds(error.message);
+                    if (waitSeconds !== null) {
+                        await waitForRateLimit(waitSeconds);
+                        continue;
+                    }
+
+                    addMessage(`Sorry, I encountered an error: ${error.message}. Please try again or email us at hello@jamesstudio.uk`, 'bot');
+                    return;
                 }
-
-                const data = await response.json();
-
-                // Remove typing indicator
-                const typingIndicator = document.getElementById('typingIndicator');
-                if (typingIndicator) {
-                    typingIndicator.remove();
-                }
-
-                // Add bot response
-                addMessage(data.response, 'bot');
-            } catch (error) {
-                console.error('Error getting AI response:', error);
-
-                // Remove typing indicator
-                const typingIndicator = document.getElementById('typingIndicator');
-                if (typingIndicator) {
-                    typingIndicator.remove();
-                }
-
-                // Add error message with details
-                addMessage(`Sorry, I encountered an error: ${error.message}. Please try again or email us at hello@jamesstudio.uk`, 'bot');
             }
+        }
+
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function getRateLimitWaitSeconds(errorMessage) {
+            const match = errorMessage.match(/please\s+try\s+again\s+in\s+([\d.]+)\s*s(?:ec(?:ond)?s?)?\b/i);
+            if (!match) return null;
+
+            const seconds = Number(match[1]);
+            return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+        }
+
+        async function waitForRateLimit(seconds) {
+            const chatInput = document.getElementById('chatInput');
+            chatInputArea.classList.add('rate-limited');
+            chatRateLimitOverlay.classList.add('is-visible');
+            chatRateLimitOverlay.setAttribute('aria-hidden', 'false');
+            chatInput.disabled = true;
+            chatSendBtn.disabled = true;
+
+            const retryAt = Date.now() + seconds * 1000;
+            while (Date.now() < retryAt) {
+                chatRateLimitCountdown.textContent = Math.ceil((retryAt - Date.now()) / 1000);
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+
+            chatRateLimitCountdown.textContent = '0';
+            chatRateLimitOverlay.classList.remove('is-visible');
+            chatRateLimitOverlay.setAttribute('aria-hidden', 'true');
+            chatInputArea.classList.remove('rate-limited');
+            chatInput.disabled = false;
+            chatSendBtn.disabled = chatInput.value.trim() === '';
         }
 
         chatStartBtn.addEventListener('click', () => {
