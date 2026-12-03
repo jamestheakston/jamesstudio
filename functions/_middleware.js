@@ -3,7 +3,7 @@ export async function onRequest(context) {
   const url = new URL(request.url);
 
   // Toggle maintenance mode here
-  const MAINTENANCE_MODE = true;
+  const MAINTENANCE_MODE = false;
 
   // Allow favicon requests even during maintenance
   if (url.pathname.includes('favicon')) {
