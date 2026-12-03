@@ -201,6 +201,18 @@ Analyze the path "${currentPath}" and suggest up to 3 MOST RELEVANT pages from t
                             return;
                         }
                     }
+                } else {
+                    // Check for rate limit error
+                    const errorText = await response.text();
+                    if (errorText.includes('rate_limit_exceeded')) {
+                        // Extract wait time from error message
+                        const secondsMatch = errorText.match(/Please try again in ([\d.]+)s/);
+                        if (secondsMatch) {
+                            const waitSeconds = parseFloat(secondsMatch[1]);
+                            await handleRateLimit(waitSeconds, suggestionsDiv);
+                            return;
+                        }
+                    }
                 }
                 
                 // Fallback to algorithmic suggestions if AI fails or returns error
@@ -236,6 +248,32 @@ Analyze the path "${currentPath}" and suggest up to 3 MOST RELEVANT pages from t
                     `;
                 }
             }
+        }
+
+        // Handle rate limit by showing countdown and retrying
+        async function handleRateLimit(seconds, suggestionsDiv) {
+            suggestionsDiv.innerHTML = `
+                <div class="text-center space-y-4 backdrop-blur-sm bg-black/30 rounded-2xl p-8 max-w-md mx-auto">
+                    <p class="text-white/90">Please wait</p>
+                    <p class="text-6xl font-bold text-white" id="countdown">${Math.ceil(seconds)}</p>
+                    <p class="text-xs text-white/60">Rate limit reached. Retrying automatically...</p>
+                </div>
+            `;
+
+            const countdownElement = document.getElementById('countdown');
+            let remaining = Math.ceil(seconds);
+
+            const countdownInterval = setInterval(() => {
+                remaining--;
+                if (countdownElement) {
+                    countdownElement.textContent = remaining;
+                }
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    // Retry the request
+                    getAISuggestions();
+                }
+            }, 1000);
         }
 
         // Call AI suggestions on page load
