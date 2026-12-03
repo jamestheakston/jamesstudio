@@ -81,6 +81,7 @@
                 <div class="flex gap-8">
                     <button id="tabSite" class="tab-btn pb-3 text-sm font-semibold tracking-wider text-[#1A1A1A]" onclick="switchTab('site')">This Site</button>
                     <button id="tabClient" class="tab-btn pb-3 text-sm font-semibold tracking-wider text-neutral-400 hover:text-[#1A1A1A]" onclick="switchTab('client')">Client Portal</button>
+                    <button id="tabStudent" class="tab-btn pb-3 text-sm font-semibold tracking-wider text-neutral-400 hover:text-[#1A1A1A]" onclick="switchTab('student')">Student</button>
                 </div>
                 <div id="tabIndicator" class="tab-indicator"></div>
             </div>
@@ -135,6 +136,87 @@
 
                 <h2 class="text-2xl font-bold mt-8 mb-4">11. Contact</h2>
                 <p>For questions about these Terms of Service, please contact us at <a href="mailto:legal@jamesstudio.uk" class="underline hover:text-black">legal@jamesstudio.uk</a> for legal concerns, or through our contact form.</p>
+                <p class="mt-4">If you are unsatisfied with our response to your concerns, you have the right to lodge a complaint with the Information Commissioner's Office (ICO), the UK's supervisory authority for data protection. You can contact the ICO at:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Website:</strong> <a href="https://ico.org.uk" class="underline hover:text-black">https://ico.org.uk</a></li>
+                    <li><strong>Email:</strong> casework@ico.org.uk</li>
+                    <li><strong>Phone:</strong> 0303 123 1113</li>
+                    <li><strong>Address:</strong> Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF</li>
+                </ul>
+            </div>
+
+            <div id="contentStudent" class="tab-content hidden prose prose-neutral max-w-none space-y-6">
+                <div class="flex justify-end mb-4">
+                    <button onclick="copyLink()" class="flex items-center gap-2 bg-[#FAF9F6] border border-[#1A1A1A]/10 px-4 py-2 rounded-lg text-sm font-medium hover:border-[#1A1A1A] transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+                <p>By accessing or using James Studio's student services, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access our student services.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">Service Provider</h2>
+                <p><strong>Service Provider:</strong> Pillar Group</p>
+                <p><strong>Contact Email:</strong> <a href="mailto:legal@jamesstudio.uk" class="underline hover:text-black">legal@jamesstudio.uk</a></p>
+                <p><strong>Website:</strong> <a href="https://jamesstudio.uk/pillargroup" class="underline hover:text-black">https://jamesstudio.uk/pillargroup</a></p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">1. Student Services</h2>
+                <p>James Studio provides discounted web development services to verified students. Student pricing is available to individuals who are currently enrolled in a university, college, or school and can provide proof of their student status through our verification process.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">2. Student Verification</h2>
+                <p>To access student pricing, you must verify your student status through our verification service (verify.jamesstudio.uk). By signing up for a student account, you consent to this verification process.</p>
+                <p class="mt-4"><strong>Verification Requirements:</strong> You must provide accurate information about your educational institution and enrollment status. False or misleading information may result in loss of access to student pricing.</p>
+                <p class="mt-4"><strong>Verification Renewal:</strong> Your student status may be periodically verified. If your enrollment status changes, you must notify us, and your access to student pricing may be revoked.</p>
+                <p class="mt-4"><strong>Verification Service Privacy:</strong> For detailed information about how our verification service processes your data, please visit <a href="https://verify.jamesstudio.uk/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">verify.jamesstudio.uk/privacy</a>.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">3. Student Pricing</h2>
+                <p>Student pricing offers a discount (typically 15-30%) off standard rates. The exact discount may vary based on project scope and complexity. Student pricing is non-transferable and applies only to projects directly related to your academic work or personal projects.</p>
+                <p class="mt-4"><strong>Eligible Projects:</strong> Student pricing applies to personal websites, portfolios, student organisation sites, and educational projects. Commercial projects or projects for third parties may not qualify for student pricing.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">4. Payment Terms</h2>
+                <p>For services requiring payment, we use Stripe for secure payment processing. By providing payment information, you represent that you are authorized to use the payment method and that the information is accurate.</p>
+                <p class="mt-4">Prices are quoted in GBP and are subject to change. Payment is required before work begins unless otherwise agreed in writing.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">5. Refund Policy</h2>
+                <p>Refunds are considered on a case-by-case basis. If you wish to request a refund, please contact us at hello@jamesstudio.uk within 14 days of payment. Refunds may be issued if work has not yet commenced or for exceptional circumstances.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">6. Student Responsibilities</h2>
+                <p>You agree to:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Provide accurate information about your student status</li>
+                    <li>Notify us if your enrollment status changes</li>
+                    <li>Provide accurate information, timely feedback, and necessary assets (images, content, access credentials) required to complete the project</li>
+                    <li>Use student pricing only for eligible projects</li>
+                </ul>
+                <p>Delays caused by failure to provide these may extend project timelines.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">7. Intellectual Property</h2>
+                <p>All work produced by James Studio remains our intellectual property until full payment is received. Upon full payment, rights are transferred to you according to our agreement. We retain the right to display work in our portfolio unless otherwise agreed.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">8. Limitation of Liability</h2>
+                <p>James Studio shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our services. Our total liability is limited to the amount paid for the specific service.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">9. Privacy and Data Protection</h2>
+                <p>Your use of our student services is also governed by our Privacy Policy, which can be found at <a href="/privacy.html?type=student" class="underline hover:text-black">jamesstudio.uk/privacy.html?type=student</a>. Our Privacy Policy explains how we collect, use, and protect your personal data in compliance with the UK General Data Protection Regulation (GDPR).</p>
+                <p class="mt-4">By using our student services, you consent to the collection and processing of your personal data as described in our Privacy Policy. You have the right to access, correct, or delete your personal data at any time by contacting us at <a href="mailto:legal@jamesstudio.uk" class="underline hover:text-black">legal@jamesstudio.uk</a>.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">10. Termination</h2>
+                <p>We reserve the right to terminate or suspend your access to student pricing at any time, with or without cause, with or without notice. This may occur if:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Your student status cannot be verified</li>
+                    <li>You provide false or misleading information</li>
+                    <li>Your enrollment status changes and you are no longer a student</li>
+                    <li>You violate these terms or our policies</li>
+                </ul>
+                <p class="mt-4">Upon termination, your right to use student pricing immediately ceases.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">11. Governing Law</h2>
+                <p>These terms are governed by the laws of England and Wales. Any disputes shall be resolved in the courts of England and Wales.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">12. Changes to These Terms</h2>
+                <p>We may update these Terms of Service from time to time. We will notify you of any material changes by posting the new terms on our website and updating the "Last Updated" date. Your continued use of our student services after such changes constitutes your acceptance of the new terms.</p>
+
+                <h2 class="text-2xl font-bold mt-8 mb-4">13. Contact</h2>
+                <p>For questions about these Terms of Service regarding student services, please contact us at <a href="mailto:legal@jamesstudio.uk" class="underline hover:text-black">legal@jamesstudio.uk</a> for legal concerns, or through our contact form.</p>
                 <p class="mt-4">If you are unsatisfied with our response to your concerns, you have the right to lodge a complaint with the Information Commissioner's Office (ICO), the UK's supervisory authority for data protection. You can contact the ICO at:</p>
                 <ul class="list-disc pl-6 space-y-2">
                     <li><strong>Website:</strong> <a href="https://ico.org.uk" class="underline hover:text-black">https://ico.org.uk</a></li>
@@ -286,12 +368,18 @@
     </div>
 
     <script>
+        // Track current tab
+        let currentTab = 'site';
+
         // Tab switching
         function switchTab(tab) {
+            currentTab = tab;
             const tabSite = document.getElementById('tabSite');
             const tabClient = document.getElementById('tabClient');
+            const tabStudent = document.getElementById('tabStudent');
             const contentSite = document.getElementById('contentSite');
             const contentClient = document.getElementById('contentClient');
+            const contentStudent = document.getElementById('contentStudent');
             const indicator = document.getElementById('tabIndicator');
 
             if (tab === 'site') {
@@ -299,33 +387,79 @@
                 tabSite.classList.add('text-[#1A1A1A]');
                 tabClient.classList.remove('text-[#1A1A1A]');
                 tabClient.classList.add('text-neutral-400');
+                tabStudent.classList.remove('text-[#1A1A1A]');
+                tabStudent.classList.add('text-neutral-400');
                 contentSite.classList.remove('hidden');
                 contentClient.classList.add('hidden');
+                contentStudent.classList.add('hidden');
                 indicator.style.left = '0';
                 indicator.style.width = tabSite.offsetWidth + 'px';
-            } else {
+            } else if (tab === 'client') {
                 tabClient.classList.remove('text-neutral-400');
                 tabClient.classList.add('text-[#1A1A1A]');
                 tabSite.classList.remove('text-[#1A1A1A]');
                 tabSite.classList.add('text-neutral-400');
+                tabStudent.classList.remove('text-[#1A1A1A]');
+                tabStudent.classList.add('text-neutral-400');
                 contentClient.classList.remove('hidden');
                 contentSite.classList.add('hidden');
-                indicator.style.left = tabSite.offsetWidth + 'px';
+                contentStudent.classList.add('hidden');
+                indicator.style.left = tabClient.offsetLeft + 'px';
                 indicator.style.width = tabClient.offsetWidth + 'px';
+            } else if (tab === 'student') {
+                tabStudent.classList.remove('text-neutral-400');
+                tabStudent.classList.add('text-[#1A1A1A]');
+                tabSite.classList.remove('text-[#1A1A1A]');
+                tabSite.classList.add('text-neutral-400');
+                tabClient.classList.remove('text-[#1A1A1A]');
+                tabClient.classList.add('text-neutral-400');
+                contentStudent.classList.remove('hidden');
+                contentSite.classList.add('hidden');
+                contentClient.classList.add('hidden');
+                indicator.style.left = tabStudent.offsetLeft + 'px';
+                indicator.style.width = tabStudent.offsetWidth + 'px';
             }
+
+            // Update URL without reloading
+            const url = new URL(window.location);
+            url.searchParams.set('type', tab === 'site' ? 'site' : tab === 'client' ? 'clientportal' : 'student');
+            window.history.replaceState({}, '', url);
         }
 
-        // Initialize tab indicator
+        // Initialize tab indicator and handle URL params
         document.addEventListener('DOMContentLoaded', () => {
             const tabSite = document.getElementById('tabSite');
+            const tabClient = document.getElementById('tabClient');
+            const tabStudent = document.getElementById('tabStudent');
             const indicator = document.getElementById('tabIndicator');
-            indicator.style.width = tabSite.offsetWidth + 'px';
+            const contentSite = document.getElementById('contentSite');
+            const contentClient = document.getElementById('contentClient');
+            const contentStudent = document.getElementById('contentStudent');
+
+            // Handle URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+
+            if (type === 'clientportal') {
+                switchTab('client');
+            } else if (type === 'student') {
+                switchTab('student');
+            } else {
+                indicator.style.width = tabSite.offsetWidth + 'px';
+            }
         });
 
         // Copy link
         function copyLink() {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Link copied to clipboard!');
+            const url = new URL(window.location);
+            url.searchParams.set('type', currentTab === 'site' ? 'site' : currentTab === 'client' ? 'clientportal' : 'student');
+            const link = url.toString();
+
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Link copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy link:', err);
+            });
         }
 
         // Email modal

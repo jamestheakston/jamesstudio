@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — James Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="752">
+    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --surface: #FFFFFF;
+            --ink: #1A1A1A;
+            --soft: #6B7280;
+            --line: #E5E7EB;
+            --brand: #1A1A1A;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+        }
+        h1, h2, h3, .geometric-font {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+        }
+
+        .auth-container {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .auth-image {
+            aspect-ratio: auto;
+            background: var(--surface);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .auth-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-credit {
+            position: absolute;
+            bottom: 12px;
+            left: 22px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            z-index: 10;
+        }
+        .image-credit a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: underline;
+        }
+        .image-credit a:hover {
+            color: #fff;
+        }
+
+        .auth-form {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 40px 36px 32px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--soft);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.98rem;
+            background: var(--surface);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .form-input:focus {
+            border-color: var(--brand);
+            outline: 3px solid var(--brand);
+            outline-offset: 3px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            border: none;
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .btn:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #FAF9F6;
+        }
+        .btn-primary:hover {
+            background: #2d2d2d;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .auth-footer {
+            margin-top: 16px;
+            text-align: center;
+            color: var(--soft);
+            font-size: 0.9rem;
+        }
+        .auth-footer a {
+            color: var(--brand);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 2px;
+        }
+
+        @media (max-width: 780px) {
+            main { padding: 24px; }
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+            .auth-image {
+                display: none;
+            }
+            .auth-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
+        </a>
+        <a href="/student" class="text-sm text-neutral-600 hover:text-black transition-colors">← Back to Student</a>
+    </nav>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80"
+                     alt="Students working together" width="800" height="1000">
+                <div class="image-credit">
+                    Photo by <a href="https://unsplash.com/@wocintechchat?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">wocintechchat</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Unsplash</a>
+                </div>
+            </div>
+            <div class="auth-form">
+                <div class="card">
+                    <div class="page-header">
+                        <p class="text-xs uppercase font-bold tracking-widest text-neutral-400 mb-4">Student Account</p>
+                        <h1 class="page-title">Create your account</h1>
+                        <p class="page-subtitle">Sign up to access student pricing and start building your project.</p>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Blurred overlay -->
+                        <div class="absolute -inset-4 bg-[#FAF9F6]/80 backdrop-blur-sm z-10 flex items-center justify-center rounded-xl">
+                            <div class="text-center space-y-4 px-8">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-neutral-200 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <h2 class="text-lg font-bold leading-tight">We're still working<br/>on this feature</h2>
+                                <p class="text-sm text-neutral-600 leading-snug">Student account creation<br/>will be available soon.</p>
+                                <p class="text-xs text-neutral-500 leading-snug">For more info, see <a href="https://verify.jamesstudio.uk/privacy" target="_blank" rel="noopener noreferrer" class="hover:underline">verify.jamesstudio.uk/privacy</a></p>
+                                <a href="/student" class="text-sm text-[#1A1A1A] font-semibold hover:underline">Back to Student page</a>
+                            </div>
+                        </div>
+
+                        <!-- Form content (blurred behind) -->
+                        <form id="signupForm" class="space-y-6 opacity-50 pointer-events-none">
+                            <!-- Progress Steps -->
+                            <div class="flex items-center justify-center gap-2 mb-8">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-[#1A1A1A] text-[#FAF9F6] flex items-center justify-center text-sm font-bold" id="step1Indicator">1</div>
+                                    <div class="w-16 h-1 bg-[#1A1A1A] rounded-full" id="progress1"></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-[#E5E7EB] text-[#6B7280] flex items-center justify-center text-sm font-bold" id="step2Indicator">2</div>
+                                    <div class="w-16 h-1 bg-[#E5E7EB] rounded-full" id="progress2"></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-[#E5E7EB] text-[#6B7280] flex items-center justify-center text-sm font-bold" id="step3Indicator">3</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 1: Personal Info -->
+                            <div id="step1" class="step-content">
+                                <p class="text-sm font-semibold text-neutral-600 mb-4">Step 1 of 3: Personal Information</p>
+                                <div class="form-group">
+                                    <label class="form-label" for="fullName">Full name</label>
+                                    <input type="text" id="fullName" required 
+                                           class="form-input"
+                                           placeholder="Your name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" id="email" required 
+                                           class="form-input"
+                                           placeholder="you@example.com">
+                                </div>
+
+                                <button type="button" 
+                                        onclick="nextStep(2)"
+                                        class="btn btn-primary btn-full">
+                                    Continue
+                                </button>
+                            </div>
+
+                            <!-- Step 2: Account Details -->
+                            <div id="step2" class="step-content hidden">
+                                <p class="text-sm font-semibold text-neutral-600 mb-4">Step 2 of 3: Account Details</p>
+                                <div class="form-group">
+                                    <label class="form-label" for="password">Password</label>
+                                    <input type="password" id="password" required 
+                                           class="form-input"
+                                           placeholder="•••••••••••">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="school">School/University</label>
+                                    <input type="text" id="school" required 
+                                           class="form-input"
+                                           placeholder="Your institution name">
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <button type="button" 
+                                            onclick="prevStep(1)"
+                                            class="btn btn-secondary" style="flex: 1;">
+                                        Back
+                                    </button>
+                                    <button type="button" 
+                                            onclick="nextStep(3)"
+                                            class="btn btn-primary" style="flex: 1;">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Review -->
+                            <div id="step3" class="step-content hidden">
+                                <p class="text-sm font-semibold text-neutral-600 mb-4">Step 3 of 3: Review</p>
+                                <div class="bg-neutral-50 rounded-xl p-6 space-y-4 mb-6">
+                                    <div>
+                                        <p class="text-xs text-neutral-500 mb-1">Full name</p>
+                                        <p class="font-semibold" id="reviewName">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-neutral-500 mb-1">Email</p>
+                                        <p class="font-semibold" id="reviewEmail">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-neutral-500 mb-1">School/University</p>
+                                        <p class="font-semibold" id="reviewSchool">-</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <button type="button" 
+                                            onclick="prevStep(2)"
+                                            class="btn btn-secondary" style="flex: 1;">
+                                        Back
+                                    </button>
+                                    <button type="submit" 
+                                            class="btn btn-primary" style="flex: 1;">
+                                        Create account
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="auth-footer">
+                        Already have an account? <a href="#">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentStep = 1;
+
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (currentStep === 1) {
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                
+                if (!fullName || !email) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+            }
+            
+            if (currentStep === 2) {
+                const password = document.getElementById('password').value;
+                const school = document.getElementById('school').value.trim();
+                
+                if (!password || !school) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    alert('Password must be at least 8 characters');
+                    return;
+                }
+                
+                // Populate review section
+                document.getElementById('reviewName').textContent = document.getElementById('fullName').value;
+                document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+                document.getElementById('reviewSchool').textContent = document.getElementById('school').value;
+            }
+
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            // Show next step
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            // Update progress indicators
+            updateProgressIndicators(step);
+            
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            // Show previous step
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            // Update progress indicators
+            updateProgressIndicators(step);
+            
+            currentStep = step;
+        }
+
+        function updateProgressIndicators(step) {
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                const progress = document.getElementById(`progress${i}`);
+                
+                if (i < step) {
+                    // Completed steps
+                    indicator.classList.remove('bg-[#E5E7EB]', 'text-[#6B7280]');
+                    indicator.classList.add('bg-[#1A1A1A]', 'text-[#FAF9F6]');
+                    if (progress) {
+                        progress.classList.remove('bg-[#E5E7EB]');
+                        progress.classList.add('bg-[#1A1A1A]');
+                    }
+                } else if (i === step) {
+                    // Current step
+                    indicator.classList.remove('bg-[#E5E7EB]', 'text-[#6B7280]');
+                    indicator.classList.add('bg-[#1A1A1A]', 'text-[#FAF9F6]');
+                    if (progress) {
+                        progress.classList.remove('bg-[#E5E7EB]');
+                        progress.classList.add('bg-[#1A1A1A]');
+                    }
+                } else {
+                    // Future steps
+                    indicator.classList.remove('bg-[#1A1A1A]', 'text-[#FAF9F6]');
+                    indicator.classList.add('bg-[#E5E7EB]', 'text-[#6B7280]');
+                    if (progress) {
+                        progress.classList.remove('bg-[#1A1A1A]');
+                        progress.classList.add('bg-[#E5E7EB]');
+                    }
+                }
+            }
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Handle form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the actual form submission
+            alert('Account created successfully! Redirecting to verification...');
+            // window.location.href = '/student/verify.html';
+        });
+    </script>
+</body>
+</html>
