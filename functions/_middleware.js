@@ -1,5 +1,6 @@
 export async function onRequest(context) {
-  const { request, url } = context;
+  const { request } = context;
+  const url = new URL(request.url);
 
   // Toggle maintenance mode here
   const MAINTENANCE_MODE = false;
