@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — James Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="752">
+    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --surface: #FFFFFF;
+            --ink: #1A1A1A;
+            --soft: #6B7280;
+            --line: #E5E7EB;
+            --brand: #1A1A1A;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .geometric-font {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2d2d2d 100%);
+            color: #FAF9F6;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            border: none;
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .btn:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #FAF9F6;
+        }
+        .btn-primary:hover {
+            background: #2d2d2d;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+        .btn-secondary:hover {
+            background: var(--bg);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(250, 249, 246, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--line);
+            border-top-color: var(--brand);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <span id="userEmail" class="text-sm text-neutral-600 hidden md:block"></span>
+            <button onclick="logout()" class="text-sm font-medium text-neutral-600 hover:text-black transition-colors">Sign out</button>
+        </div>
+    </nav>
+
+    <main class="p-6 md:p-12 max-w-4xl mx-auto">
+        <!-- Welcome Section -->
+        <div class="mb-12">
+            <p class="text-xs uppercase font-bold tracking-widest text-neutral-400 mb-2">Student Dashboard</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Welcome, Student!</h1>
+            <p class="text-lg text-neutral-600 leading-relaxed">Access exclusive student pricing and build your project at a discounted rate.</p>
+        </div>
+
+        <!-- Student Pricing Card -->
+        <div class="pricing-card rounded-2xl p-8 md:p-12 mb-12">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Student Pricing</h2>
+                    <p class="text-white/80 text-lg mb-6">Get 15-30% off on all James Studio services as a student.</p>
+                    <ul class="space-y-3 text-white/90">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Discounted website development</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Flexible payment options</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Full project ownership</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-5xl md:text-6xl font-bold mb-2">15-30%</div>
+                    <p class="text-white/80 text-lg">off regular pricing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Get Started Section -->
+        <div class="card mb-12">
+            <h2 class="text-2xl font-bold mb-6">Ready to start your project?</h2>
+            <p class="text-neutral-600 mb-8">Contact us to get a quote for your project with your student discount applied.</p>
+            <a href="/#contact" class="btn btn-primary inline-block">Get a Quote</a>
+        </div>
+
+        <!-- Account Information -->
+        <div class="card">
+            <h2 class="text-2xl font-bold mb-6">Account Information</h2>
+            <div class="space-y-4">
+                <div>
+                    <p class="text-sm text-neutral-500 mb-1">Email</p>
+                    <p id="accountEmail" class="font-medium">Loading...</p>
+                </div>
+                <div>
+                    <p class="text-sm text-neutral-500 mb-1">Account Type</p>
+                    <p class="font-medium">Student</p>
+                </div>
+                <div>
+                    <p class="text-sm text-neutral-500 mb-1">Verification Status</p>
+                    <p class="font-medium flex items-center gap-2">
+                        <span class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">
+                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            Verified
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-8 border-t border-[#1A1A1A]/10 text-center">
+            <p class="text-sm text-neutral-500">
+                &copy; <span id="year"></span> James Studio. All rights reserved.
+            </p>
+            <div class="mt-4 flex justify-center gap-6 text-sm text-neutral-500">
+                <a href="/privacy.html?type=student" class="hover:text-black transition-colors">Privacy Policy</a>
+                <a href="/terms.html?type=student" class="hover:text-black transition-colors">Terms of Service</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const SUPABASE_URL = 'https://pkqkqijmohbvfxxnzhyy.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Raqakv5Z4U8Wr7zmzIvLDA_TsnBSFyS';
+        
+        const SupabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Check user role from Supabase Auth metadata
+        async function checkUserRole(user) {
+            try {
+                const { data: { user: userData }, error } = await SupabaseClient.auth.getUser();
+                if (error) throw error;
+
+                // Check both user_metadata and app_metadata (for OAuth users)
+                const userRole = userData?.user_metadata?.role || userData?.app_metadata?.role;
+
+                if (userRole !== 'student') {
+                    console.error('User does not have student role:', userRole);
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                console.error('Error checking user role:', error);
+                return false;
+            }
+        }
+
+        async function logout() {
+            try {
+                await SupabaseClient.auth.signOut();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+            window.location.href = '/student/signin';
+        }
+
+        async function initDashboard() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            try {
+                const { data: { session } } = await SupabaseClient.auth.getSession();
+                
+                if (!session) {
+                    window.location.href = '/student/signin';
+                    return;
+                }
+
+                // Check user role
+                const hasStudentRole = await checkUserRole(session.user);
+                
+                if (!hasStudentRole) {
+                    await SupabaseClient.auth.signOut();
+                    alert('You don\'t have permission to access the student portal');
+                    window.location.href = '/student/signin';
+                    return;
+                }
+
+                // Update UI
+                document.getElementById('userEmail').textContent = session.user.email;
+                document.getElementById('accountEmail').textContent = session.user.email;
+                document.getElementById('year').textContent = new Date().getFullYear();
+
+                // Hide loading overlay
+                loadingOverlay.style.display = 'none';
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+                loadingOverlay.style.display = 'none';
+                alert('Error loading dashboard. Please try again.');
+            }
+        }
+
+        // Initialize
+        initDashboard();
+    </script>
+</body>
+</html>

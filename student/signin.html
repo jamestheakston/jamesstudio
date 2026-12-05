@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — James Studio Students</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="752">
+    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --surface: #FFFFFF;
+            --ink: #1A1A1A;
+            --soft: #6B7280;
+            --line: #E5E7EB;
+            --brand: #1A1A1A;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+        }
+        h1, h2, h3, .geometric-font {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+        }
+
+        .auth-container {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .auth-image {
+            aspect-ratio: auto;
+            background: var(--surface);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .auth-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-credit {
+            position: absolute;
+            bottom: 12px;
+            left: 22px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            z-index: 10;
+        }
+        .image-credit a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: underline;
+        }
+        .image-credit a:hover {
+            color: #fff;
+        }
+
+        .auth-form {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 40px 36px 32px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--soft);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.98rem;
+            background: var(--surface);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .form-input:focus {
+            border-color: var(--brand);
+            outline: 3px solid var(--brand);
+            outline-offset: 3px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            border: none;
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .btn:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #FAF9F6;
+        }
+        .btn-primary:hover {
+            background: #2d2d2d;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .auth-footer {
+            margin-top: 16px;
+            text-align: center;
+            color: var(--soft);
+            font-size: 0.9rem;
+        }
+        .auth-footer a {
+            color: var(--brand);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 2px;
+        }
+
+        .error-message {
+            background: #FEF2F2;
+            color: #DC2626;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        @media (max-width: 780px) {
+            main { padding: 24px; }
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+            .auth-image {
+                display: none;
+            }
+            .auth-form {
+                padding: 24px;
+            }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
+        </a>
+        <a href="/student" class="text-sm text-neutral-600 hover:text-black transition-colors">← Back to Student</a>
+    </nav>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80"
+                     alt="Students working together" width="800" height="1000">
+                <div class="image-credit">
+                    Photo by <a href="https://unsplash.com/@wocintechchat?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">wocintechchat</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Unsplash</a>
+                </div>
+            </div>
+            <div class="auth-form">
+                <div class="card">
+                    <div class="page-header">
+                        <p class="text-xs uppercase font-bold tracking-widest text-neutral-400 mb-4">Student Account</p>
+                        <h1 class="page-title">Sign in</h1>
+                        <p class="page-subtitle">Welcome back! Sign in to access your student dashboard.</p>
+                    </div>
+
+                    <div id="error-message" class="error-message"></div>
+
+                    <form id="signinForm" class="space-y-6">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" id="email" required 
+                                   class="form-input"
+                                   placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <input type="password" id="password" required 
+                                   class="form-input"
+                                   placeholder="•••••••••••">
+                        </div>
+
+                        <button type="submit" id="signinBtn" class="btn btn-primary btn-full">
+                            Sign in
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Don't have an account? <a href="/student/signup">Create account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const SUPABASE_URL = 'https://pkqkqijmohbvfxxnzhyy.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Raqakv5Z4U8Wr7zmzIvLDA_TsnBSFyS';
+        
+        const SupabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Check user role from Supabase Auth metadata
+        async function checkUserRole(user) {
+            try {
+                const { data: { user: userData }, error } = await SupabaseClient.auth.getUser();
+                if (error) throw error;
+
+                // Check both user_metadata and app_metadata (for OAuth users)
+                const userRole = userData?.user_metadata?.role || userData?.app_metadata?.role;
+
+                if (userRole !== 'student') {
+                    console.error('User does not have student role:', userRole);
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                console.error('Error checking user role:', error);
+                return false;
+            }
+        }
+
+        document.getElementById('signinForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const signinBtn = document.getElementById('signinBtn');
+            const errorMessage = document.getElementById('error-message');
+
+            signinBtn.disabled = true;
+            signinBtn.textContent = 'Signing in...';
+            errorMessage.style.display = 'none';
+
+            try {
+                const { data, error } = await SupabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (error) throw error;
+
+                // Check user role before granting access
+                const hasStudentRole = await checkUserRole(data.user);
+
+                if (!hasStudentRole) {
+                    // User doesn't have student role, sign them out
+                    await SupabaseClient.auth.signOut();
+                    errorMessage.textContent = 'You don\'t have permission to access the student portal. Please sign up for a student account.';
+                    errorMessage.style.display = 'block';
+                    signinBtn.disabled = false;
+                    signinBtn.textContent = 'Sign in';
+                    return;
+                }
+
+                // Redirect to /app.html
+                window.location.href = '/app.html';
+            } catch (error) {
+                console.error('Sign in error:', error);
+                errorMessage.textContent = error.message || 'Failed to sign in. Please try again.';
+                errorMessage.style.display = 'block';
+                signinBtn.disabled = false;
+                signinBtn.textContent = 'Sign in';
+            }
+        });
+
+        // Check for existing session on page load
+        async function checkSession() {
+            const { data: { session } } = await SupabaseClient.auth.getSession();
+            if (session) {
+                // Check user role before redirecting
+                const hasStudentRole = await checkUserRole(session.user);
+                if (hasStudentRole) {
+                    window.location.href = '/app.html';
+                } else {
+                    // User doesn't have student role, sign them out
+                    await SupabaseClient.auth.signOut();
+                }
+            }
+        }
+
+        // Initialize
+        checkSession();
+    </script>
+</body>
+</html>
