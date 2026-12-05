@@ -187,6 +187,16 @@
                     .insert({ email, unsubscribe_token: token });
 
                 if (insertError) {
+                    // Check if it's a duplicate key error (email already registered)
+                    if (insertError.code === '23505' || insertError.message.includes('duplicate key')) {
+                        securityMessage.textContent = '✓ You are already signed up for security alerts';
+                        securityMessage.classList.remove('hidden');
+                        securityMessage.style.color = '#22c55e';
+                        securityEmail.value = '';
+                        securitySubmit.disabled = false;
+                        securitySubmit.textContent = 'Subscribe';
+                        return;
+                    }
                     throw new Error('Failed to add email to database');
                 }
 
