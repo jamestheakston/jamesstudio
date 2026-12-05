@@ -15,6 +15,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <style>
         :root {
@@ -353,6 +355,10 @@
     </main>
 
     <script>
+        const SUPABASE_URL = 'https://pkqkqijmohbvfxxnzhyy.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Raqakv5Z4U8Wr7zmzIvLDA_TsnBSFyS';
+        const SupabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
         let currentStep = 1;
 
         function nextStep(step) {
@@ -481,8 +487,20 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    alert('Account created successfully! Please sign in to continue.');
-                    window.location.href = '/student/signin.html';
+                    // Automatically sign in the user after successful account creation
+                    const { data: signInData, error: signInError } = await SupabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                    if (signInError) {
+                        alert('Account created but failed to sign in. Please sign in manually.');
+                        window.location.href = '/student/signin.html';
+                        return;
+                    }
+
+                    // Redirect to student dashboard
+                    window.location.href = '/student/app.html';
                 } else {
                     alert(data.error || 'Failed to create account. Please try again.');
                 }
