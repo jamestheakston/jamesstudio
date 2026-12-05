@@ -1653,6 +1653,14 @@
             hideCookieBanner();
         });
 
+        // Ensure banner is removed from DOM if consent is already set
+        if (getCookieConsent()) {
+            const existingBanner = document.getElementById('cookieBanner');
+            if (existingBanner) {
+                existingBanner.remove();
+            }
+        }
+
         // Smooth scroll with offset for sticky header
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
