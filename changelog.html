@@ -202,7 +202,9 @@
                             hash: commit.sha.substring(0, 7),
                             time: dateObj.toLocaleTimeString('en-GB', {
                                 hour: '2-digit',
-                                minute: '2-digit'
+                                minute: '2-digit',
+                                timeZone: 'Europe/London',
+                                timeZoneName: 'short'
                             }),
                             url: commit.html_url
                         });
