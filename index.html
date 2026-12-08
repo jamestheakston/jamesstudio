@@ -2262,21 +2262,42 @@
                     addMessage('Chat reset to welcome screen.', 'bot');
                     break;
                 case '/escalate':
+                    // Extract user info from chat history
+                    const messages = chatMessages.querySelectorAll('.chat-message.user .chat-bubble');
+                    let userName = '';
+                    let userEmail = '';
+                    
+                    messages.forEach(msg => {
+                        const text = msg.textContent.toLowerCase();
+                        const emailMatch = text.match(/[\w.-]+@[\w.-]+\.\w+/);
+                        if (emailMatch && !userEmail) {
+                            userEmail = emailMatch[0];
+                        }
+                        // Simple name extraction (after "my name is", "i'm", etc.)
+                        const nameMatch = text.match(/(?:my name is|i'm|i am)\s+([a-zA-Z]+)/i);
+                        if (nameMatch && !userName) {
+                            userName = nameMatch[1];
+                        }
+                    });
+                    
                     const formHtml = `
                         <div class="escalation-form">
                             <div>
                                 <label>Name</label>
-                                <input type="text" id="escalationName" placeholder="Your name">
+                                <input type="text" id="escalationName" value="${userName}" placeholder="Your name">
                             </div>
                             <div>
                                 <label>Email</label>
-                                <input type="email" id="escalationEmail" placeholder="your@email.com">
+                                <input type="email" id="escalationEmail" value="${userEmail}" placeholder="your@email.com">
                             </div>
                             <div>
                                 <label>Issue</label>
                                 <textarea id="escalationIssue" placeholder="Describe your issue..."></textarea>
                             </div>
-                            <button class="escalation-submit-btn" id="escalationSubmit">Submit Issue</button>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="escalation-submit-btn" id="escalationSummarize" style="flex: 1; background: #666;">Summarize with AI</button>
+                                <button class="escalation-submit-btn" id="escalationSubmit" style="flex: 1;">Submit Issue</button>
+                            </div>
                         </div>
                     `;
                     
@@ -2310,6 +2331,44 @@
                     messageDiv.appendChild(contentDiv);
                     chatMessages.appendChild(messageDiv);
                     chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Handle summarize button
+                    document.getElementById('escalationSummarize').addEventListener('click', async () => {
+                        const summarizeBtn = document.getElementById('escalationSummarize');
+                        summarizeBtn.disabled = true;
+                        summarizeBtn.textContent = 'Summarizing...';
+                        
+                        // Get chat history
+                        const history = Array.from(chatMessages.querySelectorAll('.chat-message'))
+                            .map(msg => {
+                                const type = msg.classList.contains('user') ? 'User' : 'Bot';
+                                const content = msg.querySelector('.chat-bubble')?.textContent || '';
+                                return `${type}: ${content}`;
+                            })
+                            .join('\n\n');
+                        
+                        try {
+                            const response = await fetch('/api/chat', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ 
+                                    message: `Please summarize the following conversation for a support ticket:\n\n${history}\n\nProvide a concise summary of the user's issue.`
+                                })
+                            });
+                            
+                            if (response.ok) {
+                                const data = await response.json();
+                                document.getElementById('escalationIssue').value = data.response;
+                            } else {
+                                alert('Failed to summarize. Please describe your issue manually.');
+                            }
+                        } catch (error) {
+                            alert('Failed to summarize. Please describe your issue manually.');
+                        }
+                        
+                        summarizeBtn.disabled = false;
+                        summarizeBtn.textContent = 'Summarize with AI';
+                    });
                     
                     // Handle form submission
                     document.getElementById('escalationSubmit').addEventListener('click', async () => {
