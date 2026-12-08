@@ -464,6 +464,33 @@
             margin: 0;
         }
 
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-back-btn {
+            background: none;
+            border: none;
+            color: #FAF9F6;
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+
+        .chat-back-btn:hover {
+            opacity: 0.8;
+        }
+
+        .chat-back-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
         .chat-close-btn {
             background: none;
             border: none;
@@ -1372,7 +1399,14 @@
     <div class="chat-widget-container">
         <div class="chat-window" id="chatWindow">
             <div class="chat-header">
-                <h3>Chat with us</h3>
+                <div class="chat-header-left">
+                    <button class="chat-back-btn" id="chatBackBtn">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <h3>Chat with us</h3>
+                </div>
                 <button class="chat-close-btn" id="chatCloseBtn">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -1896,6 +1930,7 @@
             chatWelcome.style.display = 'none';
             chatMessages.style.display = 'flex';
             chatInputArea.style.display = 'flex';
+            chatBackBtn.style.display = 'flex';
 
             // Add the FAQ item or custom message as user message
             addMessage(message, 'user');
@@ -1906,6 +1941,15 @@
             chatSendBtn.disabled = false;
 
             chatInput.focus();
+        }
+
+        // Back to welcome screen
+        function backToWelcome() {
+            chatMessages.style.display = 'none';
+            chatInputArea.style.display = 'none';
+            chatWelcome.style.display = 'flex';
+            chatBackBtn.style.display = 'none';
+            chatMessages.innerHTML = '';
         }
 
         // Get AI response from Cloudflare Function
@@ -2009,6 +2053,8 @@
                 typingIndicator.remove();
             }
         }
+
+        chatBackBtn.addEventListener('click', backToWelcome);
 
         chatStartBtn.addEventListener('click', () => {
             const message = chatStartInput.value.trim();
