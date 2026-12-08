@@ -732,6 +732,50 @@
             margin-top: 4px;
         }
 
+        .chat-commands-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #1A1A1A/10;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            display: none;
+        }
+
+        .chat-commands-tooltip.show {
+            display: block;
+        }
+
+        .chat-command-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-command-item:hover {
+            background: #FAF9F6;
+        }
+
+        .chat-command-code {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .chat-command-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
         @media (max-width: 480px) {
             .chat-widget-container {
                 bottom: 16px;
@@ -1438,6 +1482,20 @@
             </div>
             <div class="chat-messages" id="chatMessages" style="display: none;"></div>
             <div class="chat-input-area" id="chatInputArea" style="display: none;">
+                <div class="chat-commands-tooltip" id="chatCommandsTooltip">
+                    <div class="chat-command-item" data-cmd="/help">
+                        <span class="chat-command-code">/help</span>
+                        <span class="chat-command-desc">Show available commands</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/clear">
+                        <span class="chat-command-code">/clear</span>
+                        <span class="chat-command-desc">Clear chat history</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/reset">
+                        <span class="chat-command-code">/reset</span>
+                        <span class="chat-command-desc">Reset to welcome screen</span>
+                    </div>
+                </div>
                 <div class="chat-input-row">
                     <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
                     <button class="chat-send-btn" id="chatSendBtn">
@@ -2055,6 +2113,33 @@
         }
 
         chatBackBtn.addEventListener('click', backToWelcome);
+
+        // Show/hide commands tooltip
+        chatInput.addEventListener('input', (e) => {
+            const value = e.target.value;
+            if (value === '/' && chatMessages.style.display === 'flex') {
+                chatCommandsTooltip.classList.add('show');
+            } else {
+                chatCommandsTooltip.classList.remove('show');
+            }
+        });
+
+        // Hide tooltip when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!chatInputArea.contains(e.target)) {
+                chatCommandsTooltip.classList.remove('show');
+            }
+        });
+
+        // Handle command selection from tooltip
+        document.querySelectorAll('.chat-command-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const cmd = item.getAttribute('data-cmd');
+                chatInput.value = cmd;
+                chatCommandsTooltip.classList.remove('show');
+                chatInput.focus();
+            });
+        });
 
         chatStartBtn.addEventListener('click', () => {
             const message = chatStartInput.value.trim();
