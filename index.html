@@ -776,6 +776,62 @@
             color: #666;
         }
 
+        .escalation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 4px 0;
+        }
+
+        .escalation-form input,
+        .escalation-form textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #1A1A1A/20;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .escalation-form input:focus,
+        .escalation-form textarea:focus {
+            border-color: #1A1A1A;
+        }
+
+        .escalation-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .escalation-form label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .escalation-submit-btn {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .escalation-submit-btn:hover {
+            background: #333;
+        }
+
+        .escalation-submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         @media (max-width: 480px) {
             .chat-widget-container {
                 bottom: 16px;
@@ -2206,7 +2262,94 @@
                     addMessage('Chat reset to welcome screen.', 'bot');
                     break;
                 case '/escalate':
-                    addMessage('Need help? Here are your options:\n\n• Email us at hello@jamesstudio.uk\n• Use the contact form on our website\n• Report technical issues for faster resolution', 'bot');
+                    const { data: { session } } = await SupabaseClient.auth.getSession();
+                    const userEmail = session?.user?.email || '';
+                    const userName = session?.user?.user_metadata?.full_name || session?.user?.user_metadata?.name || '';
+                    
+                    const formHtml = `
+                        <div class="escalation-form">
+                            <div>
+                                <label>Name</label>
+                                <input type="text" id="escalationName" value="${userName}" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label>Email</label>
+                                <input type="email" id="escalationEmail" value="${userEmail}" placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label>Issue</label>
+                                <textarea id="escalationIssue" placeholder="Describe your issue..."></textarea>
+                            </div>
+                            <button class="escalation-submit-btn" id="escalationSubmit">Submit Issue</button>
+                        </div>
+                    `;
+                    
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'chat-message bot';
+                    
+                    const avatar = document.createElement('div');
+                    avatar.className = 'chat-avatar';
+                    avatar.textContent = 'JS';
+                    messageDiv.appendChild(avatar);
+                    
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'chat-content';
+                    
+                    const author = document.createElement('div');
+                    author.className = 'chat-author';
+                    author.textContent = 'James Studio Bot';
+                    contentDiv.appendChild(author);
+                    
+                    const bubble = document.createElement('div');
+                    bubble.className = 'chat-bubble';
+                    bubble.innerHTML = formHtml;
+                    contentDiv.appendChild(bubble);
+                    
+                    const timestamp = document.createElement('div');
+                    timestamp.className = 'timestamp';
+                    const now = new Date();
+                    timestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    contentDiv.appendChild(timestamp);
+                    
+                    messageDiv.appendChild(contentDiv);
+                    chatMessages.appendChild(messageDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Handle form submission
+                    document.getElementById('escalationSubmit').addEventListener('click', async () => {
+                        const name = document.getElementById('escalationName').value;
+                        const email = document.getElementById('escalationEmail').value;
+                        const issue = document.getElementById('escalationIssue').value;
+                        
+                        if (!name || !email || !issue) {
+                            alert('Please fill in all fields');
+                            return;
+                        }
+                        
+                        const submitBtn = document.getElementById('escalationSubmit');
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Submitting...';
+                        
+                        try {
+                            const response = await fetch('/api/send-security-email.js', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    to: 'hello@jamesstudio.uk',
+                                    subject: `Support Issue from ${name}`,
+                                    body: `Name: ${name}\nEmail: ${email}\n\nIssue:\n${issue}`
+                                })
+                            });
+                            
+                            if (response.ok) {
+                                bubble.innerHTML = 'Your issue has been submitted. We\'ll get back to you within 24 hours.';
+                            } else {
+                                bubble.innerHTML = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
+                            }
+                        } catch (error) {
+                            bubble.innerHTML = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
+                        }
+                    });
                     break;
                 default:
                     addMessage(`Unknown command: ${command}. Type /help for available commands.`, 'bot');
