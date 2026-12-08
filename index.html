@@ -2178,8 +2178,35 @@
         // Show/hide commands tooltip
         chatInput.addEventListener('input', (e) => {
             const value = e.target.value;
-            if (value === '/' && chatMessages.style.display === 'flex') {
-                chatCommandsTooltip.classList.add('show');
+            
+            // Hide if empty or ends with space
+            if (!value || value.endsWith(' ')) {
+                chatCommandsTooltip.classList.remove('show');
+                return;
+            }
+            
+            // Check if starts with /
+            if (value.startsWith('/') && chatMessages.style.display === 'flex') {
+                // Get matching commands
+                const searchTerm = value.substring(1).toLowerCase();
+                const commands = document.querySelectorAll('.chat-command-item');
+                let hasMatches = false;
+                
+                commands.forEach(cmd => {
+                    const cmdCode = cmd.getAttribute('data-cmd').toLowerCase();
+                    if (cmdCode.startsWith(searchTerm)) {
+                        cmd.style.display = 'flex';
+                        hasMatches = true;
+                    } else {
+                        cmd.style.display = 'none';
+                    }
+                });
+                
+                if (hasMatches) {
+                    chatCommandsTooltip.classList.add('show');
+                } else {
+                    chatCommandsTooltip.classList.remove('show');
+                }
             } else {
                 chatCommandsTooltip.classList.remove('show');
             }
