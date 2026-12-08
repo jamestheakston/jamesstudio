@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Directory — James Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="752">
+    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+        }
+        h1, h2, h3, .geometric-font {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.03em;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
+        </a>
+        <a href="/" class="text-sm text-neutral-600 hover:text-black transition-colors">← Back to Home</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="px-6 py-20 md:py-32 md:px-12 max-w-5xl mx-auto">
+        <div class="text-center space-y-8 mb-16">
+            <p class="text-xs uppercase font-bold tracking-widest text-neutral-400">Error Directory</p>
+            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-[0.9] text-[#1A1A1A]">
+                Error Directory
+            </h1>
+            <p class="text-lg md:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed">
+                A comprehensive list of possible errors you may encounter when using James Studio services, along with explanations and solutions.
+            </p>
+        </div>
+
+        <div class="space-y-12">
+            <!-- Authentication Errors -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6">Authentication Errors</h2>
+                <div class="bg-white rounded-2xl border border-[#1A1A1A]/10 p-8 md:p-12 space-y-6">
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"User with this email already exists"</h3>
+                        <p class="text-neutral-600 mb-3">This error occurs when attempting to create a new account with an email address that is already registered in our system.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Sign in with your existing account, or use a different email address.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Invalid email format"</h3>
+                        <p class="text-neutral-600 mb-3">The email address you entered does not match the required format (e.g., user@example.com).</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Check your email address for typos and ensure it follows the standard email format.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Password must be at least 8 characters"</h3>
+                        <p class="text-neutral-600 mb-3">Your password does not meet the minimum length requirement.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Create a password with at least 8 characters.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"You don't have permission to access the student portal"</h3>
+                        <p class="text-neutral-600 mb-3">Your account does not have the required role to access the student dashboard.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Ensure you have signed up through the student registration flow and have the student role assigned.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"You don't have permission to access the admin panel"</h3>
+                        <p class="text-neutral-600 mb-3">Your account does not have the admin role required to access the admin panel.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Contact the administrator if you believe this is an error.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"You don't have permission to access the client portal"</h3>
+                        <p class="text-neutral-600 mb-3">Your account does not have the client role required to access the client portal.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Contact support if you believe this is an error.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">"Invalid login credentials"</h3>
+                        <p class="text-neutral-600 mb-3">The email or password you entered is incorrect.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Check your credentials and try again. Use the password reset feature if needed.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Service Errors -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6">Chat Service Errors</h2>
+                <div class="bg-white rounded-2xl border border-[#1A1A1A]/10 p-8 md:p-12 space-y-6">
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"The chat service is not available when running this file locally"</h3>
+                        <p class="text-neutral-600 mb-3">This error occurs when the chat widget is accessed from a local file rather than the live website.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Visit jamesstudio.uk to use the chat feature on the live website.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Our chat service is currently unavailable"</h3>
+                        <p class="text-neutral-600 mb-3">The AI chat service is temporarily down or experiencing issues.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Try again later, or email us at hello@jamesstudio.uk.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">"Please wait" (Countdown Timer)</h3>
+                        <p class="text-neutral-600 mb-3">A cooldown period is active to prevent spam and ensure fair usage of the chat service.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Wait for the countdown to complete before sending another message.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Submission Errors -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6">Form Submission Errors</h2>
+                <div class="bg-white rounded-2xl border border-[#1A1A1A]/10 p-8 md:p-12 space-y-6">
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Turnstile verification failed"</h3>
+                        <p class="text-neutral-600 mb-3">The Cloudflare Turnstile security verification was not successful.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Complete the Turnstile challenge and try again. Ensure JavaScript is enabled.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"You are already signed up for security alerts"</h3>
+                        <p class="text-neutral-600 mb-3">This email address is already registered for security alert notifications.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Use the unsubscribe link in any security alert email to remove your subscription, then sign up again if needed.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"All fields are required"</h3>
+                        <p class="text-neutral-600 mb-3">One or more required form fields were left empty.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Fill in all required fields marked with an asterisk (*) and submit again.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">"Failed to send message"</h3>
+                        <p class="text-neutral-600 mb-3">The form submission could not be completed due to a server or network error.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Check your internet connection and try again. If the issue persists, email us directly at hello@jamesstudio.uk.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Errors -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6">API Errors</h2>
+                <div class="bg-white rounded-2xl border border-[#1A1A1A]/10 p-8 md:p-12 space-y-6">
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Database not configured"</h3>
+                        <p class="text-neutral-600 mb-3">The database service is not properly configured or is unavailable.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> This is a server-side error. Please contact support at hello@jamesstudio.uk.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Internal server error"</h3>
+                        <p class="text-neutral-600 mb-3">An unexpected error occurred on the server while processing your request.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Try again later. If the issue persists, contact support at hello@jamesstudio.uk.</p>
+                    </div>
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"403 Forbidden"</h3>
+                        <p class="text-neutral-600 mb-3">You do not have permission to access the requested resource.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Ensure you are logged in with the correct account and have the required permissions.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">"404 Not Found"</h3>
+                        <p class="text-neutral-600 mb-3">The requested page or resource could not be found on the server.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Check the URL for typos, or navigate to the correct page from the main menu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Errors -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6">General Errors</h2>
+                <div class="bg-white rounded-2xl border border-[#1A1A1A]/10 p-8 md:p-12 space-y-6">
+                    <div class="border-b border-[#1A1A1A]/10 pb-6">
+                        <h3 class="text-lg font-bold mb-2">"Network error"</h3>
+                        <p class="text-neutral-600 mb-3">A network connectivity issue prevented the request from completing.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Check your internet connection and try again.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">"Session expired"</h3>
+                        <p class="text-neutral-600 mb-3">Your authentication session has expired due to inactivity.</p>
+                        <p class="text-sm text-neutral-500"><strong>Solution:</strong> Sign in again to continue.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#1A1A1A]/10 py-12 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto text-center space-y-2">
+            <p class="text-xs text-neutral-400">
+                &copy; 2026 Pillar Group. Trading as James Studio Web Design™ UK.
+            </p>
+            <div class="flex justify-center gap-6 text-xs text-neutral-500">
+                <a href="/privacy.html" class="hover:underline">Privacy Policy</a>
+                <a href="/terms.html" class="hover:underline">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
