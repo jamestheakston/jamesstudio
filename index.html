@@ -2099,10 +2099,39 @@
             });
         });
 
+        // Handle slash commands
+        function handleSlashCommand(command) {
+            const cmd = command.toLowerCase();
+            
+            switch(cmd) {
+                case '/help':
+                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen', 'bot');
+                    break;
+                case '/clear':
+                    chatMessages.innerHTML = '';
+                    addMessage('Chat history cleared.', 'bot');
+                    break;
+                case '/reset':
+                    backToWelcome();
+                    addMessage('Chat reset to welcome screen.', 'bot');
+                    break;
+                default:
+                    addMessage(`Unknown command: ${command}. Type /help for available commands.`, 'bot');
+            }
+        }
+
         // Send message
         async function sendMessage() {
             const message = chatInput.value.trim();
             if (!message) return;
+
+            // Check for slash commands
+            if (message.startsWith('/')) {
+                addMessage(message, 'user');
+                chatInput.value = '';
+                handleSlashCommand(message);
+                return;
+            }
 
             // Add user message
             addMessage(message, 'user');
