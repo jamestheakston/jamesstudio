@@ -1460,6 +1460,7 @@
             <div class="chat-welcome" id="chatWelcome">
                 <h3>Welcome to James Studio 👋</h3>
                 <p>How about you start with some of our FAQs?</p>
+                <p class="text-sm text-neutral-500 mt-2">You can use / commands to get more support</p>
                 <div class="chat-faqs">
                     <div class="chat-faq-item">What services do you offer?</div>
                     <div class="chat-faq-item">How much does a website cost?</div>
@@ -1494,6 +1495,10 @@
                     <div class="chat-command-item" data-cmd="/reset">
                         <span class="chat-command-code">/reset</span>
                         <span class="chat-command-desc">Reset to welcome screen</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/escalate">
+                        <span class="chat-command-code">/escalate</span>
+                        <span class="chat-command-desc">Get help with issues</span>
                     </div>
                 </div>
                 <div class="chat-input-row">
@@ -2190,7 +2195,7 @@
             
             switch(cmd) {
                 case '/help':
-                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen', 'bot');
+                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen\n• /escalate - Get help with issues or contact support', 'bot');
                     break;
                 case '/clear':
                     chatMessages.innerHTML = '';
@@ -2199,6 +2204,9 @@
                 case '/reset':
                     backToWelcome();
                     addMessage('Chat reset to welcome screen.', 'bot');
+                    break;
+                case '/escalate':
+                    addMessage('Need help? Here are your options:\n\n• Email us at hello@jamesstudio.uk\n• Use the contact form on our website\n• Report technical issues for faster resolution', 'bot');
                     break;
                 default:
                     addMessage(`Unknown command: ${command}. Type /help for available commands.`, 'bot');
