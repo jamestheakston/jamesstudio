@@ -698,6 +698,13 @@
             margin-top: 4px;
         }
 
+        .chat-message .rate-limit-status {
+            font-size: 11px;
+            color: #DC2626;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
         @media (max-width: 480px) {
             .chat-widget-container {
                 bottom: 16px;
@@ -1950,7 +1957,40 @@
                     const rateLimitMatch = error.message.match(/Please try again in ([\d.]+)s/);
                     if (rateLimitMatch) {
                         const waitTime = parseFloat(rateLimitMatch[1]) + 0.5;
-                        addMessage('Please wait', 'bot');
+                        
+                        // Update the last bot message to show rate limited status
+                        const lastMessage = chatMessages.lastElementChild;
+                        if (lastMessage && lastMessage.classList.contains('bot')) {
+                            const bubble = lastMessage.querySelector('.chat-bubble');
+                            if (bubble) {
+                                bubble.innerHTML = 'Rate limited';
+                                
+                                // Add countdown status
+                                const statusDiv = document.createElement('div');
+                                statusDiv.className = 'rate-limit-status';
+                                lastMessage.querySelector('.chat-content').appendChild(statusDiv);
+                                
+                                // Disable send button
+                                chatSendBtn.disabled = true;
+                                chatInput.disabled = true;
+                                
+                                // Countdown
+                                let remaining = waitTime;
+                                statusDiv.textContent = `Rate limited - Retrying in ${remaining.toFixed(1)}s`;
+                                
+                                const countdownInterval = setInterval(() => {
+                                    remaining -= 0.1;
+                                    if (remaining <= 0) {
+                                        clearInterval(countdownInterval);
+                                        statusDiv.remove();
+                                        chatSendBtn.disabled = false;
+                                        chatInput.disabled = false;
+                                    } else {
+                                        statusDiv.textContent = `Rate limited - Retrying in ${remaining.toFixed(1)}s`;
+                                    }
+                                }, 100);
+                            }
+                        }
                         
                         // Wait and retry
                         await new Promise(resolve => setTimeout(resolve, waitTime * 1000));
