@@ -486,29 +486,80 @@
             padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .chat-message {
-            max-width: 80%;
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+        }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .chat-message.user .chat-avatar {
+            background: #1A1A1A;
+            color: #FAF9F6;
+        }
+
+        .chat-message.bot .chat-avatar {
+            background: #FAF9F6;
+            color: #1A1A1A;
+            border: 1px solid #1A1A1A/10;
+        }
+
+        .chat-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .chat-author {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .chat-message.user .chat-author {
+            text-align: right;
+        }
+
+        .chat-bubble {
             padding: 12px 16px;
             border-radius: 12px;
             font-size: 14px;
             line-height: 1.5;
         }
 
-        .chat-message.bot {
-            background: #FAF9F6;
-            color: #1A1A1A;
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-
-        .chat-message.user {
+        .chat-message.user .chat-bubble {
             background: #1A1A1A;
             color: #FAF9F6;
-            align-self: flex-end;
             border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot .chat-bubble {
+            background: #FAF9F6;
+            color: #1A1A1A;
+            border-bottom-left-radius: 4px;
         }
 
         .chat-input-area {
@@ -645,7 +696,6 @@
             font-size: 10px;
             color: #999;
             margin-top: 4px;
-            text-align: right;
         }
 
         @media (max-width: 480px) {
@@ -1982,19 +2032,50 @@
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${type}`;
 
+            // Create avatar
+            const avatar = document.createElement('div');
+            avatar.className = 'chat-avatar';
+            if (type === 'bot') {
+                avatar.textContent = 'JS';
+            } else {
+                avatar.textContent = 'U';
+            }
+            messageDiv.appendChild(avatar);
+
+            // Create content container
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'chat-content';
+
+            // Create author
+            const author = document.createElement('div');
+            author.className = 'chat-author';
+            if (type === 'bot') {
+                author.textContent = 'James Studio Bot';
+            } else {
+                author.textContent = 'You';
+            }
+            contentDiv.appendChild(author);
+
+            // Create bubble
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+
             // Parse markdown for bot messages
             if (type === 'bot' && typeof marked !== 'undefined') {
-                messageDiv.innerHTML = marked.parse(text);
+                bubble.innerHTML = marked.parse(text);
             } else {
-                messageDiv.textContent = text;
+                bubble.textContent = text;
             }
+            contentDiv.appendChild(bubble);
 
             // Add timestamp
             const timestamp = document.createElement('div');
             timestamp.className = 'timestamp';
             const now = new Date();
             timestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            messageDiv.appendChild(timestamp);
+            contentDiv.appendChild(timestamp);
+
+            messageDiv.appendChild(contentDiv);
 
             chatMessages.appendChild(messageDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
