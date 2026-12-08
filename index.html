@@ -2262,19 +2262,15 @@
                     addMessage('Chat reset to welcome screen.', 'bot');
                     break;
                 case '/escalate':
-                    const { data: { session } } = await SupabaseClient.auth.getSession();
-                    const userEmail = session?.user?.email || '';
-                    const userName = session?.user?.user_metadata?.full_name || session?.user?.user_metadata?.name || '';
-                    
                     const formHtml = `
                         <div class="escalation-form">
                             <div>
                                 <label>Name</label>
-                                <input type="text" id="escalationName" value="${userName}" placeholder="Your name">
+                                <input type="text" id="escalationName" placeholder="Your name">
                             </div>
                             <div>
                                 <label>Email</label>
-                                <input type="email" id="escalationEmail" value="${userEmail}" placeholder="your@email.com">
+                                <input type="email" id="escalationEmail" placeholder="your@email.com">
                             </div>
                             <div>
                                 <label>Issue</label>
