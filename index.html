@@ -1917,6 +1917,12 @@
                     });
 
                     if (!response.ok) {
+                        // Check for 403 Forbidden specifically
+                        if (response.status === 403) {
+                            removeTypingIndicator();
+                            addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot');
+                            return;
+                        }
                         const errorData = await response.json();
                         throw new Error(errorData.error || 'Failed to get response');
                     }
@@ -1928,6 +1934,12 @@
                 } catch (error) {
                     console.error('Error getting AI response:', error);
                     removeTypingIndicator();
+
+                    // Check for 403 Forbidden or JSON parsing errors
+                    if (error.message.includes('Forbidden') || error.message.includes('403') || error instanceof SyntaxError) {
+                        addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot');
+                        return;
+                    }
 
                     const waitSeconds = getRateLimitWaitSeconds(error.message);
                     if (waitSeconds !== null) {
