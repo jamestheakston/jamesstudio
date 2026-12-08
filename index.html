@@ -1794,9 +1794,7 @@
 
         // Enable/disable send button based on input
         chatInput.addEventListener('input', () => {
-            // Only enable if there's text and button is not showing a countdown
-            const isCountdown = chatSendBtn.textContent.includes('s');
-            chatSendBtn.disabled = chatInput.value.trim() === '' || isCountdown;
+            chatSendBtn.disabled = chatInput.value.trim() === '';
         });
 
         // Icons for toggle button
@@ -1844,28 +1842,11 @@
 
             // Add the FAQ item or custom message as user message
             addMessage(message, 'user');
-
-            // Disable send button and start cooldown
             chatSendBtn.disabled = true;
-            let cooldown = 3;
-            chatSendBtn.innerHTML = `${cooldown}s`;
-            
-            const cooldownInterval = setInterval(() => {
-                cooldown--;
-                if (cooldown <= 0) {
-                    clearInterval(cooldownInterval);
-                    chatSendBtn.innerHTML = `Send
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                        </svg>`;
-                    chatSendBtn.disabled = false;
-                } else {
-                    chatSendBtn.textContent = `${cooldown}s`;
-                }
-            }, 1000);
 
             // Call API for bot response
             await getAIResponse(message);
+            chatSendBtn.disabled = false;
 
             chatInput.focus();
         }
@@ -1913,6 +1894,17 @@
                     if (error.message.includes('Forbidden') || error.message.includes('403') || error instanceof SyntaxError) {
                         addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot');
                         return;
+                    }
+
+                    // Check for rate limit error
+                    const rateLimitMatch = error.message.match(/Please try again in ([\d.]+)s/);
+                    if (rateLimitMatch) {
+                        const waitTime = parseFloat(rateLimitMatch[1]) + 0.5;
+                        addMessage('Please wait', 'bot');
+                        
+                        // Wait and retry
+                        await new Promise(resolve => setTimeout(resolve, waitTime * 1000));
+                        continue;
                     }
 
                     addMessage(`Sorry, I encountered an error: ${error.message}. Please try again or email us at hello@jamesstudio.uk`, 'bot');
@@ -1979,28 +1971,11 @@
             // Add user message
             addMessage(message, 'user');
             chatInput.value = '';
-
-            // Disable send button and start cooldown
             chatSendBtn.disabled = true;
-            let cooldown = 3;
-            chatSendBtn.innerHTML = `${cooldown}s`;
-            
-            const cooldownInterval = setInterval(() => {
-                cooldown--;
-                if (cooldown <= 0) {
-                    clearInterval(cooldownInterval);
-                    chatSendBtn.innerHTML = `Send
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                        </svg>`;
-                    chatSendBtn.disabled = false;
-                } else {
-                    chatSendBtn.textContent = `${cooldown}s`;
-                }
-            }, 1000);
 
             // Call API for bot response
             await getAIResponse(message);
+            chatSendBtn.disabled = false;
         }
 
         function addMessage(text, type) {
