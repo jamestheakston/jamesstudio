@@ -2280,7 +2280,10 @@
                         }
                     });
                     
+                    const uniqueId = 'escalation-' + Date.now();
+                    
                     const formHtml = `
+                        <p style="margin-bottom: 16px; font-size: 13px; color: #666;">We're sorry that our AI couldn't help you. Please fill-in the form below so we can get you some extra help - from humans.</p>
                         <div class="escalation-form">
                             <div>
                                 <label>Name</label>
@@ -2294,9 +2297,14 @@
                                 <label>Issue</label>
                                 <textarea id="escalationIssue" placeholder="Describe your issue..."></textarea>
                             </div>
-                            <div style="display: flex; gap: 8px;">
+                            <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+                                <input type="checkbox" id="escalationPrivacy" style="width: auto;">
+                                <label for="escalationPrivacy" style="font-size: 12px; color: #666; margin: 0;">I agree to the <a href="/privacy.html" target="_blank" style="color: #1A1A1A; text-decoration: underline;">Privacy Policy</a></label>
+                            </div>
+                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAFBQ4cu_DtBRZnzM" data-callback="escalationTurnstileCallback"></div>
+                            <div style="display: flex; gap: 8px; margin-top: 12px;">
                                 <button class="escalation-submit-btn" id="escalationSummarize" style="flex: 1; background: #666;">Summarize with AI</button>
-                                <button class="escalation-submit-btn" id="escalationSubmit" style="flex: 1;">Submit Issue</button>
+                                <button class="escalation-submit-btn" id="escalationSubmit" style="flex: 1;" disabled>Submit Issue</button>
                             </div>
                         </div>
                     `;
@@ -2331,6 +2339,20 @@
                     messageDiv.appendChild(contentDiv);
                     chatMessages.appendChild(messageDiv);
                     chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Turnstile callback
+                    window.escalationTurnstileCallback = (token) => {
+                        window.escalationTurnstileToken = token;
+                        document.getElementById('escalationSubmit').disabled = false;
+                    };
+                    
+                    // Render Turnstile widget
+                    if (window.turnstile) {
+                        window.turnstile.render(`.${uniqueId} .cf-turnstile`, {
+                            sitekey: '0x4AAAAAAFBQ4cu_DtBRZnzM',
+                            callback: 'escalationTurnstileCallback'
+                        });
+                    }
                     
                     // Handle summarize button
                     document.getElementById('escalationSummarize').addEventListener('click', async () => {
@@ -2375,9 +2397,20 @@
                         const name = document.getElementById('escalationName').value;
                         const email = document.getElementById('escalationEmail').value;
                         const issue = document.getElementById('escalationIssue').value;
+                        const privacy = document.getElementById('escalationPrivacy').checked;
                         
                         if (!name || !email || !issue) {
                             alert('Please fill in all fields');
+                            return;
+                        }
+                        
+                        if (!privacy) {
+                            alert('Please agree to the Privacy Policy');
+                            return;
+                        }
+                        
+                        if (!window.escalationTurnstileToken) {
+                            alert('Please complete the security verification');
                             return;
                         }
                         
@@ -2392,7 +2425,7 @@
                                 body: JSON.stringify({
                                     to: 'hello@jamesstudio.uk',
                                     subject: `Support Issue from ${name}`,
-                                    body: `Name: ${name}\nEmail: ${email}\n\nIssue:\n${issue}`
+                                    body: `Name: ${name}\nEmail: ${email}\n\nIssue:\n${issue}\n\nTurnstile Token: ${window.escalationTurnstileToken}`
                                 })
                             });
                             
