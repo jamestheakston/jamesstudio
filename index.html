@@ -732,6 +732,18 @@
             color: #DC2626;
             font-weight: 600;
             margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rate-limit-spinner {
+            width: 12px;
+            height: 12px;
+            border: 2px solid #DC2626;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
         }
 
         .chat-commands-tooltip {
@@ -2346,7 +2358,11 @@
                                 <input type="checkbox" id="escalationPrivacy" style="width: auto;">
                                 <label for="escalationPrivacy" style="font-size: 12px; color: #666; margin: 0;">I agree to the <a href="/privacy.html" target="_blank" style="color: #1A1A1A; text-decoration: underline;">Privacy Policy</a></label>
                             </div>
-                            <div class="h-captcha" data-sitekey="8c22d89e-b17c-47c2-9316-34eacef0f3d2" data-callback="escalationHcaptchaCallback"></div>
+                            <div id="escalationHcaptchaLoading" style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
+                                <div class="rate-limit-spinner" style="border-color: #1A1A1A; border-top-color: transparent;"></div>
+                                <span style="font-size: 12px; color: #666;">Loading bot detection...</span>
+                            </div>
+                            <div class="h-captcha" data-sitekey="8c22d89e-b17c-47c2-9316-34eacef0f3d2" data-callback="escalationHcaptchaCallback" style="display: none;"></div>
                             <div style="display: flex; gap: 8px; margin-top: 12px;">
                                 <button class="escalation-submit-btn" id="escalationSummarize" style="flex: 1; background: #666;">Summarize with AI</button>
                                 <button class="escalation-submit-btn" id="escalationSubmit" style="flex: 1;" disabled>Submit Issue</button>
@@ -2389,6 +2405,10 @@
                     window.escalationHcaptchaCallback = (token) => {
                         window.escalationHcaptchaToken = token;
                         document.getElementById('escalationSubmit').disabled = false;
+                        
+                        // Hide loading spinner and show widget
+                        document.getElementById('escalationHcaptchaLoading').style.display = 'none';
+                        document.querySelector('.h-captcha').style.display = 'block';
                     };
                     
                     // Render hCaptcha widget
