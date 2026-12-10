@@ -512,6 +512,22 @@
             letter-spacing: -0.03em;
         }
 
+        .chat-clear-all-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s ease-out;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-clear-all-btn:hover {
+            color: #dc2626;
+        }
+
         .chat-previous-chats-header .chat-back-btn {
             color: #1A1A1A;
             display: flex;
@@ -957,113 +973,6 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-        }
-
-        /* Chat Rating Bubble */
-        .chat-rating-bubble {
-            position: absolute;
-            bottom: 70px;
-            right: 0;
-            background: white;
-            border: 1px solid rgba(26, 26, 26, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            z-index: 10000;
-            display: none;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.25s ease-out, transform 0.25s ease-out;
-            min-width: 280px;
-        }
-
-        .chat-rating-bubble.show {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .chat-rating-bubble h4 {
-            font-size: 14px;
-            font-weight: 600;
-            color: #1A1A1A;
-            margin: 0 0 12px 0;
-            font-family: 'Syne', sans-serif;
-            letter-spacing: -0.03em;
-        }
-
-        .chat-rating-emojis {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .chat-rating-emoji {
-            font-size: 24px;
-            cursor: pointer;
-            transition: transform 0.2s ease-out;
-            opacity: 0.5;
-        }
-
-        .chat-rating-emoji:hover {
-            transform: scale(1.2);
-            opacity: 1;
-        }
-
-        .chat-rating-emoji.selected {
-            opacity: 1;
-            transform: scale(1.1);
-        }
-
-        .chat-rating-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .chat-rating-submit {
-            flex: 1;
-            padding: 10px 16px;
-            background: #1A1A1A;
-            color: #FAF9F6;
-            border: none;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            cursor: pointer;
-            transition: background 0.25s ease-out;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .chat-rating-submit:hover {
-            background: #333;
-        }
-
-        .chat-rating-skip {
-            padding: 10px 16px;
-            background: none;
-            color: #999;
-            border: none;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s ease-out;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .chat-rating-skip:hover {
-            color: #666;
-        }
-
-        .chat-rating-success {
-            text-align: center;
-            padding: 8px;
-            color: #10B981;
-            font-size: 13px;
-            font-weight: 500;
         }
 
         /* Markdown Styles */
@@ -2022,6 +1931,7 @@
                         </svg>
                     </button>
                     <h3>Previous chats</h3>
+                    <button class="chat-clear-all-btn" id="chatClearAllBtn">Clear all</button>
                 </div>
                 <div class="chat-previous-chats-list" id="chatPreviousChatsList">
                     <p class="chat-empty-state">No previous chats found</p>
@@ -2108,20 +2018,6 @@
                 </div>
                 <div class="chat-powered-by">
                     AI can make mistakes. Always check important information.
-                </div>
-            </div>
-            <div class="chat-rating-bubble" id="chatRatingBubble">
-                <h4>How was your chat experience?</h4>
-                <div class="chat-rating-emojis">
-                    <span class="chat-rating-emoji" data-rating="1">😠</span>
-                    <span class="chat-rating-emoji" data-rating="2">😕</span>
-                    <span class="chat-rating-emoji" data-rating="3">😐</span>
-                    <span class="chat-rating-emoji" data-rating="4">🙂</span>
-                    <span class="chat-rating-emoji" data-rating="5">😊</span>
-                </div>
-                <div class="chat-rating-actions">
-                    <button class="chat-rating-submit" id="chatRatingSubmit">Submit</button>
-                    <button class="chat-rating-skip" id="chatRatingSkip">Skip</button>
                 </div>
             </div>
         </div>
@@ -2547,9 +2443,6 @@
         const chatRateLimitCountdown = document.getElementById('chatRateLimitCountdown');
         const chatFaqItems = document.querySelectorAll('.chat-faq-item');
         const chatUnavailable = document.getElementById('chatUnavailable');
-        const chatRatingBubble = document.getElementById('chatRatingBubble');
-        const chatRatingSubmit = document.getElementById('chatRatingSubmit');
-        const chatRatingSkip = document.getElementById('chatRatingSkip');
         const chatPreviousChatsCard = document.getElementById('chatPreviousChatsCard');
         const chatPreviousChats = document.getElementById('chatPreviousChats');
         const chatPreviousChatsBack = document.getElementById('chatPreviousChatsBack');
@@ -2558,6 +2451,7 @@
         const chatPaginationPrev = document.getElementById('chatPaginationPrev');
         const chatPaginationNext = document.getElementById('chatPaginationNext');
         const chatPaginationInfo = document.getElementById('chatPaginationInfo');
+        const chatClearAllBtn = document.getElementById('chatClearAllBtn');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -2711,6 +2605,15 @@
             checkPreviousChats();
         }
 
+        function clearAllChats() {
+            if (confirm('Are you sure you want to delete all previous chats?')) {
+                localStorage.removeItem('jamesstudio_chat_history');
+                currentPage = 1;
+                displayChatHistory();
+                checkPreviousChats();
+            }
+        }
+
         function checkPreviousChats() {
             const history = loadChatHistory();
             if (history.length > 0) {
@@ -2852,13 +2755,6 @@
             chatBackBtn.classList.remove('visible');
             chatPreviousChatsBack.classList.remove('visible');
             checkPreviousChats();
-
-            // Show rating bubble if there was chat activity
-            setTimeout(() => {
-                if (chatMessages.children.length > 0) {
-                    showRatingBubble();
-                }
-            }, 300);
         });
 
         // Start chat from welcome screen
@@ -3164,7 +3060,7 @@
             }
 
             // Add user message
-            addMessage(command, 'user');
+            addMessage(command, 'user', false);
 
             switch(cmd) {
                 case '/help':
@@ -3430,14 +3326,14 @@
 
             // Check for slash commands
             if (message.startsWith('/')) {
-                addMessage(message, 'user');
+                addMessage(message, 'user', false);
                 chatInput.value = '';
                 handleSlashCommand(message);
                 return;
             }
 
             // Add user message
-            addMessage(message, 'user');
+            addMessage(message, 'user', false);
             chatInput.value = '';
             chatSendBtn.disabled = true;
 
@@ -3560,6 +3456,11 @@
             changePage('next');
         });
 
+        // Clear all chats button
+        chatClearAllBtn.addEventListener('click', () => {
+            clearAllChats();
+        });
+
         // Previous chats back button
         chatPreviousChatsBack.addEventListener('click', () => {
             chatPreviousChats.style.display = 'none';
@@ -3577,72 +3478,6 @@
                 checkPreviousChats();
             }, 100);
         };
-
-        // Rating bubble functions
-        let selectedRating = null;
-
-        function showRatingBubble() {
-            chatRatingBubble.classList.add('show');
-            selectedRating = null;
-            document.querySelectorAll('.chat-rating-emoji').forEach(el => el.classList.remove('selected'));
-        }
-
-        function hideRatingBubble() {
-            chatRatingBubble.classList.remove('show');
-        }
-
-        // Rating emoji selection
-        document.querySelectorAll('.chat-rating-emoji').forEach(emoji => {
-            emoji.addEventListener('click', () => {
-                document.querySelectorAll('.chat-rating-emoji').forEach(el => el.classList.remove('selected'));
-                emoji.classList.add('selected');
-                selectedRating = emoji.getAttribute('data-rating');
-            });
-        });
-
-        // Submit rating
-        chatRatingSubmit.addEventListener('click', async () => {
-            if (!selectedRating) {
-                alert('Please select a rating');
-                return;
-            }
-
-            chatRatingSubmit.disabled = true;
-            chatRatingSubmit.textContent = 'Submitting...';
-
-            try {
-                const response = await fetch('https://formspree.io/f/mgopvgjq', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        type: 'chat_rating',
-                        rating: selectedRating,
-                        timestamp: new Date().toISOString()
-                    })
-                });
-
-                if (response.ok) {
-                    chatRatingBubble.innerHTML = '<div class="chat-rating-success">Thanks for your feedback!</div>';
-                    setTimeout(hideRatingBubble, 2000);
-                } else {
-                    alert('Failed to submit. Please try again.');
-                    chatRatingSubmit.disabled = false;
-                    chatRatingSubmit.textContent = 'Submit';
-                }
-            } catch (error) {
-                alert('Failed to submit. Please try again.');
-                chatRatingSubmit.disabled = false;
-                chatRatingSubmit.textContent = 'Submit';
-            }
-        });
-
-        // Skip rating
-        chatRatingSkip.addEventListener('click', () => {
-            hideRatingBubble();
-        });
     </script>
 </body>
 </html>
