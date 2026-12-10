@@ -407,27 +407,30 @@
         .chat-previous-chats-card {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            padding: 12px 16px;
+            padding: 14px 20px;
             background: linear-gradient(135deg, #1A1A1A 0%, #404040 100%);
-            border-radius: 12px;
+            border-radius: 16px;
             color: #FAF9F6;
-            font-size: 13px;
-            font-weight: 500;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
-            margin-top: 16px;
+            margin-top: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .chat-previous-chats-card svg {
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             flex-shrink: 0;
         }
 
         .chat-previous-chats-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
 
         .chat-previous-chats {
@@ -688,10 +691,13 @@
             transform: translateX(-50%);
             background: #1A1A1A;
             color: white;
-            padding: 6px 10px;
+            padding: 8px 12px;
             border-radius: 6px;
             font-size: 11px;
-            white-space: nowrap;
+            white-space: pre-wrap;
+            max-width: 200px;
+            text-align: center;
+            line-height: 1.4;
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.2s, visibility 0.2s;
@@ -1685,17 +1691,17 @@
                 <h3>Welcome to James Studio 👋</h3>
                 <p>How about you start with some of our FAQs?</p>
                 <p class="text-sm text-neutral-500 mt-2">You can use / commands to get more support</p>
+                <div class="chat-previous-chats-card" id="chatPreviousChatsCard" style="display: none;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Previous chats</span>
+                </div>
                 <div class="chat-faqs">
                     <div class="chat-faq-item">What services do you offer?</div>
                     <div class="chat-faq-item">How much does a website cost?</div>
                     <div class="chat-faq-item">How long does a project take?</div>
                     <div class="chat-faq-item">Do you offer ongoing support?</div>
-                </div>
-                <div class="chat-previous-chats-card" id="chatPreviousChatsCard">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span>Previous chats</span>
                 </div>
                 <div class="chat-start-input-container" style="position: relative;">
                     <input type="text" class="chat-start-input" id="chatStartInput" placeholder="Or type your own question...">
@@ -2330,6 +2336,15 @@
             });
         }
 
+        function checkPreviousChats() {
+            const history = loadChatHistory();
+            if (history.length > 0) {
+                chatPreviousChatsCard.style.display = 'flex';
+            } else {
+                chatPreviousChatsCard.style.display = 'none';
+            }
+        }
+
         function restoreChat(chat) {
             currentChatId = chat.id;
             chatMessages.innerHTML = '';
@@ -2384,6 +2399,9 @@
         // Initialize send button as disabled
         chatSendBtn.disabled = true;
 
+        // Check for previous chats on load
+        checkPreviousChats();
+
         // Enable/disable send button based on input
         chatInput.addEventListener('input', () => {
             chatSendBtn.disabled = chatInput.value.trim() === '';
@@ -2408,6 +2426,7 @@
                     chatWelcome.style.display = 'none';
                     chatUnavailable.style.display = 'flex';
                 } else {
+                    checkPreviousChats();
                     chatInput.focus();
                 }
             } else {
@@ -2831,7 +2850,7 @@
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="chat-author-badge-tooltip">System-generated response with verified, accurate information</span>
+                        <span class="chat-author-badge-tooltip">System-generated response\nwith verified, accurate\ninformation</span>
                     `;
                     author.appendChild(badge);
 
@@ -3039,7 +3058,7 @@
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="chat-author-badge-tooltip">System-generated response with verified, accurate information</span>
+                        <span class="chat-author-badge-tooltip">System-generated response\nwith verified, accurate\ninformation</span>
                     `;
                 } else {
                     // AI - checkmark with slash
@@ -3048,7 +3067,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             <line x1="5" y1="19" x2="19" y2="5" stroke="currentColor" stroke-width="2"></line>
                         </svg>
-                        <span class="chat-author-badge-tooltip">AI-generated content that may contain errors - verify important details</span>
+                        <span class="chat-author-badge-tooltip">AI-generated content\nthat may contain errors\n- verify important details</span>
                     `;
                 }
                 author.appendChild(badge);
@@ -3112,13 +3131,17 @@
         chatPreviousChatsBack.addEventListener('click', () => {
             chatPreviousChats.style.display = 'none';
             chatWelcome.style.display = 'flex';
+            checkPreviousChats();
         });
 
         // Save chat history on each message
         const originalAddMessage = addMessage;
         addMessage = function(text, type, isSlashCommand = false) {
             originalAddMessage(text, type, isSlashCommand);
-            setTimeout(saveChatHistory, 100);
+            setTimeout(() => {
+                saveChatHistory();
+                checkPreviousChats();
+            }, 100);
         };
     </script>
 </body>
