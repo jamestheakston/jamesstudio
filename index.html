@@ -1442,26 +1442,67 @@
 
     <!-- Testimonial Section -->
 <section id="testimonial" class="border-t border-[#1A1A1A]/10 bg-white py-24 px-6 md:px-12">
-    <div class="max-w-4xl mx-auto text-center">
+    <div class="max-w-4xl mx-auto text-center" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
         <p class="animate-on-scroll text-xs uppercase font-bold tracking-widest text-neutral-400 mb-8">
             Client Testimonial
         </p>
 
-        <blockquote class="animate-on-scroll delay-100">
-            <p class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                "The experience I had with getting my website underway was very quick,
-                tweaks were made as requested and all this was done with professionalism
-                and promptness. My website now looks great and I'm happy to keep working
-                with this team."
-            </p>
+        <div id="testimonialCarousel" class="relative">
+            <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+                <blockquote class="animate-on-scroll delay-100">
+                    <p class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                        "The experience I had with getting my website underway was very quick,
+                        tweaks were made as requested and all this was done with professionalism
+                        and promptness. My website now looks great and I'm happy to keep working
+                        with this team."
+                    </p>
 
-            <footer class="animate-on-scroll delay-200 mt-8">
-                <cite class="not-italic text-sm font-semibold text-neutral-500">
-                    — Dominic Maggioni
-                    <span class="block text-xs font-normal text-neutral-400 mt-1">Owner of Montecure Dogs</span>
-                </cite>
-            </footer>
-        </blockquote>
+                    <footer class="animate-on-scroll delay-200 mt-8">
+                        <cite class="not-italic text-sm font-semibold text-neutral-500">
+                            — Dominic Maggioni
+                            <span class="block text-xs font-normal text-neutral-400 mt-1">Owner of Montecure Dogs</span>
+                        </cite>
+                    </footer>
+                </blockquote>
+            </div>
+
+            <div class="testimonial-slide hidden" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true">
+                <blockquote class="animate-on-scroll delay-100">
+                    <p class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                        "An excellent presentation delivered to my exact needs. Highly professional team
+                        which ensured that my requirements were fully understood at inception and with
+                        regular checkpoints throughout. Timely and responsive adjustments throughout.
+                        Very impressed with the quality of work and will look forward to working with
+                        them again!"
+                    </p>
+
+                    <footer class="animate-on-scroll delay-200 mt-8">
+                        <cite class="not-italic text-sm font-semibold text-neutral-500">
+                            — Business Executive
+                            <span class="block text-xs font-normal text-neutral-400 mt-1">Business Executive</span>
+                        </cite>
+                    </footer>
+                </blockquote>
+            </div>
+
+            <button id="testimonialPrevious" type="button" aria-label="Previous testimonial"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-16 w-11 h-11 rounded-full border border-[#1A1A1A]/15 bg-white flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button id="testimonialNext" type="button" aria-label="Next testimonial"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-16 w-11 h-11 rounded-full border border-[#1A1A1A]/15 bg-white flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+
+            <div class="flex justify-center gap-2 mt-10" aria-label="Choose testimonial">
+                <button type="button" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-[#1A1A1A] transition-all" aria-label="Show testimonial 1" aria-current="true"></button>
+                <button type="button" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-[#1A1A1A]/20 transition-all" aria-label="Show testimonial 2" aria-current="false"></button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -2033,6 +2074,90 @@
     <script>
         // Update copyright year
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Testimonial carousel
+        const testimonialSlides = Array.from(document.querySelectorAll('.testimonial-slide'));
+        const testimonialDots = Array.from(document.querySelectorAll('.testimonial-dot'));
+        const testimonialPrevious = document.getElementById('testimonialPrevious');
+        const testimonialNext = document.getElementById('testimonialNext');
+        const testimonialCarousel = document.getElementById('testimonialCarousel');
+        let testimonialIndex = 0;
+        let testimonialTimer = null;
+        let touchStartX = 0;
+
+        function showTestimonial(index) {
+            testimonialIndex = (index + testimonialSlides.length) % testimonialSlides.length;
+
+            testimonialSlides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === testimonialIndex;
+                slide.classList.toggle('hidden', !isActive);
+                slide.setAttribute('aria-hidden', String(!isActive));
+
+                if (isActive) {
+                    slide.querySelectorAll('.animate-on-scroll').forEach(element => {
+                        element.classList.add('is-visible');
+                    });
+                }
+            });
+
+            testimonialDots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === testimonialIndex;
+                dot.classList.toggle('bg-[#1A1A1A]', isActive);
+                dot.classList.toggle('bg-[#1A1A1A]/20', !isActive);
+                dot.setAttribute('aria-current', String(isActive));
+            });
+        }
+
+        function startTestimonialTimer() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            clearInterval(testimonialTimer);
+            testimonialTimer = setInterval(() => showTestimonial(testimonialIndex + 1), 7000);
+        }
+
+        testimonialPrevious.addEventListener('click', () => {
+            showTestimonial(testimonialIndex - 1);
+            startTestimonialTimer();
+        });
+
+        testimonialNext.addEventListener('click', () => {
+            showTestimonial(testimonialIndex + 1);
+            startTestimonialTimer();
+        });
+
+        testimonialDots.forEach((dot, dotIndex) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(dotIndex);
+                startTestimonialTimer();
+            });
+        });
+
+        testimonialCarousel.addEventListener('mouseenter', () => clearInterval(testimonialTimer));
+        testimonialCarousel.addEventListener('mouseleave', startTestimonialTimer);
+        testimonialCarousel.addEventListener('focusin', () => clearInterval(testimonialTimer));
+        testimonialCarousel.addEventListener('focusout', startTestimonialTimer);
+        testimonialCarousel.addEventListener('touchstart', event => {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+        testimonialCarousel.addEventListener('touchend', event => {
+            const distance = event.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(distance) > 50) {
+                showTestimonial(testimonialIndex + (distance < 0 ? 1 : -1));
+                startTestimonialTimer();
+            }
+        }, { passive: true });
+
+        testimonialCarousel.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') {
+                showTestimonial(testimonialIndex - 1);
+                startTestimonialTimer();
+            } else if (event.key === 'ArrowRight') {
+                showTestimonial(testimonialIndex + 1);
+                startTestimonialTimer();
+            }
+        });
+
+        showTestimonial(0);
+        startTestimonialTimer();
 
         // Mobile responsive menu controls
         const mobileMenu = document.getElementById('mobileMenu');
