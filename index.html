@@ -813,6 +813,7 @@
             transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
             margin-bottom: 6px;
             z-index: 10;
+            pointer-events: none;
         }
 
         .chat-author-badge:hover .chat-author-badge-tooltip {
@@ -2391,10 +2392,9 @@
             chatMessages.querySelectorAll('.chat-message').forEach(msg => {
                 const type = msg.classList.contains('user') ? 'user' : 'bot';
                 const content = msg.querySelector('.chat-bubble')?.innerHTML || '';
-                const author = msg.querySelector('.chat-author')?.textContent || '';
                 const subtitle = msg.querySelector('.chat-author-subtitle')?.textContent || '';
                 const isSlashCommand = subtitle === 'System Response';
-                messages.push({ type, content, author, subtitle, isSlashCommand });
+                messages.push({ type, content, subtitle, isSlashCommand });
             });
 
             if (messages.length > 0) {
@@ -2525,7 +2525,7 @@
 
                 const author = document.createElement('div');
                 author.className = 'chat-author';
-                author.textContent = msg.author;
+                author.textContent = 'James Studio Bot';
                 contentDiv.appendChild(author);
 
                 // Add badge for bot messages
