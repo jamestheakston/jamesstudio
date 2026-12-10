@@ -1555,9 +1555,55 @@
                     <div class="chat-faq-item">How long does a project take?</div>
                     <div class="chat-faq-item">Do you offer ongoing support?</div>
                 </div>
-                <div class="chat-start-input-container">
+                <div class="chat-start-input-container" style="position: relative;">
                     <input type="text" class="chat-start-input" id="chatStartInput" placeholder="Or type your own question...">
                     <button class="chat-start-btn" id="chatStartBtn">Send</button>
+                    <div class="chat-commands-tooltip" id="chatStartCommandsTooltip">
+                        <div class="chat-command-item" data-cmd="/help">
+                            <span class="chat-command-code">/help</span>
+                            <span class="chat-command-desc">Show available commands</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/clear">
+                            <span class="chat-command-code">/clear</span>
+                            <span class="chat-command-desc">Clear chat history</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/reset">
+                            <span class="chat-command-code">/reset</span>
+                            <span class="chat-command-desc">Reset to welcome screen</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/escalate">
+                            <span class="chat-command-code">/escalate</span>
+                            <span class="chat-command-desc">Get help with issues</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/pricing">
+                            <span class="chat-command-code">/pricing</span>
+                            <span class="chat-command-desc">View pricing information</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/contact">
+                            <span class="chat-command-code">/contact</span>
+                            <span class="chat-command-desc">Get contact details</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/services">
+                            <span class="chat-command-code">/services</span>
+                            <span class="chat-command-desc">Learn about our services</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/about">
+                            <span class="chat-command-code">/about</span>
+                            <span class="chat-command-desc">About James Studio</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/faq">
+                            <span class="chat-command-code">/faq</span>
+                            <span class="chat-command-desc">View frequently asked questions</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/student">
+                            <span class="chat-command-code">/student</span>
+                            <span class="chat-command-desc">Student discount information</span>
+                        </div>
+                        <div class="chat-command-item" data-cmd="/news">
+                            <span class="chat-command-code">/news</span>
+                            <span class="chat-command-desc">Latest news and updates</span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="chat-unavailable" id="chatUnavailable" style="display: none;">
@@ -1587,6 +1633,34 @@
                     <div class="chat-command-item" data-cmd="/escalate">
                         <span class="chat-command-code">/escalate</span>
                         <span class="chat-command-desc">Get help with issues</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/pricing">
+                        <span class="chat-command-code">/pricing</span>
+                        <span class="chat-command-desc">View pricing information</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/contact">
+                        <span class="chat-command-code">/contact</span>
+                        <span class="chat-command-desc">Get contact details</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/services">
+                        <span class="chat-command-code">/services</span>
+                        <span class="chat-command-desc">Learn about our services</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/about">
+                        <span class="chat-command-code">/about</span>
+                        <span class="chat-command-desc">About James Studio</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/faq">
+                        <span class="chat-command-code">/faq</span>
+                        <span class="chat-command-desc">View frequently asked questions</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/student">
+                        <span class="chat-command-code">/student</span>
+                        <span class="chat-command-desc">Student discount information</span>
+                    </div>
+                    <div class="chat-command-item" data-cmd="/news">
+                        <span class="chat-command-code">/news</span>
+                        <span class="chat-command-desc">Latest news and updates</span>
                     </div>
                 </div>
                 <div class="chat-input-row">
@@ -2023,6 +2097,7 @@
         const chatStartBtn = document.getElementById('chatStartBtn');
         const chatStartInput = document.getElementById('chatStartInput');
         const chatInputArea = document.getElementById('chatInputArea');
+        const chatStartCommandsTooltip = document.getElementById('chatStartCommandsTooltip');
         const chatRateLimitOverlay = document.getElementById('chatRateLimitOverlay');
         const chatRateLimitCountdown = document.getElementById('chatRateLimitCountdown');
         const chatFaqItems = document.querySelectorAll('.chat-faq-item');
@@ -2249,6 +2324,9 @@
             if (!chatInputArea.contains(e.target)) {
                 chatCommandsTooltip.classList.remove('show');
             }
+            if (!chatStartInput.parentElement.contains(e.target)) {
+                chatStartCommandsTooltip.classList.remove('show');
+            }
         });
 
         // Handle command selection from tooltip
@@ -2261,10 +2339,24 @@
             });
         });
 
+        // Handle command selection from welcome screen tooltip
+        document.querySelectorAll('#chatStartCommandsTooltip .chat-command-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const cmd = item.getAttribute('data-cmd');
+                chatStartInput.value = cmd;
+                chatStartCommandsTooltip.classList.remove('show');
+                chatStartInput.focus();
+            });
+        });
+
         chatStartBtn.addEventListener('click', () => {
             const message = chatStartInput.value.trim();
             if (message) {
-                startChatWithMessage(message);
+                if (message.startsWith('/')) {
+                    handleSlashCommand(message);
+                } else {
+                    startChatWithMessage(message);
+                }
                 chatStartInput.value = '';
             }
         });
@@ -2273,7 +2365,11 @@
             if (e.key === 'Enter') {
                 const message = chatStartInput.value.trim();
                 if (message) {
-                    startChatWithMessage(message);
+                    if (message.startsWith('/')) {
+                        handleSlashCommand(message);
+                    } else {
+                        startChatWithMessage(message);
+                    }
                     chatStartInput.value = '';
                     chatStartBtn.disabled = true;
                 }
@@ -2283,6 +2379,40 @@
         // Enable/disable start button based on input
         chatStartInput.addEventListener('input', () => {
             chatStartBtn.disabled = !chatStartInput.value.trim();
+
+            // Show/hide commands tooltip for welcome screen
+            const value = chatStartInput.value;
+
+            // Hide if empty or ends with space
+            if (!value || value.endsWith(' ')) {
+                chatStartCommandsTooltip.classList.remove('show');
+                return;
+            }
+
+            // Check if starts with /
+            if (value.startsWith('/')) {
+                const search = value.toLowerCase();
+                const items = chatStartCommandsTooltip.querySelectorAll('.chat-command-item');
+                let hasMatches = false;
+
+                items.forEach(item => {
+                    const cmd = item.getAttribute('data-cmd').toLowerCase();
+                    if (cmd.startsWith(search)) {
+                        item.style.display = 'flex';
+                        hasMatches = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                if (hasMatches) {
+                    chatStartCommandsTooltip.classList.add('show');
+                } else {
+                    chatStartCommandsTooltip.classList.remove('show');
+                }
+            } else {
+                chatStartCommandsTooltip.classList.remove('show');
+            }
         });
 
         // Initialize button state
@@ -2307,10 +2437,21 @@
         // Handle slash commands
         async function handleSlashCommand(command) {
             const cmd = command.toLowerCase();
-            
+
+            // Ensure chat area is visible for commands that need it
+            if (chatWelcome.style.display !== 'none') {
+                chatWelcome.style.display = 'none';
+                chatMessages.style.display = 'flex';
+                chatInputArea.style.display = 'flex';
+                chatBackBtn.style.display = 'flex';
+            }
+
+            // Add user message
+            addMessage(command, 'user');
+
             switch(cmd) {
                 case '/help':
-                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen\n• /escalate - Get help with issues or contact support', 'bot');
+                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen\n• /escalate - Get help with issues or contact support\n• /pricing - View pricing information\n• /contact - Get contact details\n• /services - Learn about our services\n• /about - About James Studio\n• /faq - View frequently asked questions\n• /student - Student discount information\n• /news - Latest news and updates', 'bot');
                     break;
                 case '/clear':
                     chatMessages.innerHTML = '';
@@ -2319,6 +2460,27 @@
                 case '/reset':
                     backToWelcome();
                     addMessage('Chat reset to welcome screen.', 'bot');
+                    break;
+                case '/pricing':
+                    addMessage('## Pricing\n\nEvery project is unique, so we provide custom quotes based on your specific needs. Generally:\n\n• Landing pages: £500-£1,500\n• Small business websites: £1,500-£5,000\n• E-commerce sites: £3,000-£10,000+\n• Custom web applications: £5,000-£20,000+\n\nWe offer a **Price Match Guarantee** - if you find a comparable quote elsewhere, we\'ll match it.\n\nFor an accurate quote, use the contact form or email hello@jamesstudio.uk', 'bot');
+                    break;
+                case '/contact':
+                    addMessage('## Contact Us\n\n**Email:** hello@jamesstudio.uk\n\n**Website:** jamesstudio.uk\n\nYou can also use the contact form on our website for a quick response.', 'bot');
+                    break;
+                case '/services':
+                    addMessage('## Our Services\n\nWe specialize in:\n\n• **Web Development** - Custom websites, landing pages, web applications\n• **Design** - UI/UX design, responsive layouts, modern aesthetics\n• **E-commerce** - Online stores, payment integration, inventory management\n• **Maintenance** - Ongoing support, updates, security monitoring\n• **Consulting** - Technical advice, strategy, performance optimization\n\nAll projects are built to endure with clean, maintainable code.', 'bot');
+                    break;
+                case '/about':
+                    addMessage('## About James Studio\n\nJames Studio is a web development agency focused on building websites that endure. We believe in clean code, thoughtful design, and long-term partnerships.\n\nPart of the **Pillar Group** alongside Classcastle, we bring experience and expertise to every project.\n\n**Our values:**\n• Quality over speed\n• Transparency in pricing and process\n• Long-term client relationships\n• Build to endure', 'bot');
+                    break;
+                case '/faq':
+                    addMessage('## Frequently Asked Questions\n\n**How much does a website cost?**\nEvery project is unique - contact us for a custom quote.\n\n**How long does a project take?**\nTypically 2-8 weeks depending on complexity.\n\n**Do you offer ongoing support?**\nYes, we offer maintenance packages for all projects.\n\n**Do you work with students?**\nYes! Students can get 15-30% discounts. Use /student for more info.\n\nCan I see your previous work?\nCheck out our Work section on the website.', 'bot');
+                    break;
+                case '/student':
+                    addMessage('## Student Discounts\n\nWe offer **15-30% discounts** for students on all services.\n\nTo qualify:\n1. Sign up for a student account at jamesstudio.uk/student\n2. Verify your student status through our partner service\n3. Once verified, you\'ll receive discounted pricing\n\nGet started at jamesstudio.uk/student', 'bot');
+                    break;
+                case '/news':
+                    addMessage('## Latest News\n\nStay updated with our latest articles and announcements.\n\nVisit our News section at jamesstudio.uk/news for:\n• Industry insights\n• Technical articles\n• Company updates\n• Tips and best practices', 'bot');
                     break;
                 case '/escalate':
                     // Extract user info from chat history
