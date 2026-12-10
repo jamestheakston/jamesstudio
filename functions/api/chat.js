@@ -65,6 +65,15 @@ When answering questions, use this information. If the information isn't availab
     if (!groqResponse.ok) {
       const errorData = await groqResponse.text();
       console.error('Groq API error:', errorData);
+
+      // Check for rate limit error
+      if (errorData.toLowerCase().includes('rate limit') || errorData.toLowerCase().includes('rate_limit_exceeded')) {
+        return new Response(JSON.stringify({ response: 'The AI returned an error. Please try again in a few moments.' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
       return new Response(JSON.stringify({ error: `Failed to get response from AI: ${errorData}` }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
