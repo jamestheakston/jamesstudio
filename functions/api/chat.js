@@ -42,9 +42,15 @@ export async function onRequestPost(context) {
             role: 'system',
             content: `You are a helpful assistant for James Studio, a UK-based web development and design agency. Be friendly, professional, and helpful. Keep responses concise and relevant to web development, design, and the agency's services.
 
-${siteContent ? `Here is information about James Studio from their website https://jamesstudio.uk:\n\n${siteContent}` : ''}
+You have access to the latest information from jamesstudio.uk including:
+- Main website content (services, about, contact)
+- Latest news articles and blog posts
+- Student discount information
+- Pricing and project information
 
-When answering questions, use this information. If the information isn't available here, suggest they visit https://jamesstudio.uk for more details or contact hello@jamesstudio.uk.`
+${siteContent ? `Here is the current site content:\n\n${siteContent}` : ''}
+
+When answering questions, use this information. If the information isn't available here, suggest they visit https://jamesstudio.uk for more details or contact hello@jamesstudio.uk. For news-related questions, reference the specific articles when available.`
           },
           {
             role: 'user',
@@ -90,6 +96,10 @@ async function fetchSiteContent() {
       'https://jamesstudio.uk/#services',
       'https://jamesstudio.uk/#about',
       'https://jamesstudio.uk/#contact',
+      'https://jamesstudio.uk/news/ai-and-our-view.html',
+      'https://jamesstudio.uk/news/intelligent_suggestions.html',
+      'https://jamesstudio.uk/news/introducing-pillar-group.html',
+      'https://jamesstudio.uk/news/security-and-php.html',
     ];
 
     let content = '';
