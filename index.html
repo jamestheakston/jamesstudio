@@ -404,6 +404,97 @@
             transform: translateY(-2px);
         }
 
+        .chat-previous-chats-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #404040 100%);
+            border-radius: 12px;
+            color: #FAF9F6;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 16px;
+        }
+
+        .chat-previous-chats-card svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .chat-previous-chats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .chat-previous-chats {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .chat-previous-chats-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .chat-previous-chats-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .chat-previous-chats-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-empty-state {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            padding: 40px 20px;
+        }
+
+        .chat-history-item {
+            padding: 12px 16px;
+            background: #FAF9F6;
+            border: 1px solid #1A1A1A/10;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chat-history-item:hover {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border-color: #1A1A1A;
+        }
+
+        .chat-history-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .chat-history-item-date {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .chat-history-item:hover .chat-history-item-date {
+            color: #ccc;
+        }
+
         .chat-start-input-container {
             display: flex;
             gap: 8px;
@@ -1600,6 +1691,12 @@
                     <div class="chat-faq-item">How long does a project take?</div>
                     <div class="chat-faq-item">Do you offer ongoing support?</div>
                 </div>
+                <div class="chat-previous-chats-card" id="chatPreviousChatsCard">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Previous chats</span>
+                </div>
                 <div class="chat-start-input-container" style="position: relative;">
                     <input type="text" class="chat-start-input" id="chatStartInput" placeholder="Or type your own question...">
                     <button class="chat-start-btn" id="chatStartBtn">Send</button>
@@ -1649,6 +1746,19 @@
                             <span class="chat-command-desc">Latest news and updates</span>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="chat-previous-chats" id="chatPreviousChats" style="display: none;">
+                <div class="chat-previous-chats-header">
+                    <button class="chat-back-btn" id="chatPreviousChatsBack">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <h3>Previous chats</h3>
+                </div>
+                <div class="chat-previous-chats-list" id="chatPreviousChatsList">
+                    <p class="chat-empty-state">No previous chats found</p>
                 </div>
             </div>
             <div class="chat-unavailable" id="chatUnavailable" style="display: none;">
@@ -2144,9 +2254,132 @@
         const chatRateLimitCountdown = document.getElementById('chatRateLimitCountdown');
         const chatFaqItems = document.querySelectorAll('.chat-faq-item');
         const chatUnavailable = document.getElementById('chatUnavailable');
+        const chatPreviousChatsCard = document.getElementById('chatPreviousChatsCard');
+        const chatPreviousChats = document.getElementById('chatPreviousChats');
+        const chatPreviousChatsBack = document.getElementById('chatPreviousChatsBack');
+        const chatPreviousChatsList = document.getElementById('chatPreviousChatsList');
 
         // Set chat availability
         const chatUnavailableVar = false;
+
+        // Chat History Functions
+        let currentChatId = null;
+        let chatHistory = [];
+
+        function saveChatHistory() {
+            const messages = [];
+            chatMessages.querySelectorAll('.chat-message').forEach(msg => {
+                const type = msg.classList.contains('user') ? 'user' : 'bot';
+                const content = msg.querySelector('.chat-bubble')?.innerHTML || '';
+                const author = msg.querySelector('.chat-author')?.textContent || '';
+                const subtitle = msg.querySelector('.chat-author-subtitle')?.textContent || '';
+                messages.push({ type, content, author, subtitle });
+            });
+
+            if (messages.length > 0) {
+                const history = JSON.parse(localStorage.getItem('jamesstudio_chat_history') || '[]');
+                const existingIndex = history.findIndex(h => h.id === currentChatId);
+
+                const chatData = {
+                    id: currentChatId || Date.now().toString(),
+                    title: messages[0]?.content?.replace(/<[^>]*>/g, '').substring(0, 30) || 'New chat',
+                    date: new Date().toISOString(),
+                    messages: messages
+                };
+
+                if (existingIndex >= 0) {
+                    history[existingIndex] = chatData;
+                } else {
+                    history.unshift(chatData);
+                    currentChatId = chatData.id;
+                }
+
+                localStorage.setItem('jamesstudio_chat_history', JSON.stringify(history.slice(0, 20)));
+            }
+        }
+
+        function loadChatHistory() {
+            return JSON.parse(localStorage.getItem('jamesstudio_chat_history') || '[]');
+        }
+
+        function displayChatHistory() {
+            const history = loadChatHistory();
+            chatPreviousChatsList.innerHTML = '';
+
+            if (history.length === 0) {
+                chatPreviousChatsList.innerHTML = '<p class="chat-empty-state">No previous chats found</p>';
+                return;
+            }
+
+            history.forEach(chat => {
+                const item = document.createElement('div');
+                item.className = 'chat-history-item';
+                const date = new Date(chat.date);
+                const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                item.innerHTML = `
+                    <div class="chat-history-item-title">${chat.title}</div>
+                    <div class="chat-history-item-date">${dateStr}</div>
+                `;
+
+                item.addEventListener('click', () => {
+                    restoreChat(chat);
+                });
+
+                chatPreviousChatsList.appendChild(item);
+            });
+        }
+
+        function restoreChat(chat) {
+            currentChatId = chat.id;
+            chatMessages.innerHTML = '';
+
+            chat.messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${msg.type}`;
+
+                const avatar = document.createElement('div');
+                avatar.className = 'chat-avatar';
+                avatar.textContent = msg.type === 'bot' ? 'JS' : 'U';
+                messageDiv.appendChild(avatar);
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'chat-content';
+
+                const author = document.createElement('div');
+                author.className = 'chat-author';
+                author.textContent = msg.author;
+                contentDiv.appendChild(author);
+
+                if (msg.subtitle) {
+                    const subtitle = document.createElement('div');
+                    subtitle.className = 'chat-author-subtitle';
+                    subtitle.textContent = msg.subtitle;
+                    contentDiv.appendChild(subtitle);
+                }
+
+                const bubble = document.createElement('div');
+                bubble.className = 'chat-bubble';
+                bubble.innerHTML = msg.content;
+                contentDiv.appendChild(bubble);
+
+                const timestamp = document.createElement('div');
+                timestamp.className = 'timestamp';
+                const now = new Date();
+                timestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                contentDiv.appendChild(timestamp);
+
+                messageDiv.appendChild(contentDiv);
+                chatMessages.appendChild(messageDiv);
+            });
+
+            chatPreviousChats.style.display = 'none';
+            chatWelcome.style.display = 'none';
+            chatMessages.style.display = 'flex';
+            chatInputArea.style.display = 'flex';
+            chatBackBtn.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
 
         // Initialize send button as disabled
         chatSendBtn.disabled = true;
@@ -2213,11 +2446,13 @@
 
         // Back to welcome screen
         function backToWelcome() {
+            saveChatHistory();
             chatMessages.style.display = 'none';
             chatInputArea.style.display = 'none';
             chatWelcome.style.display = 'flex';
             chatBackBtn.style.display = 'none';
             chatMessages.innerHTML = '';
+            currentChatId = null;
         }
 
         // Get AI response from Cloudflare Function
@@ -2865,6 +3100,26 @@
                 sendMessage();
             }
         });
+
+        // Previous chats card click
+        chatPreviousChatsCard.addEventListener('click', () => {
+            displayChatHistory();
+            chatWelcome.style.display = 'none';
+            chatPreviousChats.style.display = 'flex';
+        });
+
+        // Previous chats back button
+        chatPreviousChatsBack.addEventListener('click', () => {
+            chatPreviousChats.style.display = 'none';
+            chatWelcome.style.display = 'flex';
+        });
+
+        // Save chat history on each message
+        const originalAddMessage = addMessage;
+        addMessage = function(text, type, isSlashCommand = false) {
+            originalAddMessage(text, type, isSlashCommand);
+            setTimeout(saveChatHistory, 100);
+        };
     </script>
 </body>
 </html>
