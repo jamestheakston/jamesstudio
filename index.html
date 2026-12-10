@@ -2513,7 +2513,7 @@
                             });
                             
                             if (response.ok) {
-                                bubble.innerHTML = 'Your issue has been submitted. We\'ll get back to you within 24 hours.';
+                                bubble.innerHTML = '<div style="display: flex; align-items: center; gap: 8px;"><svg style="width: 16px; height: 16px; color: #10B981;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Sorry we couldn\'t resolve your issue. Your problem has been escalated, and you should get a response within 24 hours.</div>';
                             } else {
                                 bubble.innerHTML = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
                             }
