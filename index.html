@@ -978,24 +978,6 @@
             transform: scale(1.1);
         }
 
-        .chat-rating-feedback {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid rgba(26, 26, 26, 0.15);
-            border-radius: 8px;
-            font-size: 13px;
-            font-family: 'Space Grotesk', sans-serif;
-            outline: none;
-            background: #FAF9F6;
-            resize: none;
-            min-height: 60px;
-            margin-bottom: 12px;
-        }
-
-        .chat-rating-feedback:focus {
-            border-color: #1A1A1A;
-        }
-
         .chat-rating-actions {
             display: flex;
             gap: 8px;
@@ -2086,7 +2068,6 @@
                     <span class="chat-rating-emoji" data-rating="4">🙂</span>
                     <span class="chat-rating-emoji" data-rating="5">😊</span>
                 </div>
-                <textarea class="chat-rating-feedback" id="chatRatingFeedback" placeholder="Optional feedback..."></textarea>
                 <div class="chat-rating-actions">
                     <button class="chat-rating-submit" id="chatRatingSubmit">Submit</button>
                     <button class="chat-rating-skip" id="chatRatingSkip">Skip</button>
@@ -2518,7 +2499,6 @@
         const chatRatingBubble = document.getElementById('chatRatingBubble');
         const chatRatingSubmit = document.getElementById('chatRatingSubmit');
         const chatRatingSkip = document.getElementById('chatRatingSkip');
-        const chatRatingFeedback = document.getElementById('chatRatingFeedback');
         const chatPreviousChatsCard = document.getElementById('chatPreviousChatsCard');
         const chatPreviousChats = document.getElementById('chatPreviousChats');
         const chatPreviousChatsBack = document.getElementById('chatPreviousChatsBack');
@@ -3502,7 +3482,6 @@
         function showRatingBubble() {
             chatRatingBubble.classList.add('show');
             selectedRating = null;
-            chatRatingFeedback.value = '';
             document.querySelectorAll('.chat-rating-emoji').forEach(el => el.classList.remove('selected'));
         }
 
@@ -3526,7 +3505,6 @@
                 return;
             }
 
-            const feedback = chatRatingFeedback.value;
             chatRatingSubmit.disabled = true;
             chatRatingSubmit.textContent = 'Submitting...';
 
@@ -3540,7 +3518,6 @@
                     body: JSON.stringify({
                         type: 'chat_rating',
                         rating: selectedRating,
-                        feedback: feedback,
                         timestamp: new Date().toISOString()
                     })
                 });
