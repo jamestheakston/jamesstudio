@@ -575,6 +575,44 @@
             height: 16px;
         }
 
+        .chat-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(26, 26, 26, 0.1);
+        }
+
+        .chat-pagination-btn {
+            background: none;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #1A1A1A;
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-pagination-btn:hover:not(:disabled) {
+            background: #1A1A1A;
+            color: #FAF9F6;
+        }
+
+        .chat-pagination-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .chat-pagination-info {
+            font-size: 12px;
+            color: #666;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
         .chat-previous-chats-list {
             flex: 1;
             overflow-y: auto;
@@ -1988,6 +2026,19 @@
                 <div class="chat-previous-chats-list" id="chatPreviousChatsList">
                     <p class="chat-empty-state">No previous chats found</p>
                 </div>
+                <div class="chat-pagination" id="chatPagination" style="display: none;">
+                    <button class="chat-pagination-btn" id="chatPaginationPrev">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <span class="chat-pagination-info" id="chatPaginationInfo">1 of 1</span>
+                    <button class="chat-pagination-btn" id="chatPaginationNext">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
             <div class="chat-unavailable" id="chatUnavailable" style="display: none;">
                 <div class="chat-unavailable-icon">
@@ -2503,6 +2554,10 @@
         const chatPreviousChats = document.getElementById('chatPreviousChats');
         const chatPreviousChatsBack = document.getElementById('chatPreviousChatsBack');
         const chatPreviousChatsList = document.getElementById('chatPreviousChatsList');
+        const chatPagination = document.getElementById('chatPagination');
+        const chatPaginationPrev = document.getElementById('chatPaginationPrev');
+        const chatPaginationNext = document.getElementById('chatPaginationNext');
+        const chatPaginationInfo = document.getElementById('chatPaginationInfo');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -2568,16 +2623,25 @@
             return JSON.parse(localStorage.getItem('jamesstudio_chat_history') || '[]');
         }
 
+        let currentPage = 1;
+        const chatsPerPage = 5;
+
         function displayChatHistory() {
             const history = loadChatHistory();
             chatPreviousChatsList.innerHTML = '';
 
             if (history.length === 0) {
                 chatPreviousChatsList.innerHTML = '<p class="chat-empty-state">No previous chats found</p>';
+                chatPagination.style.display = 'none';
                 return;
             }
 
-            history.forEach(chat => {
+            const totalPages = Math.ceil(history.length / chatsPerPage);
+            const startIndex = (currentPage - 1) * chatsPerPage;
+            const endIndex = startIndex + chatsPerPage;
+            const pageHistory = history.slice(startIndex, endIndex);
+
+            pageHistory.forEach(chat => {
                 const item = document.createElement('div');
                 item.className = 'chat-history-item';
                 const date = new Date(chat.date);
@@ -2609,12 +2673,40 @@
 
                 chatPreviousChatsList.appendChild(item);
             });
+
+            // Update pagination
+            chatPaginationInfo.textContent = `${currentPage} of ${totalPages}`;
+            chatPaginationPrev.disabled = currentPage === 1;
+            chatPaginationNext.disabled = currentPage === totalPages;
+            chatPagination.style.display = totalPages > 1 ? 'flex' : 'none';
+        }
+
+        function changePage(direction) {
+            const history = loadChatHistory();
+            const totalPages = Math.ceil(history.length / chatsPerPage);
+
+            if (direction === 'next' && currentPage < totalPages) {
+                currentPage++;
+            } else if (direction === 'prev' && currentPage > 1) {
+                currentPage--;
+            }
+
+            displayChatHistory();
         }
 
         function deleteChat(chatId) {
             const history = loadChatHistory();
             const filtered = history.filter(h => h.id !== chatId);
             localStorage.setItem('jamesstudio_chat_history', JSON.stringify(filtered));
+
+            // Reset to page 1 if current page becomes empty
+            const totalPages = Math.ceil(filtered.length / chatsPerPage);
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            } else if (totalPages === 0) {
+                currentPage = 1;
+            }
+
             displayChatHistory();
             checkPreviousChats();
         }
@@ -3451,11 +3543,21 @@
 
         // Previous chats card click
         chatPreviousChatsCard.addEventListener('click', () => {
+            currentPage = 1;
             displayChatHistory();
             chatWelcome.style.display = 'none';
             chatPreviousChats.style.display = 'flex';
             chatPreviousChatsBack.classList.add('visible');
             document.querySelector('.chat-header h3').textContent = 'Previous chats';
+        });
+
+        // Pagination buttons
+        chatPaginationPrev.addEventListener('click', () => {
+            changePage('prev');
+        });
+
+        chatPaginationNext.addEventListener('click', () => {
+            changePage('next');
         });
 
         // Previous chats back button
