@@ -68,9 +68,21 @@ When answering questions, use this information. If the information isn't availab
 
       // Check for rate limit error
       if (errorData.toLowerCase().includes('rate limit') || errorData.toLowerCase().includes('rate_limit_exceeded')) {
-        return new Response(JSON.stringify({ response: 'The AI returned an error. Please try again in a few moments.' }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' },
+        const retryMatch = errorData.match(/Please try again in ([\d.]+)s/i);
+        const retryAfterHeader = Number(groqResponse.headers.get('Retry-After'));
+        const retryAfterSeconds = Math.max(
+          1,
+          Math.ceil(parseFloat(retryMatch?.[1]) || (retryAfterHeader > 0 ? retryAfterHeader : 5))
+        );
+
+        return new Response(JSON.stringify({
+          error: `Rate limit exceeded. Please try again in ${retryAfterSeconds}s.`,
+        }), {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': String(retryAfterSeconds),
+          },
         });
       }
 

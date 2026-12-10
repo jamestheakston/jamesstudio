@@ -2923,6 +2923,8 @@
 
         // Get AI response from Cloudflare Function
         async function getAIResponse(message) {
+            let rateLimitRetries = 0;
+
             while (true) {
                 // Add typing indicator
                 const typingDiv = document.createElement('div');
@@ -2969,6 +2971,12 @@
                     // Check for rate limit error
                     const rateLimitMatch = error.message.match(/Please try again in ([\d.]+)s/);
                     if (rateLimitMatch) {
+                        if (rateLimitRetries >= 1) {
+                            addMessage('The AI service is still rate-limited. Please try again shortly.', 'bot');
+                            return;
+                        }
+                        rateLimitRetries++;
+
                         const waitTime = parseFloat(rateLimitMatch[1]) + 0.5;
                         
                         // Update the last bot message to show rate limited status
