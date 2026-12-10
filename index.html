@@ -2669,6 +2669,7 @@
             chatMessages.innerHTML = '';
             currentChatId = null;
             checkPreviousChats();
+            document.querySelector('.chat-header h3').textContent = 'Chat with us';
         }
 
         // Get AI response from Cloudflare Function
@@ -3323,6 +3324,7 @@
             chatWelcome.style.display = 'none';
             chatPreviousChats.style.display = 'flex';
             chatPreviousChatsBack.classList.add('visible');
+            document.querySelector('.chat-header h3').textContent = 'Previous chats';
         });
 
         // Previous chats back button
