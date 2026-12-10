@@ -325,6 +325,10 @@
             margin: 0;
             font-family: 'Syne', sans-serif;
             letter-spacing: -0.03em;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .chat-header-left {
@@ -343,6 +347,10 @@
             align-items: center;
             justify-content: center;
             transition: opacity 0.2s ease-out;
+        }
+
+        .chat-back-btn.visible {
+            display: flex;
         }
 
         .chat-back-btn:hover {
@@ -503,6 +511,64 @@
 
         .chat-previous-chats-header .chat-back-btn {
             color: #1A1A1A;
+            display: flex;
+        }
+
+        .chat-history-item {
+            padding: 14px 16px;
+            background: white;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.25s ease-out, color 0.25s ease-out, border-color 0.25s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .chat-history-item:hover {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border-color: #1A1A1A;
+        }
+
+        .chat-history-item-content {
+            flex: 1;
+        }
+
+        .chat-history-item-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .chat-history-item-date {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .chat-history-item:hover .chat-history-item-date {
+            color: #ccc;
+        }
+
+        .chat-history-item-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.4;
+            transition: opacity 0.2s ease-out;
+            color: inherit;
+        }
+
+        .chat-history-item-delete:hover {
+            opacity: 1;
+        }
+
+        .chat-history-item-delete svg {
+            width: 16px;
+            height: 16px;
         }
 
         .chat-previous-chats-list {
@@ -2330,9 +2396,17 @@
                 const history = JSON.parse(localStorage.getItem('jamesstudio_chat_history') || '[]');
                 const existingIndex = history.findIndex(h => h.id === currentChatId);
 
+                // Generate AI title if it's a new chat with AI response
+                let title = messages[0]?.content?.replace(/<[^>]*>/g, '').substring(0, 30) || 'New chat';
+                if (existingIndex < 0 && messages.some(m => m.type === 'bot')) {
+                    // Ask AI to generate a title
+                    const userMessage = messages[0]?.content?.replace(/<[^>]*>/g, '') || '';
+                    title = generateChatTitle(userMessage);
+                }
+
                 const chatData = {
                     id: currentChatId || Date.now().toString(),
-                    title: messages[0]?.content?.replace(/<[^>]*>/g, '').substring(0, 30) || 'New chat',
+                    title: title,
                     date: new Date().toISOString(),
                     messages: messages
                 };
@@ -2346,6 +2420,19 @@
 
                 localStorage.setItem('jamesstudio_chat_history', JSON.stringify(history.slice(0, 20)));
             }
+        }
+
+        function generateChatTitle(firstMessage) {
+            // Simple title generation based on first message
+            const msg = firstMessage.toLowerCase();
+            if (msg.includes('price') || msg.includes('cost')) return 'Pricing inquiry';
+            if (msg.includes('service')) return 'Services question';
+            if (msg.includes('contact')) return 'Contact request';
+            if (msg.includes('about')) return 'About us';
+            if (msg.includes('student')) return 'Student discount';
+            if (msg.includes('help')) return 'Help request';
+            if (msg.includes('project')) return 'Project inquiry';
+            return firstMessage.substring(0, 25) + (firstMessage.length > 25 ? '...' : '');
         }
 
         function loadChatHistory() {
@@ -2368,16 +2455,39 @@
                 const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
                 item.innerHTML = `
-                    <div class="chat-history-item-title">${chat.title}</div>
-                    <div class="chat-history-item-date">${dateStr}</div>
+                    <div class="chat-history-item-content">
+                        <div class="chat-history-item-title">${chat.title}</div>
+                        <div class="chat-history-item-date">${dateStr}</div>
+                    </div>
+                    <button class="chat-history-item-delete" data-id="${chat.id}">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
                 `;
 
-                item.addEventListener('click', () => {
-                    restoreChat(chat);
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('.chat-history-item-delete')) {
+                        restoreChat(chat);
+                    }
+                });
+
+                const deleteBtn = item.querySelector('.chat-history-item-delete');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteChat(chat.id);
                 });
 
                 chatPreviousChatsList.appendChild(item);
             });
+        }
+
+        function deleteChat(chatId) {
+            const history = loadChatHistory();
+            const filtered = history.filter(h => h.id !== chatId);
+            localStorage.setItem('jamesstudio_chat_history', JSON.stringify(filtered));
+            displayChatHistory();
+            checkPreviousChats();
         }
 
         function checkPreviousChats() {
@@ -2392,6 +2502,9 @@
         function restoreChat(chat) {
             currentChatId = chat.id;
             chatMessages.innerHTML = '';
+
+            // Update header title
+            document.querySelector('.chat-header h3').textContent = chat.title;
 
             chat.messages.forEach(msg => {
                 const messageDiv = document.createElement('div');
@@ -2436,7 +2549,7 @@
             chatWelcome.style.display = 'none';
             chatMessages.style.display = 'flex';
             chatInputArea.style.display = 'flex';
-            chatBackBtn.style.display = 'flex';
+            chatBackBtn.classList.add('visible');
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
@@ -2465,14 +2578,17 @@
             if (chatWindow.classList.contains('open')) {
                 chatToggleBtn.innerHTML = closeIcon;
 
-                // Show unavailable screen if service is unavailable
-                if (chatUnavailableVar) {
-                    chatWelcome.style.display = 'none';
-                    chatUnavailable.style.display = 'flex';
-                } else {
-                    checkPreviousChats();
-                    chatInput.focus();
-                }
+                // Reset to welcome screen on open
+                chatUnavailable.style.display = 'none';
+                chatWelcome.style.display = 'flex';
+                chatPreviousChats.style.display = 'none';
+                chatMessages.style.display = 'none';
+                chatInputArea.style.display = 'none';
+                chatBackBtn.classList.remove('visible');
+                chatPreviousChatsBack.classList.remove('visible');
+                document.querySelector('.chat-header h3').textContent = 'Chat with us';
+                checkPreviousChats();
+                chatInput.focus();
             } else {
                 chatToggleBtn.innerHTML = chatIcon;
             }
@@ -2483,10 +2599,14 @@
             chatToggleBtn.innerHTML = chatIcon;
 
             // Reset to welcome screen when closing
-            if (chatUnavailableVar) {
-                chatUnavailable.style.display = 'none';
-                chatWelcome.style.display = 'flex';
-            }
+            chatUnavailable.style.display = 'none';
+            chatWelcome.style.display = 'flex';
+            chatPreviousChats.style.display = 'none';
+            chatMessages.style.display = 'none';
+            chatInputArea.style.display = 'none';
+            chatBackBtn.classList.remove('visible');
+            chatPreviousChatsBack.classList.remove('visible');
+            checkPreviousChats();
         });
 
         // Start chat from welcome screen
@@ -2494,7 +2614,10 @@
             chatWelcome.style.display = 'none';
             chatMessages.style.display = 'flex';
             chatInputArea.style.display = 'flex';
-            chatBackBtn.style.display = 'flex';
+            chatBackBtn.classList.add('visible');
+
+            // Reset header title to default
+            document.querySelector('.chat-header h3').textContent = 'Chat with us';
 
             // Add the FAQ item or custom message as user message
             addMessage(message, 'user');
@@ -2513,9 +2636,10 @@
             chatMessages.style.display = 'none';
             chatInputArea.style.display = 'none';
             chatWelcome.style.display = 'flex';
-            chatBackBtn.style.display = 'none';
+            chatBackBtn.classList.remove('visible');
             chatMessages.innerHTML = '';
             currentChatId = null;
+            checkPreviousChats();
         }
 
         // Get AI response from Cloudflare Function
@@ -3169,12 +3293,14 @@
             displayChatHistory();
             chatWelcome.style.display = 'none';
             chatPreviousChats.style.display = 'flex';
+            chatPreviousChatsBack.classList.add('visible');
         });
 
         // Previous chats back button
         chatPreviousChatsBack.addEventListener('click', () => {
             chatPreviousChats.style.display = 'none';
             chatWelcome.style.display = 'flex';
+            chatPreviousChatsBack.classList.remove('visible');
             checkPreviousChats();
         });
 
