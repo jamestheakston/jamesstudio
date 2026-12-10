@@ -2782,9 +2782,11 @@
             checkPreviousChats();
 
             // Show rating bubble if there was chat activity
-            if (chatMessages.children.length > 0) {
-                showRatingBubble();
-            }
+            setTimeout(() => {
+                if (chatMessages.children.length > 0) {
+                    showRatingBubble();
+                }
+            }, 300);
         });
 
         // Start chat from welcome screen
