@@ -580,12 +580,14 @@
             margin-left: 6px;
             cursor: help;
             position: relative;
+            vertical-align: middle;
         }
 
         .chat-author-badge svg {
             width: 14px;
             height: 14px;
             color: #999;
+            display: block;
         }
 
         .chat-author-badge-tooltip {
@@ -2602,7 +2604,7 @@
 
                     const subtitle = document.createElement('div');
                     subtitle.className = 'chat-author-subtitle';
-                    subtitle.textContent = 'Flow';
+                    subtitle.textContent = 'System Response';
                     contentDiv.appendChild(subtitle);
 
                     const bubble = document.createElement('div');
@@ -2824,7 +2826,7 @@
             if (type === 'bot') {
                 const subtitle = document.createElement('div');
                 subtitle.className = 'chat-author-subtitle';
-                subtitle.textContent = isSlashCommand ? 'Flow' : 'Intelligent AI';
+                subtitle.textContent = isSlashCommand ? 'System Response' : 'AI Response';
                 contentDiv.appendChild(subtitle);
             }
 
