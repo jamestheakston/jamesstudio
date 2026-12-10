@@ -3478,96 +3478,15 @@
 
         // Rating bubble functions
         let selectedRating = null;
-        let ratingShown = false;
 
         function showRatingBubble() {
-            if (ratingShown) return;
             chatRatingBubble.classList.add('show');
             selectedRating = null;
             document.querySelectorAll('.chat-rating-emoji').forEach(el => el.classList.remove('selected'));
-            ratingShown = true;
         }
 
         function hideRatingBubble() {
             chatRatingBubble.classList.remove('show');
-            // Reset form after hiding
-            setTimeout(() => {
-                chatRatingBubble.innerHTML = `
-                    <h4>How was your chat experience?</h4>
-                    <div class="chat-rating-emojis">
-                        <span class="chat-rating-emoji" data-rating="1">😠</span>
-                        <span class="chat-rating-emoji" data-rating="2">😕</span>
-                        <span class="chat-rating-emoji" data-rating="3">😐</span>
-                        <span class="chat-rating-emoji" data-rating="4">🙂</span>
-                        <span class="chat-rating-emoji" data-rating="5">😊</span>
-                    </div>
-                    <div class="chat-rating-actions">
-                        <button class="chat-rating-submit" id="chatRatingSubmit">Submit</button>
-                        <button class="chat-rating-skip" id="chatRatingSkip">Skip</button>
-                    </div>
-                `;
-                // Re-attach event listeners
-                attachRatingListeners();
-            }, 300);
-        }
-
-        function attachRatingListeners() {
-            document.querySelectorAll('.chat-rating-emoji').forEach(emoji => {
-                emoji.addEventListener('click', () => {
-                    document.querySelectorAll('.chat-rating-emoji').forEach(el => el.classList.remove('selected'));
-                    emoji.classList.add('selected');
-                    selectedRating = emoji.getAttribute('data-rating');
-                });
-            });
-
-            const submitBtn = document.getElementById('chatRatingSubmit');
-            const skipBtn = document.getElementById('chatRatingSkip');
-
-            if (submitBtn) {
-                submitBtn.addEventListener('click', async () => {
-                    if (!selectedRating) {
-                        alert('Please select a rating');
-                        return;
-                    }
-
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Submitting...';
-
-                    try {
-                        const response = await fetch('https://formspree.io/f/mgopvgjq', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                type: 'chat_rating',
-                                rating: selectedRating,
-                                timestamp: new Date().toISOString()
-                            })
-                        });
-
-                        if (response.ok) {
-                            chatRatingBubble.innerHTML = '<div class="chat-rating-success">Thanks for your feedback!</div>';
-                            setTimeout(hideRatingBubble, 2000);
-                        } else {
-                            alert('Failed to submit. Please try again.');
-                            submitBtn.disabled = false;
-                            submitBtn.textContent = 'Submit';
-                        }
-                    } catch (error) {
-                        alert('Failed to submit. Please try again.');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Submit';
-                    }
-                });
-            }
-
-            if (skipBtn) {
-                skipBtn.addEventListener('click', () => {
-                    hideRatingBubble();
-                });
-            }
         }
 
         // Rating emoji selection
