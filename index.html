@@ -2407,8 +2407,10 @@
                         document.getElementById('escalationSubmit').disabled = false;
                         
                         // Hide loading spinner and show widget
-                        document.getElementById('escalationHcaptchaLoading').style.display = 'none';
-                        document.querySelector('.h-captcha').style.display = 'block';
+                        const loadingDiv = document.getElementById('escalationHcaptchaLoading');
+                        const captchaDiv = document.querySelector('.h-captcha');
+                        if (loadingDiv) loadingDiv.style.display = 'none';
+                        if (captchaDiv) captchaDiv.style.display = 'block';
                     };
                     
                     // Render hCaptcha widget
@@ -2417,6 +2419,18 @@
                             sitekey: '8c22d89e-b17c-47c2-9316-34eacef0f3d2',
                             callback: 'escalationHcaptchaCallback'
                         });
+                        
+                        // Fallback: show widget after 3 seconds if callback doesn't fire
+                        setTimeout(() => {
+                            const loadingDiv = document.getElementById('escalationHcaptchaLoading');
+                            const captchaDiv = document.querySelector('.h-captcha');
+                            if (loadingDiv && loadingDiv.style.display !== 'none') {
+                                loadingDiv.style.display = 'none';
+                            }
+                            if (captchaDiv && captchaDiv.style.display === 'none') {
+                                captchaDiv.style.display = 'block';
+                            }
+                        }, 3000);
                     }
                     
                     // Handle summarize button
