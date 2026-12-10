@@ -525,6 +525,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-height: 48px;
         }
 
         .chat-history-item:hover {
@@ -2389,7 +2390,8 @@
                 const content = msg.querySelector('.chat-bubble')?.innerHTML || '';
                 const author = msg.querySelector('.chat-author')?.textContent || '';
                 const subtitle = msg.querySelector('.chat-author-subtitle')?.textContent || '';
-                messages.push({ type, content, author, subtitle });
+                const isSlashCommand = subtitle === 'System Response';
+                messages.push({ type, content, author, subtitle, isSlashCommand });
             });
 
             if (messages.length > 0) {
@@ -2522,6 +2524,30 @@
                 author.className = 'chat-author';
                 author.textContent = msg.author;
                 contentDiv.appendChild(author);
+
+                // Add badge for bot messages
+                if (msg.type === 'bot') {
+                    const isSlashCommand = msg.isSlashCommand || msg.subtitle === 'System Response';
+                    const badge = document.createElement('span');
+                    badge.className = 'chat-author-badge';
+                    if (isSlashCommand) {
+                        badge.innerHTML = `
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="chat-author-badge-tooltip">Verified system response</span>
+                        `;
+                    } else {
+                        badge.innerHTML = `
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                <line x1="5" y1="19" x2="19" y2="5" stroke="currentColor" stroke-width="2"></line>
+                            </svg>
+                            <span class="chat-author-badge-tooltip">AI - may contain errors</span>
+                        `;
+                    }
+                    author.appendChild(badge);
+                }
 
                 if (msg.subtitle) {
                     const subtitle = document.createElement('div');
