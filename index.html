@@ -568,6 +568,12 @@
             color: #666;
         }
 
+        .chat-author-subtitle {
+            font-size: 10px;
+            font-weight: 400;
+            color: #999;
+        }
+
         .chat-message.user .chat-author {
             text-align: right;
         }
@@ -2451,36 +2457,36 @@
 
             switch(cmd) {
                 case '/help':
-                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen\n• /escalate - Get help with issues or contact support\n• /pricing - View pricing information\n• /contact - Get contact details\n• /services - Learn about our services\n• /about - About James Studio\n• /faq - View frequently asked questions\n• /student - Student discount information\n• /news - Latest news and updates', 'bot');
+                    addMessage('Available commands:\n• /help - Show this help message\n• /clear - Clear chat history\n• /reset - Reset to welcome screen\n• /escalate - Get help with issues or contact support\n• /pricing - View pricing information\n• /contact - Get contact details\n• /services - Learn about our services\n• /about - About James Studio\n• /faq - View frequently asked questions\n• /student - Student discount information\n• /news - Latest news and updates', 'bot', true);
                     break;
                 case '/clear':
                     chatMessages.innerHTML = '';
-                    addMessage('Chat history cleared.', 'bot');
+                    addMessage('Chat history cleared.', 'bot', true);
                     break;
                 case '/reset':
                     backToWelcome();
-                    addMessage('Chat reset to welcome screen.', 'bot');
+                    addMessage('Chat reset to welcome screen.', 'bot', true);
                     break;
                 case '/pricing':
-                    addMessage('## Pricing\n\nEvery project is unique, so we provide custom quotes based on your specific needs. Generally, pricing ranges from **£70-£500** depending on the scope.\n\nWe offer a **Price Match Guarantee** - if you find a comparable quote elsewhere, we\'ll match it.\n\nFor an accurate quote, use the contact form or email hello@jamesstudio.uk', 'bot');
+                    addMessage('## Pricing\n\nEvery project is unique, so we provide custom quotes based on your specific needs. Generally, pricing ranges from **£70-£500** depending on the scope.\n\nWe offer a **Price Match Guarantee** - if you find a comparable quote elsewhere, we\'ll match it.\n\nFor an accurate quote, use the contact form or email hello@jamesstudio.uk', 'bot', true);
                     break;
                 case '/contact':
-                    addMessage('## Contact Us\n\n**Email:** hello@jamesstudio.uk\n\n**Website:** jamesstudio.uk\n\nYou can also use the contact form on our website for a quick response.', 'bot');
+                    addMessage('## Contact Us\n\n**Email:** hello@jamesstudio.uk\n\n**Website:** jamesstudio.uk\n\nYou can also use the contact form on our website for a quick response.', 'bot', true);
                     break;
                 case '/services':
-                    addMessage('## Our Services\n\nWe specialize in:\n\n• **Web Development** - Custom websites, landing pages, web applications\n• **Design** - UI/UX design, responsive layouts, modern aesthetics\n• **E-commerce** - Online stores, payment integration, inventory management\n• **Maintenance** - Ongoing support, updates, security monitoring\n• **Consulting** - Technical advice, strategy, performance optimization\n\nAll projects are built to endure with clean, maintainable code.', 'bot');
+                    addMessage('## Our Services\n\nWe specialize in:\n\n• **Web Development** - Custom websites, landing pages, web applications\n• **Design** - UI/UX design, responsive layouts, modern aesthetics\n• **E-commerce** - Online stores, payment integration, inventory management\n• **Maintenance** - Ongoing support, updates, security monitoring\n• **Consulting** - Technical advice, strategy, performance optimization\n\nAll projects are built to endure with clean, maintainable code.', 'bot', true);
                     break;
                 case '/about':
-                    addMessage('## About James Studio\n\nJames Studio is a web development agency focused on building websites that endure. We believe in clean code, thoughtful design, and long-term partnerships.\n\nPart of the **Pillar Group** alongside Classcastle, we bring experience and expertise to every project.\n\n**Our values:**\n• Quality over speed\n• Transparency in pricing and process\n• Long-term client relationships\n• Build to endure', 'bot');
+                    addMessage('## About James Studio\n\nJames Studio is a web development agency focused on building websites that endure. We believe in clean code, thoughtful design, and long-term partnerships.\n\nPart of the **Pillar Group** alongside Classcastle, we bring experience and expertise to every project.\n\n**Our values:**\n• Quality over speed\n• Transparency in pricing and process\n• Long-term client relationships\n• Build to endure', 'bot', true);
                     break;
                 case '/faq':
-                    addMessage('## Frequently Asked Questions\n\n**How much does a website cost?**\nEvery project is unique - contact us for a custom quote.\n\n**How long does a project take?**\nTypically 2-8 weeks depending on complexity.\n\n**Do you offer ongoing support?**\nYes, we offer maintenance packages for all projects.\n\n**Do you work with students?**\nYes! Students can get 15-30% discounts. Use /student for more info.\n\nCan I see your previous work?\nCheck out our Work section on the website.', 'bot');
+                    addMessage('## Frequently Asked Questions\n\n**How much does a website cost?**\nEvery project is unique - contact us for a custom quote.\n\n**How long does a project take?**\nTypically 2-8 weeks depending on complexity.\n\n**Do you offer ongoing support?**\nYes, we offer maintenance packages for all projects.\n\n**Do you work with students?**\nYes! Students can get 15-30% discounts. Use /student for more info.\n\nCan I see your previous work?\nCheck out our Work section on the website.', 'bot', true);
                     break;
                 case '/student':
-                    addMessage('## Student Discounts\n\nWe offer **15-30% discounts** for students on all services.\n\nTo qualify:\n1. Sign up for a student account at jamesstudio.uk/student\n2. Verify your student status through our partner service\n3. Once verified, you\'ll receive discounted pricing\n\nGet started at jamesstudio.uk/student', 'bot');
+                    addMessage('## Student Discounts\n\nWe offer **15-30% discounts** for students on all services.\n\nTo qualify:\n1. Sign up for a student account at jamesstudio.uk/student\n2. Verify your student status through our partner service\n3. Once verified, you\'ll receive discounted pricing\n\nGet started at jamesstudio.uk/student', 'bot', true);
                     break;
                 case '/news':
-                    addMessage('## Latest News\n\nStay updated with our latest articles and announcements.\n\nVisit our News section at jamesstudio.uk/news for:\n• Industry insights\n• Technical articles\n• Company updates\n• Tips and best practices', 'bot');
+                    addMessage('## Latest News\n\nStay updated with our latest articles and announcements.\n\nVisit our News section at jamesstudio.uk/news for:\n• Industry insights\n• Technical articles\n• Company updates\n• Tips and best practices', 'bot', true);
                     break;
                 case '/escalate':
                     // Extract user info from chat history
@@ -2547,7 +2553,12 @@
                     author.className = 'chat-author';
                     author.textContent = 'James Studio Bot';
                     contentDiv.appendChild(author);
-                    
+
+                    const subtitle = document.createElement('div');
+                    subtitle.className = 'chat-author-subtitle';
+                    subtitle.textContent = 'Flow';
+                    contentDiv.appendChild(subtitle);
+
                     const bubble = document.createElement('div');
                     bubble.className = 'chat-bubble';
                     bubble.innerHTML = formHtml;
@@ -2685,7 +2696,7 @@
                     });
                     break;
                 default:
-                    addMessage(`Unknown command: ${command}. Type /help for available commands.`, 'bot');
+                    addMessage(`Unknown command: ${command}. Type /help for available commands.`, 'bot', true);
             }
         }
 
@@ -2712,7 +2723,7 @@
             chatSendBtn.disabled = false;
         }
 
-        function addMessage(text, type) {
+        function addMessage(text, type, isSlashCommand = false) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${type}`;
 
@@ -2739,6 +2750,14 @@
                 author.textContent = 'You';
             }
             contentDiv.appendChild(author);
+
+            // Add subtitle for bot messages
+            if (type === 'bot') {
+                const subtitle = document.createElement('div');
+                subtitle.className = 'chat-author-subtitle';
+                subtitle.textContent = isSlashCommand ? 'Flow' : 'Intelligent AI';
+                contentDiv.appendChild(subtitle);
+            }
 
             // Create bubble
             const bubble = document.createElement('div');
