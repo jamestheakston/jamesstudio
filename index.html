@@ -3069,31 +3069,13 @@
                 const author = document.createElement('div');
                 author.className = 'chat-author';
                 author.textContent = msg.type === 'bot' ? 'James Studio Bot' : 'You';
-                contentDiv.appendChild(author);
 
                 // Add badge for bot messages
                 if (msg.type === 'bot') {
                     const isSlashCommand = msg.isSlashCommand || msg.subtitle === 'System Response';
-                    const badge = document.createElement('span');
-                    badge.className = 'chat-author-badge';
-                    if (isSlashCommand) {
-                        badge.innerHTML = `
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            <span class="chat-author-badge-tooltip">Verified system response</span>
-                        `;
-                    } else {
-                        badge.innerHTML = `
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                <line x1="5" y1="19" x2="19" y2="5" stroke="currentColor" stroke-width="2"></line>
-                            </svg>
-                            <span class="chat-author-badge-tooltip">AI - may contain errors</span>
-                        `;
-                    }
-                    author.appendChild(badge);
+                    author.appendChild(createBadge(isSlashCommand));
                 }
+                contentDiv.appendChild(author);
 
                 if (msg.subtitle) {
                     const subtitle = document.createElement('div');
@@ -3140,11 +3122,7 @@
                     } catch (e) {
                         // Fall back to plain text if parsing fails
                         console.error('Tag parsing error during restore:', e);
-                        if (typeof marked !== 'undefined') {
-                            bubble.innerHTML = marked.parse(msg.content);
-                        } else {
-                            bubble.textContent = msg.content;
-                        }
+                        bubble.textContent = msg.content;
                     }
                 } else {
                     bubble.textContent = msg.content;
@@ -3338,7 +3316,7 @@
                         if (lastMessage && lastMessage.classList.contains('bot')) {
                             const bubble = lastMessage.querySelector('.chat-bubble');
                             if (bubble) {
-                                bubble.innerHTML = 'Rate limited';
+                                bubble.textContent = 'Rate limited';
                                 
                                 // Add countdown status
                                 const statusDiv = document.createElement('div');
@@ -3797,12 +3775,37 @@
                             });
                             
                             if (response.ok) {
-                                bubble.innerHTML = '<div style="display: flex; align-items: center; gap: 8px;"><svg style="width: 16px; height: 16px; color: #10B981;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Sorry we couldn\'t resolve your issue. Your problem has been escalated, and you should get a response within 24 hours.</div>';
+                                bubble.textContent = '';
+                                const successDiv = document.createElement('div');
+                                successDiv.style.display = 'flex';
+                                successDiv.style.alignItems = 'center';
+                                successDiv.style.gap = '8px';
+
+                                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                                svg.setAttribute('width', '16');
+                                svg.setAttribute('height', '16');
+                                svg.style.color = '#10B981';
+                                svg.setAttribute('fill', 'none');
+                                svg.setAttribute('stroke', 'currentColor');
+                                svg.setAttribute('viewBox', '0 0 24 24');
+                                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                                path.setAttribute('stroke-linecap', 'round');
+                                path.setAttribute('stroke-linejoin', 'round');
+                                path.setAttribute('stroke-width', '2');
+                                path.setAttribute('d', 'M5 13l4 4L19 7');
+                                svg.appendChild(path);
+                                successDiv.appendChild(svg);
+
+                                const textSpan = document.createElement('span');
+                                textSpan.textContent = "Sorry we couldn't resolve your issue. Your problem has been escalated, and you should get a response within 24 hours.";
+                                successDiv.appendChild(textSpan);
+
+                                bubble.appendChild(successDiv);
                             } else {
-                                bubble.innerHTML = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
+                                bubble.textContent = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
                             }
                         } catch (error) {
-                            bubble.innerHTML = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
+                            bubble.textContent = 'Failed to submit issue. Please email hello@jamesstudio.uk directly.';
                         }
                     });
                     break;
@@ -4153,6 +4156,62 @@
             });
         }
 
+        // Helper function to create badge SVG and tooltip using DOM APIs
+        function createBadge(isSlashCommand) {
+            const badge = document.createElement('span');
+            badge.className = 'chat-author-badge';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.style.width = '14px';
+            svg.style.height = '14px';
+            svg.style.color = '#999';
+            svg.style.display = 'block';
+
+            if (isSlashCommand) {
+                // Verified checkmark (no slash)
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('d', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z');
+                svg.appendChild(path);
+
+                const tooltip = document.createElement('span');
+                tooltip.className = 'chat-author-badge-tooltip';
+                tooltip.textContent = 'Verified system response';
+                badge.appendChild(svg);
+                badge.appendChild(tooltip);
+            } else {
+                // AI checkmark with slash
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('d', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z');
+                svg.appendChild(path);
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', '5');
+                line.setAttribute('y1', '19');
+                line.setAttribute('x2', '19');
+                line.setAttribute('y2', '5');
+                line.setAttribute('stroke', 'currentColor');
+                line.setAttribute('stroke-width', '2');
+                svg.appendChild(line);
+
+                const tooltip = document.createElement('span');
+                tooltip.className = 'chat-author-badge-tooltip';
+                tooltip.textContent = 'AI - may contain errors';
+                badge.appendChild(svg);
+                badge.appendChild(tooltip);
+            }
+
+            return badge;
+        }
+
         function addMessage(text, type, isSlashCommand = false) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${type}`;
@@ -4179,29 +4238,7 @@
             author.className = 'chat-author';
             if (type === 'bot') {
                 author.textContent = 'James Studio Bot';
-
-                // Add badge based on message type
-                const badge = document.createElement('span');
-                badge.className = 'chat-author-badge';
-                if (isSlashCommand) {
-                    // Flow - verified checkmark (no slash)
-                    badge.innerHTML = `
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span class="chat-author-badge-tooltip">Verified system response</span>
-                    `;
-                } else {
-                    // AI - checkmark with slash
-                    badge.innerHTML = `
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            <line x1="5" y1="19" x2="19" y2="5" stroke="currentColor" stroke-width="2"></line>
-                        </svg>
-                        <span class="chat-author-badge-tooltip">AI - may contain errors</span>
-                    `;
-                }
-                author.appendChild(badge);
+                author.appendChild(createBadge(isSlashCommand));
             } else {
                 author.textContent = 'You';
             }
@@ -4254,11 +4291,7 @@
                 } catch (e) {
                     // Fall back to plain text if parsing fails
                     console.error('Tag parsing error:', e);
-                    if (typeof marked !== 'undefined') {
-                        bubble.innerHTML = marked.parse(text);
-                    } else {
-                        bubble.textContent = text;
-                    }
+                    bubble.textContent = text;
                 }
             } else {
                 bubble.textContent = text;
