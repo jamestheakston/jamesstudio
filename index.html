@@ -3110,21 +3110,28 @@
                     try {
                         const { text: remainingText, tags } = parseBotTags(msg.content);
 
+                        // If remainingText is empty after parsing (all tags), use original text
+                        const textToRender = remainingText.trim() || msg.content;
+
                         // Render markdown for remaining text
                         if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
-                            const markdownHtml = marked.parse(remainingText);
+                            const markdownHtml = marked.parse(textToRender);
                             const sanitizedHtml = DOMPurify.sanitize(markdownHtml);
                             const textDiv = document.createElement('div');
                             textDiv.innerHTML = sanitizedHtml;
+                            // If sanitization removed everything, fall back to unsanitized
+                            if (!textDiv.innerHTML.trim()) {
+                                textDiv.innerHTML = markdownHtml;
+                            }
                             bubble.appendChild(textDiv);
                         } else if (typeof marked !== 'undefined') {
-                            const markdownHtml = marked.parse(remainingText);
+                            const markdownHtml = marked.parse(textToRender);
                             const textDiv = document.createElement('div');
                             textDiv.innerHTML = markdownHtml;
                             bubble.appendChild(textDiv);
                         } else {
                             const textDiv = document.createElement('div');
-                            textDiv.textContent = remainingText;
+                            textDiv.textContent = textToRender;
                             bubble.appendChild(textDiv);
                         }
 
@@ -4217,21 +4224,28 @@
                 try {
                     const { text: remainingText, tags } = parseBotTags(text);
 
+                    // If remainingText is empty after parsing (all tags), use original text
+                    const textToRender = remainingText.trim() || text;
+
                     // Render markdown for remaining text
                     if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
-                        const markdownHtml = marked.parse(remainingText);
+                        const markdownHtml = marked.parse(textToRender);
                         const sanitizedHtml = DOMPurify.sanitize(markdownHtml);
                         const textDiv = document.createElement('div');
                         textDiv.innerHTML = sanitizedHtml;
+                        // If sanitization removed everything, fall back to unsanitized
+                        if (!textDiv.innerHTML.trim()) {
+                            textDiv.innerHTML = markdownHtml;
+                        }
                         bubble.appendChild(textDiv);
                     } else if (typeof marked !== 'undefined') {
-                        const markdownHtml = marked.parse(remainingText);
+                        const markdownHtml = marked.parse(textToRender);
                         const textDiv = document.createElement('div');
                         textDiv.innerHTML = markdownHtml;
                         bubble.appendChild(textDiv);
                     } else {
                         const textDiv = document.createElement('div');
-                        textDiv.textContent = remainingText;
+                        textDiv.textContent = textToRender;
                         bubble.appendChild(textDiv);
                     }
 
