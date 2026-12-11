@@ -57,6 +57,8 @@
     <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
     <!-- Marked.js for Markdown support -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- DOMPurify for sanitizing HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
     <!-- Google Fonts: Syne (geometric, wide header similar to Kessel-105) & Space Grotesk (modern mono-ish clean body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1224,6 +1226,285 @@
             30% {
                 transform: translateY(-8px);
             }
+        }
+
+        /* Chat Widget Styles */
+        .chat-widget-alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 13px;
+            line-height: 1.4;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-alert.info {
+            background: #EFF6FF;
+            border: 1px solid #3B82F6;
+            color: #1E40AF;
+        }
+
+        .chat-widget-alert.warn {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+        }
+
+        .chat-widget-alert.confirm {
+            background: #D1FAE5;
+            border: 1px solid #10B981;
+            color: #065F46;
+        }
+
+        .chat-widget-alert.error {
+            background: #FEE2E2;
+            border: 1px solid #EF4444;
+            color: #991B1B;
+        }
+
+        .chat-widget-quiz {
+            background: #FAF9F6;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-quiz-question {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .chat-widget-quiz-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Space Grotesk', sans-serif;
+            outline: none;
+            margin-bottom: 8px;
+        }
+
+        .chat-widget-quiz-input:focus {
+            border-color: #1A1A1A;
+        }
+
+        .chat-widget-quiz-check {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-quiz-check:hover {
+            background: #333;
+        }
+
+        .chat-widget-quiz-result {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .chat-widget-quiz-result.correct {
+            color: #10B981;
+        }
+
+        .chat-widget-quiz-result.incorrect {
+            color: #EF4444;
+        }
+
+        .chat-widget-email {
+            background: #FAF9F6;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-email-subject {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+
+        .chat-widget-email-to {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .chat-widget-email-preview {
+            font-size: 13px;
+            color: #1A1A1A;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+        }
+
+        .chat-widget-email-send {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-email-send:hover {
+            background: #333;
+        }
+
+        .chat-widget-form-escalate {
+            margin: 12px 0;
+        }
+
+        .chat-widget-form-escalate-btn {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-form-escalate-btn:hover {
+            background: #333;
+        }
+
+        .chat-widget-custom-form {
+            background: #FAF9F6;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-custom-form-question {
+            margin-bottom: 16px;
+        }
+
+        .chat-widget-custom-form-question:last-child {
+            margin-bottom: 0;
+        }
+
+        .chat-widget-custom-form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+
+        .chat-widget-custom-form-input,
+        .chat-widget-custom-form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Space Grotesk', sans-serif;
+            outline: none;
+        }
+
+        .chat-widget-custom-form-input:focus,
+        .chat-widget-custom-form-textarea:focus {
+            border-color: #1A1A1A;
+        }
+
+        .chat-widget-custom-form-textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .chat-widget-custom-form-bool {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-widget-custom-form-bool-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            border-radius: 8px;
+            background: white;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.2s ease-out;
+        }
+
+        .chat-widget-custom-form-bool-btn:hover {
+            border-color: #1A1A1A;
+        }
+
+        .chat-widget-custom-form-bool-btn.selected {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border-color: #1A1A1A;
+        }
+
+        .chat-widget-custom-form-submit {
+            background: #1A1A1A;
+            color: #FAF9F6;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-top: 16px;
+        }
+
+        .chat-widget-custom-form-submit:hover {
+            background: #333;
+        }
+
+        .chat-widget-custom-form-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .chat-widget-custom-form-submitted {
+            background: #D1FAE5;
+            border: 1px solid #10B981;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-widget-custom-form-submitted-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #065F46;
+            margin-bottom: 8px;
+        }
+
+        .chat-widget-custom-form-submitted-content {
+            font-size: 13px;
+            color: #065F46;
+            line-height: 1.5;
         }
 
     </style>
@@ -2589,14 +2870,24 @@
         // Chat History Functions
         let currentChatId = null;
         let chatHistory = [];
+        let skipAutoSave = false;
 
         function saveChatHistory() {
             const messages = [];
             chatMessages.querySelectorAll('.chat-message').forEach(msg => {
                 const type = msg.classList.contains('user') ? 'user' : 'bot';
-                const content = msg.querySelector('.chat-bubble')?.innerHTML || '';
                 const subtitle = msg.querySelector('.chat-author-subtitle')?.textContent || '';
                 const isSlashCommand = subtitle === 'System Response';
+
+                // For bot messages, save raw text (with tags) for widget restoration
+                // For user messages, save text content
+                let content;
+                if (type === 'bot' && msg.dataset.rawText) {
+                    content = msg.dataset.rawText;
+                } else {
+                    content = msg.querySelector('.chat-bubble')?.textContent || '';
+                }
+
                 messages.push({ type, content, subtitle, isSlashCommand });
             });
 
@@ -2757,6 +3048,9 @@
             currentChatId = chat.id;
             chatMessages.innerHTML = '';
 
+            // Skip auto-save during restore
+            skipAutoSave = true;
+
             // Update header title
             document.querySelector('.chat-header h3').textContent = chat.title;
 
@@ -2774,7 +3068,7 @@
 
                 const author = document.createElement('div');
                 author.className = 'chat-author';
-                author.textContent = 'James Studio Bot';
+                author.textContent = msg.type === 'bot' ? 'James Studio Bot' : 'You';
                 contentDiv.appendChild(author);
 
                 // Add badge for bot messages
@@ -2810,7 +3104,44 @@
 
                 const bubble = document.createElement('div');
                 bubble.className = 'chat-bubble';
-                bubble.innerHTML = msg.content;
+
+                // For bot messages, parse tags and render widgets
+                if (msg.type === 'bot') {
+                    try {
+                        const { text: remainingText, tags } = parseBotTags(msg.content);
+
+                        // Render markdown for remaining text
+                        if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+                            const markdownHtml = marked.parse(remainingText);
+                            const sanitizedHtml = DOMPurify.sanitize(markdownHtml);
+                            const textDiv = document.createElement('div');
+                            textDiv.innerHTML = sanitizedHtml;
+                            bubble.appendChild(textDiv);
+                        } else if (typeof marked !== 'undefined') {
+                            const markdownHtml = marked.parse(remainingText);
+                            const textDiv = document.createElement('div');
+                            textDiv.innerHTML = markdownHtml;
+                            bubble.appendChild(textDiv);
+                        } else {
+                            const textDiv = document.createElement('div');
+                            textDiv.textContent = remainingText;
+                            bubble.appendChild(textDiv);
+                        }
+
+                        // Render widgets
+                        renderTags(tags, bubble);
+                    } catch (e) {
+                        // Fall back to plain text if parsing fails
+                        console.error('Tag parsing error during restore:', e);
+                        if (typeof marked !== 'undefined') {
+                            bubble.innerHTML = marked.parse(msg.content);
+                        } else {
+                            bubble.textContent = msg.content;
+                        }
+                    }
+                } else {
+                    bubble.textContent = msg.content;
+                }
                 contentDiv.appendChild(bubble);
 
                 const timestamp = document.createElement('div');
@@ -2829,6 +3160,9 @@
             chatInputArea.style.display = 'flex';
             chatBackBtn.classList.add('visible');
             chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Re-enable auto-save after restore
+            skipAutoSave = false;
         }
 
         // Initialize send button as disabled
@@ -2935,12 +3269,25 @@
                 chatMessages.scrollTop = chatMessages.scrollHeight;
 
                 try {
+                    // Build conversation history (last ~10 messages)
+                    const messages = [];
+                    chatMessages.querySelectorAll('.chat-message').forEach(msg => {
+                        const type = msg.classList.contains('user') ? 'user' : 'assistant';
+                        const content = msg.querySelector('.chat-bubble')?.textContent || '';
+                        if (content) {
+                            messages.push({ role: type, content });
+                        }
+                    });
+
+                    // Add current message
+                    messages.push({ role: 'user', content: message });
+
                     const response = await fetch('/api/chat', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                         },
-                        body: JSON.stringify({ message }),
+                        body: JSON.stringify({ messages }),
                     });
 
                     if (!response.ok) {
@@ -3480,9 +3827,331 @@
             chatSendBtn.disabled = false;
         }
 
+        // Chat Widget Tag Parser and Renderer
+        function parseBotTags(text) {
+            const tags = [];
+            let remainingText = text;
+
+            // Parse ALERT tags: [ALERT: type: content]
+            const alertRegex = /\[ALERT:\s*(info|warn|confirm|error):\s*([^\]]+)\]/g;
+            remainingText = remainingText.replace(alertRegex, (match, type, content) => {
+                tags.push({ type: 'alert', alertType: type, content: content.trim() });
+                return '';
+            });
+
+            // Parse QUIZ tags: [QUIZ: question: answer]
+            const quizRegex = /\[QUIZ:\s*([^:]+):\s*([^\]]+)\]/g;
+            remainingText = remainingText.replace(quizRegex, (match, question, answer) => {
+                tags.push({ type: 'quiz', question: question.trim(), answer: answer.trim() });
+                return '';
+            });
+
+            // Parse EMAIL tags: [EMAIL: subject: to: content]
+            const emailRegex = /\[EMAIL:\s*([^:]+):\s*([^:]+):\s*([^\]]+)\]/g;
+            remainingText = remainingText.replace(emailRegex, (match, subject, to, content) => {
+                tags.push({ type: 'email', subject: subject.trim(), to: to.trim(), content: content.trim() });
+                return '';
+            });
+
+            // Parse FORM:escalate tags: [FORM:escalate]
+            const escalateRegex = /\[FORM:escalate\]/g;
+            remainingText = remainingText.replace(escalateRegex, (match) => {
+                tags.push({ type: 'escalate' });
+                return '';
+            });
+
+            // Parse custom form tags: [FORM:[custom: Q: a, question, type; b, question, type]]
+            const customFormRegex = /\[FORM:\[custom:\s*Q:\s*([^\]]+)\]\]/g;
+            remainingText = remainingText.replace(customFormRegex, (match, questionsStr) => {
+                try {
+                    const questions = [];
+                    const parts = questionsStr.split(';');
+                    const validTypes = ['bool', 'open', 'no'];
+                    let identifier = 'a';
+
+                    for (const part of parts) {
+                        if (questions.length >= 5) break; // Cap at 5 questions
+                        const segments = part.split(',').map(s => s.trim());
+                        if (segments.length < 3) continue;
+
+                        const qIdentifier = segments[0];
+                        const qText = segments.slice(1, -1).join(',').trim();
+                        const qType = segments[segments.length - 1].trim();
+
+                        if (validTypes.includes(qType) && qText) {
+                            questions.push({ identifier: qIdentifier || identifier, question: qText, type: qType });
+                            identifier = String.fromCharCode(identifier.charCodeAt(0) + 1);
+                        }
+                    }
+
+                    if (questions.length > 0) {
+                        tags.push({ type: 'customForm', questions });
+                    }
+                } catch (e) {
+                    // Malformed tag, ignore
+                }
+                return '';
+            });
+
+            return { text: remainingText, tags };
+        }
+
+        function renderAlertWidget(alertType, content) {
+            const widget = document.createElement('div');
+            widget.className = `chat-widget-alert ${alertType}`;
+            widget.textContent = content;
+            return widget;
+        }
+
+        function renderQuizWidget(question, answer) {
+            const widget = document.createElement('div');
+            widget.className = 'chat-widget-quiz';
+
+            const questionEl = document.createElement('div');
+            questionEl.className = 'chat-widget-quiz-question';
+            questionEl.textContent = question;
+            widget.appendChild(questionEl);
+
+            const input = document.createElement('input');
+            input.className = 'chat-widget-quiz-input';
+            input.type = 'text';
+            input.placeholder = 'Your answer...';
+            widget.appendChild(input);
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'chat-widget-quiz-check';
+            checkBtn.textContent = 'Check';
+            widget.appendChild(checkBtn);
+
+            const resultEl = document.createElement('div');
+            resultEl.className = 'chat-widget-quiz-result';
+            widget.appendChild(resultEl);
+
+            checkBtn.addEventListener('click', () => {
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = answer.trim().toLowerCase();
+                if (userAnswer === correctAnswer) {
+                    resultEl.textContent = 'Correct!';
+                    resultEl.className = 'chat-widget-quiz-result correct';
+                } else {
+                    resultEl.textContent = 'Incorrect. Try again.';
+                    resultEl.className = 'chat-widget-quiz-result incorrect';
+                }
+            });
+
+            return widget;
+        }
+
+        function renderEmailWidget(subject, to, content) {
+            const widget = document.createElement('div');
+            widget.className = 'chat-widget-email';
+
+            const subjectEl = document.createElement('div');
+            subjectEl.className = 'chat-widget-email-subject';
+            subjectEl.textContent = subject;
+            widget.appendChild(subjectEl);
+
+            const toEl = document.createElement('div');
+            toEl.className = 'chat-widget-email-to';
+            toEl.textContent = `To: ${to}`;
+            widget.appendChild(toEl);
+
+            const previewEl = document.createElement('div');
+            previewEl.className = 'chat-widget-email-preview';
+            previewEl.textContent = content.replace(/<>/g, '\n');
+            widget.appendChild(previewEl);
+
+            const sendBtn = document.createElement('button');
+            sendBtn.className = 'chat-widget-email-send';
+            sendBtn.textContent = 'Send email';
+            widget.appendChild(sendBtn);
+
+            sendBtn.addEventListener('click', () => {
+                const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(content.replace(/<>/g, '\n'))}`;
+                window.location.href = mailtoLink;
+            });
+
+            return widget;
+        }
+
+        function renderEscalateWidget() {
+            const widget = document.createElement('div');
+            widget.className = 'chat-widget-form-escalate';
+
+            const btn = document.createElement('button');
+            btn.className = 'chat-widget-form-escalate-btn';
+            btn.textContent = 'Open support form';
+            widget.appendChild(btn);
+
+            btn.addEventListener('click', () => {
+                handleSlashCommand('/escalate');
+            });
+
+            return widget;
+        }
+
+        function renderCustomFormWidget(questions) {
+            const widget = document.createElement('div');
+            widget.className = 'chat-widget-custom-form';
+            let submitted = false;
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'chat-widget-custom-form-question';
+
+                const label = document.createElement('label');
+                label.className = 'chat-widget-custom-form-label';
+                label.textContent = q.question;
+                questionDiv.appendChild(label);
+
+                if (q.type === 'bool') {
+                    const boolDiv = document.createElement('div');
+                    boolDiv.className = 'chat-widget-custom-form-bool';
+
+                    const yesBtn = document.createElement('button');
+                    yesBtn.className = 'chat-widget-custom-form-bool-btn';
+                    yesBtn.textContent = 'Yes';
+                    yesBtn.dataset.identifier = q.identifier;
+                    yesBtn.dataset.value = 'yes';
+                    boolDiv.appendChild(yesBtn);
+
+                    const noBtn = document.createElement('button');
+                    noBtn.className = 'chat-widget-custom-form-bool-btn';
+                    noBtn.textContent = 'No';
+                    noBtn.dataset.identifier = q.identifier;
+                    noBtn.dataset.value = 'no';
+                    boolDiv.appendChild(noBtn);
+
+                    yesBtn.addEventListener('click', () => {
+                        yesBtn.classList.add('selected');
+                        noBtn.classList.remove('selected');
+                    });
+
+                    noBtn.addEventListener('click', () => {
+                        noBtn.classList.add('selected');
+                        yesBtn.classList.remove('selected');
+                    });
+
+                    questionDiv.appendChild(boolDiv);
+                } else if (q.type === 'open') {
+                    const textarea = document.createElement('textarea');
+                    textarea.className = 'chat-widget-custom-form-textarea';
+                    textarea.dataset.identifier = q.identifier;
+                    questionDiv.appendChild(textarea);
+                } else if (q.type === 'no') {
+                    const input = document.createElement('input');
+                    input.className = 'chat-widget-custom-form-input';
+                    input.type = 'number';
+                    input.dataset.identifier = q.identifier;
+                    questionDiv.appendChild(input);
+                }
+
+                widget.appendChild(questionDiv);
+            });
+
+            const submitBtn = document.createElement('button');
+            submitBtn.className = 'chat-widget-custom-form-submit';
+            submitBtn.textContent = 'Submit';
+            widget.appendChild(submitBtn);
+
+            submitBtn.addEventListener('click', () => {
+                if (submitted) return;
+
+                const answers = [];
+                let allAnswered = true;
+
+                questions.forEach(q => {
+                    let answer = '';
+
+                    if (q.type === 'bool') {
+                        const selectedBtn = widget.querySelector(`.chat-widget-custom-form-bool-btn.selected[data-identifier="${q.identifier}"]`);
+                        if (selectedBtn) {
+                            answer = selectedBtn.dataset.value;
+                        } else {
+                            allAnswered = false;
+                        }
+                    } else if (q.type === 'open') {
+                        const textarea = widget.querySelector(`.chat-widget-custom-form-textarea[data-identifier="${q.identifier}"]`);
+                        answer = textarea.value.trim();
+                        if (!answer) allAnswered = false;
+                    } else if (q.type === 'no') {
+                        const input = widget.querySelector(`.chat-widget-custom-form-input[data-identifier="${q.identifier}"]`);
+                        answer = input.value.trim();
+                        if (!answer) allAnswered = false;
+                    }
+
+                    // Strip ; and = from answers
+                    answer = answer.replace(/[;=]/g, '');
+                    answers.push(`${q.identifier}=${answer}`);
+                });
+
+                if (!allAnswered) {
+                    alert('Please answer all questions');
+                    return;
+                }
+
+                submitted = true;
+                submitBtn.disabled = true;
+
+                // Send as user message
+                const resultMessage = `FORM RESULT: ${answers.join('; ')}`;
+                addMessage(resultMessage, 'user', false);
+                getAIResponse(resultMessage);
+
+                // Replace widget with submitted summary
+                const submittedWidget = document.createElement('div');
+                submittedWidget.className = 'chat-widget-custom-form-submitted';
+
+                const title = document.createElement('div');
+                title.className = 'chat-widget-custom-form-submitted-title';
+                title.textContent = 'Form submitted';
+                submittedWidget.appendChild(title);
+
+                const content = document.createElement('div');
+                content.className = 'chat-widget-custom-form-submitted-content';
+                content.textContent = 'Your answers have been sent. The bot will continue based on your responses.';
+                submittedWidget.appendChild(content);
+
+                widget.replaceWith(submittedWidget);
+            });
+
+            return widget;
+        }
+
+        function renderTags(tags, bubble) {
+            tags.forEach(tag => {
+                let widget;
+                switch (tag.type) {
+                    case 'alert':
+                        widget = renderAlertWidget(tag.alertType, tag.content);
+                        break;
+                    case 'quiz':
+                        widget = renderQuizWidget(tag.question, tag.answer);
+                        break;
+                    case 'email':
+                        widget = renderEmailWidget(tag.subject, tag.to, tag.content);
+                        break;
+                    case 'escalate':
+                        widget = renderEscalateWidget();
+                        break;
+                    case 'customForm':
+                        widget = renderCustomFormWidget(tag.questions);
+                        break;
+                    default:
+                        return; // Unknown tag, skip
+                }
+                if (widget) {
+                    bubble.appendChild(widget);
+                }
+            });
+        }
+
         function addMessage(text, type, isSlashCommand = false) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${type}`;
+
+            // Store raw text for saving/restoring with widgets
+            messageDiv.dataset.rawText = text;
 
             // Create avatar
             const avatar = document.createElement('div');
@@ -3543,9 +4212,40 @@
             const bubble = document.createElement('div');
             bubble.className = 'chat-bubble';
 
-            // Parse markdown for bot messages
-            if (type === 'bot' && typeof marked !== 'undefined') {
-                bubble.innerHTML = marked.parse(text);
+            // Parse tags and render markdown for bot messages
+            if (type === 'bot') {
+                try {
+                    const { text: remainingText, tags } = parseBotTags(text);
+
+                    // Render markdown for remaining text
+                    if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+                        const markdownHtml = marked.parse(remainingText);
+                        const sanitizedHtml = DOMPurify.sanitize(markdownHtml);
+                        const textDiv = document.createElement('div');
+                        textDiv.innerHTML = sanitizedHtml;
+                        bubble.appendChild(textDiv);
+                    } else if (typeof marked !== 'undefined') {
+                        const markdownHtml = marked.parse(remainingText);
+                        const textDiv = document.createElement('div');
+                        textDiv.innerHTML = markdownHtml;
+                        bubble.appendChild(textDiv);
+                    } else {
+                        const textDiv = document.createElement('div');
+                        textDiv.textContent = remainingText;
+                        bubble.appendChild(textDiv);
+                    }
+
+                    // Render widgets
+                    renderTags(tags, bubble);
+                } catch (e) {
+                    // Fall back to plain text if parsing fails
+                    console.error('Tag parsing error:', e);
+                    if (typeof marked !== 'undefined') {
+                        bubble.innerHTML = marked.parse(text);
+                    } else {
+                        bubble.textContent = text;
+                    }
+                }
             } else {
                 bubble.textContent = text;
             }
@@ -3611,10 +4311,12 @@
         const originalAddMessage = addMessage;
         addMessage = function(text, type, isSlashCommand = false) {
             originalAddMessage(text, type, isSlashCommand);
-            setTimeout(() => {
-                saveChatHistory();
-                checkPreviousChats();
-            }, 100);
+            if (!skipAutoSave) {
+                setTimeout(() => {
+                    saveChatHistory();
+                    checkPreviousChats();
+                }, 100);
+            }
         };
     </script>
 </body>
