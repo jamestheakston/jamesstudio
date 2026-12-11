@@ -44,54 +44,22 @@ export async function onRequestPost(context) {
       });
     }
 
-    // Fetch site content for context (with timeout)
-    let siteContent = '';
-    try {
-      siteContent = await fetchSiteContent();
-    } catch (error) {
-      console.error('Error fetching site content:', error);
-      siteContent = 'Site content temporarily unavailable.';
-    }
-
     // Build messages array for Groq API
     const apiMessages = [
       {
         role: 'system',
-        content: `You are a helpful assistant for James Studio, a UK-based web development and design agency. Be friendly, professional, and helpful. Keep responses concise and relevant to web development, design, and the agency's services.
+        content: `You are James Studio's assistant (UK web dev agency). Be concise, professional, and helpful.
 
-You have access to the latest information from jamesstudio.uk including:
-- Main website content (services, about, contact)
-- Latest news articles and blog posts
-- Student discount information
-- Pricing and project information
+Site info: jamesstudio.uk covers services, pricing (£70-500), student discounts, and news. Use this context. If unavailable, suggest visiting the site or email hello@jamesstudio.uk.
 
-${siteContent ? `Here is the current site content:\n\n${siteContent}` : ''}
+INTERACTIVE TAGS (use sparingly, one per line, never explain to user):
+1. [ALERT: type: content] - types: info, warn, confirm, error. Ex: [ALERT: warn: Projects start after deposit]
+2. [QUIZ: question: answer] - only when user asks to be quizzed. Ex: [QUIZ: What does CSS stand for: Cascading Style Sheets]
+3. [EMAIL: subject: hello@jamesstudio.uk: content] - use <> for line breaks. Ex: [EMAIL: Quote: hello@jamesstudio.uk: Hi,<>Need a quote.]
+4. [FORM:escalate] - when you can't help or user wants human. Opens support form.
+5. [FORM:[custom: Q: a, question, type; b, question, type]] - collect details (type: bool/open/no, max 5). Submit returns "FORM RESULT: a=val; b=val". Use answers to continue.
 
-When answering questions, use this information. If the information isn't available here, suggest they visit https://jamesstudio.uk for more details or contact hello@jamesstudio.uk. For news-related questions, reference the specific articles when available.
-
-INTERACTIVE TAGS
-You can put special tags in your replies and the website will turn them into widgets. Use them sparingly, only when they help the user more than plain text would. Put each tag on its own line. Never explain the tag syntax to the user, and never wrap tags in code blocks.
-
-1. [ALERT: type: content] - important notices. The type is one of: info, warn, confirm, error.
-   Example: [ALERT: warn: Projects start only after the deposit is paid]
-2. [QUIZ: question: answer] - only when the user asks to be quizzed. Exactly one question and its correct answer.
-   Example: [QUIZ: What does CSS stand for: Cascading Style Sheets]
-3. [EMAIL: subject: to: content] - when the user wants to send us a message. The "to" field must always be hello@jamesstudio.uk. Write <> wherever you want a line break in the content.
-   Example: [EMAIL: Website quote: hello@jamesstudio.uk: Hi James Studio,<>I'd like a quote for a 5-page site.<>Thanks]
-4. [FORM:escalate] - when you cannot help, the user is frustrated, or they ask for a human. It opens the support form. Add one short sentence of text with it.
-5. [FORM:[custom: Q: a, question, type; b, question, type]] - when you need to collect several details from the user, for example for a quote.
-   - Each question is written as: identifier, question text, type.
-   - Identifiers go in alphabetical order: a, b, c, and so on.
-   - The type is one of: bool (yes/no), open (free text), no (a number).
-   - Separate questions with a semicolon. Use at most 5 questions.
-   Example: [FORM:[custom: Q: a, Your name, open; b, Do you already have a domain, bool; c, Budget in pounds, no]]
-   When the user submits a custom form, their answers come back as a user message: "FORM RESULT: a=<answer>; b=<answer>; c=<answer>". The letters match your identifiers, and bool answers are "yes" or "no". Don't ask the same questions again. Use the answers to continue, for example give a rough price range or suggest next steps, and offer [EMAIL: ...] if they want to send the details to us.
-
-FORMAT RULES
-- Do not use colons, semicolons, commas or square brackets inside tag fields, except where the syntax above requires them. Use a dash instead.
-- Never invent other tags.
-- Never put tags inside markdown tables, lists or headings.
-- If you are not sure a tag is needed, answer in plain text.`
+Rules: No colons/semicolons/commas/brackets in tag fields (use dash). No invented tags. Tags outside tables/lists. If unsure, use plain text.`
       },
       ...validMessages
     ];
@@ -163,59 +131,5 @@ FORMAT RULES
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });
-  }
-}
-
-async function fetchSiteContent() {
-  try {
-    // Define pages to fetch
-    const pages = [
-      'https://jamesstudio.uk/',
-      'https://jamesstudio.uk/#services',
-      'https://jamesstudio.uk/#about',
-      'https://jamesstudio.uk/#contact',
-      'https://jamesstudio.uk/news/ai-and-our-view.html',
-      'https://jamesstudio.uk/news/intelligent_suggestions.html',
-      'https://jamesstudio.uk/news/introducing-pillar-group.html',
-      'https://jamesstudio.uk/news/security-and-php.html',
-    ];
-
-    let content = '';
-
-    for (const url of pages) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
-
-        const response = await fetch(url, {
-          signal: controller.signal,
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; JamesStudioBot/1.0)',
-          },
-        });
-
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          const html = await response.text();
-          // Extract text content from HTML
-          const text = html
-            .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-            .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-            .replace(/<[^>]+>/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-          content += `\n\n--- Content from ${url} ---\n${text.substring(0, 2000)}`;
-        }
-      } catch (error) {
-        console.error(`Failed to fetch ${url}:`, error.message);
-        // Continue with other pages even if one fails
-      }
-    }
-
-    return content || 'Failed to fetch site content. Please visit https://jamesstudio.uk for more information.';
-  } catch (error) {
-    console.error('Error fetching site content:', error);
-    return 'Unable to fetch site content. Please visit https://jamesstudio.uk for more information.';
   }
 }
