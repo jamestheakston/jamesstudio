@@ -405,7 +405,7 @@
         .chat-settings-btn svg {
             width: 20px;
             height: 20px;
-            color: #666;
+            color: #FAF9F6;
         }
 
         .chat-settings-modal {
@@ -432,12 +432,14 @@
         .chat-settings-modal-content {
             background-color: #FAF9F6;
             border-radius: 16px;
-            padding: 24px;
-            max-width: 400px;
+            max-width: 700px;
             width: 90%;
+            height: 500px;
             transform: scale(0.9) translateY(20px);
             transition: transform 0.3s ease;
             border: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            overflow: hidden;
         }
 
         .chat-settings-modal.open .chat-settings-modal-content {
@@ -527,6 +529,48 @@
 
         .chat-settings-toggle.active::after {
             transform: translateX(24px);
+        }
+
+        .chat-settings-sidebar {
+            width: 200px;
+            background-color: #1A1A1A;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-settings-sidebar-item {
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #FAF9F6;
+            font-size: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .chat-settings-sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-settings-sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            font-weight: 600;
+        }
+
+        .chat-settings-content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .chat-settings-section {
+            display: none;
+        }
+
+        .chat-settings-section.active {
+            display: block;
         }
 
         .chat-welcome {
@@ -2514,25 +2558,65 @@
     <!-- Chat Settings Modal -->
     <div class="chat-settings-modal" id="chatSettingsModal">
         <div class="chat-settings-modal-content">
-            <div class="chat-settings-modal-header">
-                <h3>Chat Settings</h3>
-                <button class="chat-settings-modal-close" id="chatSettingsModalClose">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+            <div class="chat-settings-sidebar">
+                <div class="chat-settings-sidebar-item active" data-section="general">General</div>
+                <div class="chat-settings-sidebar-item" data-section="appearance">Appearance</div>
+                <div class="chat-settings-sidebar-item" data-section="privacy">Privacy</div>
+                <div class="chat-settings-sidebar-item" data-section="advanced">Advanced</div>
             </div>
-            <div class="chat-settings-item">
-                <span class="chat-settings-item-label">Save chat history</span>
-                <div class="chat-settings-toggle active" id="chatSaveHistoryToggle"></div>
-            </div>
-            <div class="chat-settings-item">
-                <span class="chat-settings-item-label">Sound notifications</span>
-                <div class="chat-settings-toggle" id="chatSoundToggle"></div>
-            </div>
-            <div class="chat-settings-item">
-                <span class="chat-settings-item-label">Auto-open on load</span>
-                <div class="chat-settings-toggle" id="chatAutoOpenToggle"></div>
+            <div class="chat-settings-content">
+                <div class="chat-settings-modal-header">
+                    <h3>Chat Settings</h3>
+                    <button class="chat-settings-modal-close" id="chatSettingsModalClose">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="chat-settings-section active" id="settings-general">
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Save chat history</span>
+                        <div class="chat-settings-toggle active" id="chatSaveHistoryToggle"></div>
+                    </div>
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Sound notifications</span>
+                        <div class="chat-settings-toggle" id="chatSoundToggle"></div>
+                    </div>
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Auto-open on load</span>
+                        <div class="chat-settings-toggle" id="chatAutoOpenToggle"></div>
+                    </div>
+                </div>
+                <div class="chat-settings-section" id="settings-appearance">
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Dark mode</span>
+                        <div class="chat-settings-toggle" id="chatDarkModeToggle"></div>
+                    </div>
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Compact mode</span>
+                        <div class="chat-settings-toggle" id="chatCompactModeToggle"></div>
+                    </div>
+                </div>
+                <div class="chat-settings-section" id="settings-privacy">
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Share analytics</span>
+                        <div class="chat-settings-toggle" id="chatAnalyticsToggle"></div>
+                    </div>
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Allow cookies</span>
+                        <div class="chat-settings-toggle" id="chatCookiesToggle"></div>
+                    </div>
+                </div>
+                <div class="chat-settings-section" id="settings-advanced">
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Debug mode</span>
+                        <div class="chat-settings-toggle" id="chatDebugToggle"></div>
+                    </div>
+                    <div class="chat-settings-item">
+                        <span class="chat-settings-item-label">Developer tools</span>
+                        <div class="chat-settings-toggle" id="chatDevToolsToggle"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -3052,6 +3136,14 @@
         const chatSaveHistoryToggle = document.getElementById('chatSaveHistoryToggle');
         const chatSoundToggle = document.getElementById('chatSoundToggle');
         const chatAutoOpenToggle = document.getElementById('chatAutoOpenToggle');
+        const chatDarkModeToggle = document.getElementById('chatDarkModeToggle');
+        const chatCompactModeToggle = document.getElementById('chatCompactModeToggle');
+        const chatAnalyticsToggle = document.getElementById('chatAnalyticsToggle');
+        const chatCookiesToggle = document.getElementById('chatCookiesToggle');
+        const chatDebugToggle = document.getElementById('chatDebugToggle');
+        const chatDevToolsToggle = document.getElementById('chatDevToolsToggle');
+        const chatSettingsSidebarItems = document.querySelectorAll('.chat-settings-sidebar-item');
+        const chatSettingsSections = document.querySelectorAll('.chat-settings-section');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -3436,6 +3528,70 @@
         if (localStorage.getItem('chatAutoOpen') === 'true') {
             chatAutoOpenToggle.classList.add('active');
         }
+        if (localStorage.getItem('chatDarkMode') === 'true') {
+            chatDarkModeToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatCompactMode') === 'true') {
+            chatCompactModeToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatAnalytics') === 'true') {
+            chatAnalyticsToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatCookies') === 'true') {
+            chatCookiesToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatDebug') === 'true') {
+            chatDebugToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatDevTools') === 'true') {
+            chatDevToolsToggle.classList.add('active');
+        }
+
+        // Sidebar navigation
+        chatSettingsSidebarItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const section = item.dataset.section;
+                
+                // Update sidebar active state
+                chatSettingsSidebarItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Update content active state
+                chatSettingsSections.forEach(s => s.classList.remove('active'));
+                document.getElementById(`settings-${section}`).classList.add('active');
+            });
+        });
+
+        // Additional toggle handlers
+        chatDarkModeToggle.addEventListener('click', () => {
+            chatDarkModeToggle.classList.toggle('active');
+            localStorage.setItem('chatDarkMode', chatDarkModeToggle.classList.contains('active'));
+        });
+
+        chatCompactModeToggle.addEventListener('click', () => {
+            chatCompactModeToggle.classList.toggle('active');
+            localStorage.setItem('chatCompactMode', chatCompactModeToggle.classList.contains('active'));
+        });
+
+        chatAnalyticsToggle.addEventListener('click', () => {
+            chatAnalyticsToggle.classList.toggle('active');
+            localStorage.setItem('chatAnalytics', chatAnalyticsToggle.classList.contains('active'));
+        });
+
+        chatCookiesToggle.addEventListener('click', () => {
+            chatCookiesToggle.classList.toggle('active');
+            localStorage.setItem('chatCookies', chatCookiesToggle.classList.contains('active'));
+        });
+
+        chatDebugToggle.addEventListener('click', () => {
+            chatDebugToggle.classList.toggle('active');
+            localStorage.setItem('chatDebug', chatDebugToggle.classList.contains('active'));
+        });
+
+        chatDevToolsToggle.addEventListener('click', () => {
+            chatDevToolsToggle.classList.toggle('active');
+            localStorage.setItem('chatDevTools', chatDevToolsToggle.classList.contains('active'));
+        });
 
         // Start chat from welcome screen
         async function startChatWithMessage(message) {
