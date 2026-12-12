@@ -573,6 +573,142 @@
             display: block;
         }
 
+        /* Dark mode styles */
+        .chat-window.dark-mode {
+            background-color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-header {
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-header h3 {
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-settings-btn svg {
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-close-btn svg {
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-welcome h3 {
+            color: #FAF9F6;
+        }
+
+        .chat-window.dark-mode .chat-welcome p {
+            color: #999;
+        }
+
+        .chat-window.dark-mode .chat-faq-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #FAF9F6;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-window.dark-mode .chat-faq-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-window.dark-mode .chat-message.user .chat-bubble {
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-message.bot .chat-bubble {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #FAF9F6;
+        }
+
+        .chat-window.dark-mode .chat-message.bot .chat-author {
+            color: #FAF9F6;
+        }
+
+        .chat-window.dark-mode .chat-message.user .chat-author {
+            color: #FAF9F6;
+        }
+
+        .chat-window.dark-mode .chat-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #FAF9F6;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-window.dark-mode .chat-input::placeholder {
+            color: #999;
+        }
+
+        .chat-window.dark-mode .chat-send-btn {
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+        }
+
+        .chat-window.dark-mode .chat-send-btn:hover {
+            background-color: #E5E5E5;
+        }
+
+        .chat-window.dark-mode .chat-powered-by {
+            color: #999;
+        }
+
+        /* Compact mode styles */
+        .chat-window.compact-mode {
+            max-width: 320px;
+        }
+
+        .chat-window.compact-mode .chat-header {
+            padding: 12px 16px;
+        }
+
+        .chat-window.compact-mode .chat-header h3 {
+            font-size: 16px;
+        }
+
+        .chat-window.compact-mode .chat-welcome {
+            padding: 16px;
+        }
+
+        .chat-window.compact-mode .chat-welcome h3 {
+            font-size: 18px;
+        }
+
+        .chat-window.compact-mode .chat-welcome p {
+            font-size: 13px;
+        }
+
+        .chat-window.compact-mode .chat-faq-item {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .chat-window.compact-mode .chat-message {
+            padding: 8px 0;
+        }
+
+        .chat-window.compact-mode .chat-avatar {
+            width: 28px;
+            height: 28px;
+            font-size: 10px;
+        }
+
+        .chat-window.compact-mode .chat-bubble {
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+        .chat-window.compact-mode .chat-input {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .chat-window.compact-mode .chat-send-btn {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
         .chat-welcome {
             padding: 24px;
             text-align: left;
@@ -3148,12 +3284,65 @@
         // Set chat availability
         const chatUnavailableVar = false;
 
+        // Sound notification function
+        function playNotificationSound() {
+            if (localStorage.getItem('chatSound') === 'true') {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.1;
+
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.1);
+            }
+        }
+
+        // Apply settings
+        function applyChatSettings() {
+            // Dark mode
+            if (localStorage.getItem('chatDarkMode') === 'true') {
+                chatWindow.classList.add('dark-mode');
+            } else {
+                chatWindow.classList.remove('dark-mode');
+            }
+
+            // Compact mode
+            if (localStorage.getItem('chatCompactMode') === 'true') {
+                chatWindow.classList.add('compact-mode');
+            } else {
+                chatWindow.classList.remove('compact-mode');
+            }
+
+            // Analytics
+            if (localStorage.getItem('chatAnalytics') === 'true' && typeof window.clarity === 'function') {
+                window.clarity('consentv2', { analytics_storage: 'granted', ad_storage: 'denied' });
+            } else if (typeof window.clarity === 'function') {
+                window.clarity('consentv2', { analytics_storage: 'denied', ad_storage: 'denied' });
+            }
+
+            // Debug mode
+            if (localStorage.getItem('chatDebug') === 'true') {
+                console.log('[Chat Debug] Debug mode enabled');
+            }
+        }
+
         // Chat History Functions
         let currentChatId = null;
         let chatHistory = [];
         let skipAutoSave = false;
 
         function saveChatHistory() {
+            // Check if save history is enabled
+            if (localStorage.getItem('chatSaveHistory') === 'false') {
+                return;
+            }
+
             const messages = [];
             chatMessages.querySelectorAll('.chat-message').forEach(msg => {
                 const type = msg.classList.contains('user') ? 'user' : 'bot';
@@ -3487,6 +3676,18 @@
             checkPreviousChats();
         });
 
+        // Apply settings on load
+        applyChatSettings();
+
+        // Auto-open chat if enabled
+        if (localStorage.getItem('chatAutoOpen') === 'true') {
+            setTimeout(() => {
+                chatWindow.classList.add('open');
+                chatToggleBtn.innerHTML = closeIcon;
+                checkPreviousChats();
+            }, 1000);
+        }
+
         // Settings Modal
         chatSettingsBtn.addEventListener('click', () => {
             chatSettingsModal.classList.add('open');
@@ -3505,7 +3706,14 @@
         // Settings Toggles
         chatSaveHistoryToggle.addEventListener('click', () => {
             chatSaveHistoryToggle.classList.toggle('active');
-            localStorage.setItem('chatSaveHistory', chatSaveHistoryToggle.classList.contains('active'));
+            const isEnabled = chatSaveHistoryToggle.classList.contains('active');
+            localStorage.setItem('chatSaveHistory', isEnabled);
+
+            // Clear history if disabled
+            if (!isEnabled) {
+                localStorage.removeItem('jamesstudio_chat_history');
+                checkPreviousChats();
+            }
         });
 
         chatSoundToggle.addEventListener('click', () => {
@@ -3566,31 +3774,38 @@
         chatDarkModeToggle.addEventListener('click', () => {
             chatDarkModeToggle.classList.toggle('active');
             localStorage.setItem('chatDarkMode', chatDarkModeToggle.classList.contains('active'));
+            applyChatSettings();
         });
 
         chatCompactModeToggle.addEventListener('click', () => {
             chatCompactModeToggle.classList.toggle('active');
             localStorage.setItem('chatCompactMode', chatCompactModeToggle.classList.contains('active'));
+            applyChatSettings();
         });
 
         chatAnalyticsToggle.addEventListener('click', () => {
             chatAnalyticsToggle.classList.toggle('active');
             localStorage.setItem('chatAnalytics', chatAnalyticsToggle.classList.contains('active'));
+            applyChatSettings();
         });
 
         chatCookiesToggle.addEventListener('click', () => {
             chatCookiesToggle.classList.toggle('active');
             localStorage.setItem('chatCookies', chatCookiesToggle.classList.contains('active'));
+            // Trigger cookie banner to update consent
+            showCookieBanner();
         });
 
         chatDebugToggle.addEventListener('click', () => {
             chatDebugToggle.classList.toggle('active');
             localStorage.setItem('chatDebug', chatDebugToggle.classList.contains('active'));
+            applyChatSettings();
         });
 
         chatDevToolsToggle.addEventListener('click', () => {
             chatDevToolsToggle.classList.toggle('active');
             localStorage.setItem('chatDevTools', chatDevToolsToggle.classList.contains('active'));
+            applyChatSettings();
         });
 
         // Start chat from welcome screen
@@ -4696,6 +4911,11 @@
 
             chatMessages.appendChild(messageDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Play notification sound for bot messages
+            if (type === 'bot') {
+                playNotificationSound();
+            }
         }
 
         chatSendBtn.addEventListener('click', () => {
