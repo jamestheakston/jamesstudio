@@ -790,50 +790,6 @@
             background-color: #DC2626;
         }
 
-        /* Context menu for settings info */
-        .settings-info-tooltip {
-            position: absolute;
-            background-color: #1A1A1A;
-            color: #FAF9F6;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            max-width: 250px;
-            z-index: 10000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            display: none;
-        }
-
-        .settings-info-tooltip.active {
-            display: block;
-        }
-
-        .settings-info-tooltip h4 {
-            margin: 0 0 8px 0;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .settings-info-tooltip p {
-            margin: 0;
-            line-height: 1.4;
-            color: #D1D5DB;
-        }
-
-        .info-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 16px;
-            height: 16px;
-            background-color: rgba(0, 0, 0, 0.1);
-            border-radius: 50%;
-            margin-left: 8px;
-            cursor: help;
-            font-size: 10px;
-            color: #666;
-        }
-
         .chat-welcome {
             padding: 24px;
             text-align: left;
@@ -2841,27 +2797,32 @@
                     </button>
                 </div>
                 <div class="chat-settings-section active" id="settings-general">
-                    <div class="chat-settings-item">
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                         <span class="chat-settings-item-label">Save chat history</span>
-                        <div class="chat-settings-toggle active" id="chatSaveHistoryToggle"></div>
+                        <span class="text-xs text-neutral-500">Store your conversations locally for future reference</span>
+                        <div class="chat-settings-toggle active" id="chatSaveHistoryToggle" style="align-self: flex-end;"></div>
                     </div>
-                    <div class="chat-settings-item">
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                         <span class="chat-settings-item-label">Sound notifications</span>
-                        <div class="chat-settings-toggle" id="chatSoundToggle"></div>
+                        <span class="text-xs text-neutral-500">Play a sound when you receive a bot response</span>
+                        <div class="chat-settings-toggle" id="chatSoundToggle" style="align-self: flex-end;"></div>
                     </div>
-                    <div class="chat-settings-item">
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                         <span class="chat-settings-item-label">Auto-open on load</span>
-                        <div class="chat-settings-toggle" id="chatAutoOpenToggle"></div>
+                        <span class="text-xs text-neutral-500">Automatically open the chat when you visit the site</span>
+                        <div class="chat-settings-toggle" id="chatAutoOpenToggle" style="align-self: flex-end;"></div>
                     </div>
                 </div>
                 <div class="chat-settings-section" id="settings-appearance">
-                    <div class="chat-settings-item">
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                         <span class="chat-settings-item-label">Dark mode</span>
-                        <div class="chat-settings-toggle" id="chatDarkModeToggle"></div>
+                        <span class="text-xs text-neutral-500">Use a dark theme for the chat widget</span>
+                        <div class="chat-settings-toggle" id="chatDarkModeToggle" style="align-self: flex-end;"></div>
                     </div>
-                    <div class="chat-settings-item">
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                         <span class="chat-settings-item-label">Compact mode</span>
-                        <div class="chat-settings-toggle" id="chatCompactModeToggle"></div>
+                        <span class="text-xs text-neutral-500">Reduce the size of the chat widget</span>
+                        <div class="chat-settings-toggle" id="chatCompactModeToggle" style="align-self: flex-end;"></div>
                     </div>
                 </div>
                 <div class="chat-settings-section" id="settings-privacy">
@@ -2876,19 +2837,15 @@
                     </div>
                 </div>
                 <div class="chat-settings-section" id="settings-advanced">
-                    <div class="chat-settings-item">
-                        <span class="chat-settings-item-label">
-                            Debug mode
-                            <span class="info-icon" data-info="debug-mode">?</span>
-                        </span>
-                        <div class="chat-settings-toggle" id="chatDebugToggle"></div>
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+                        <span class="chat-settings-item-label">Debug mode</span>
+                        <span class="text-xs text-neutral-500">Show detailed timestamps, token usage, and error details</span>
+                        <div class="chat-settings-toggle" id="chatDebugToggle" style="align-self: flex-end;"></div>
                     </div>
-                    <div class="chat-settings-item">
-                        <span class="chat-settings-item-label">
-                            Developer tools
-                            <span class="info-icon" data-info="dev-tools">?</span>
-                        </span>
-                        <div class="chat-settings-toggle" id="chatDevToolsToggle"></div>
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+                        <span class="chat-settings-item-label">Developer tools</span>
+                        <span class="text-xs text-neutral-500">Display raw JSON responses and testing tools</span>
+                        <div class="chat-settings-toggle" id="chatDevToolsToggle" style="align-self: flex-end;"></div>
                     </div>
                     <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
                         <span class="chat-settings-item-label">Debug ID</span>
@@ -2898,12 +2855,6 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Settings Info Tooltip -->
-    <div class="settings-info-tooltip" id="settingsInfoTooltip">
-        <h4 id="tooltipTitle"></h4>
-        <p id="tooltipContent"></p>
     </div>
 
 
@@ -3428,10 +3379,6 @@
         const chatSettingsSidebarItems = document.querySelectorAll('.chat-settings-sidebar-item');
         const chatSettingsSections = document.querySelectorAll('.chat-settings-section');
         const chatDebugId = document.getElementById('chatDebugId');
-        const settingsInfoTooltip = document.getElementById('settingsInfoTooltip');
-        const tooltipTitle = document.getElementById('tooltipTitle');
-        const tooltipContent = document.getElementById('tooltipContent');
-        const infoIcons = document.querySelectorAll('.info-icon');
         const simulateRateLimitBtn = document.getElementById('simulateRateLimitBtn');
 
         // Set chat availability
@@ -3446,59 +3393,6 @@
             }
             return debugId;
         }
-
-        // Settings info tooltips
-        const settingsInfo = {
-            'debug-mode': {
-                title: 'Debug Mode',
-                content: 'Shows detailed timestamps, token usage for each message, and displays error details directly in the chat for troubleshooting.'
-            },
-            'dev-tools': {
-                title: 'Developer Tools',
-                content: 'Displays raw JSON responses from the AI API and adds a "Simulate Rate Limit" button for testing rate limit behavior.'
-            }
-        };
-
-        infoIcons.forEach(icon => {
-            icon.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const infoKey = icon.dataset.info;
-                const info = settingsInfo[infoKey];
-                
-                if (info) {
-                    tooltipTitle.textContent = info.title;
-                    tooltipContent.textContent = info.content;
-                    
-                    const rect = icon.getBoundingClientRect();
-                    settingsInfoTooltip.style.top = (rect.bottom + 8) + 'px';
-                    settingsInfoTooltip.style.left = rect.left + 'px';
-                    settingsInfoTooltip.classList.add('active');
-                }
-            });
-
-            icon.addEventListener('mouseenter', (e) => {
-                const infoKey = icon.dataset.info;
-                const info = settingsInfo[infoKey];
-                
-                if (info) {
-                    tooltipTitle.textContent = info.title;
-                    tooltipContent.textContent = info.content;
-                    
-                    const rect = icon.getBoundingClientRect();
-                    settingsInfoTooltip.style.top = (rect.bottom + 8) + 'px';
-                    settingsInfoTooltip.style.left = rect.left + 'px';
-                    settingsInfoTooltip.classList.add('active');
-                }
-            });
-
-            icon.addEventListener('mouseleave', () => {
-                settingsInfoTooltip.classList.remove('active');
-            });
-        });
-
-        document.addEventListener('click', () => {
-            settingsInfoTooltip.classList.remove('active');
-        });
 
         // Sound notification function
         function playNotificationSound() {
