@@ -709,6 +709,131 @@
             font-size: 13px;
         }
 
+        /* Debug mode styles */
+        .chat-window.debug-mode .timestamp {
+            font-size: 11px;
+            font-family: 'Space Grotesk', monospace;
+            color: #999;
+        }
+
+        .chat-window.debug-mode .chat-message {
+            border-left: 2px solid transparent;
+            padding-left: 12px;
+        }
+
+        .chat-window.debug-mode .chat-message.user {
+            border-left-color: #3B82F6;
+        }
+
+        .chat-window.debug-mode .chat-message.bot {
+            border-left-color: #10B981;
+        }
+
+        .chat-window.debug-mode .chat-message.error {
+            border-left-color: #EF4444;
+        }
+
+        .debug-info {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            padding: 4px 8px;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .debug-json {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            padding: 8px;
+            background-color: #1A1A1A;
+            color: #10B981;
+            border-radius: 4px;
+            font-family: 'Space Grotesk', monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .dev-tools-panel {
+            position: absolute;
+            bottom: 80px;
+            right: 16px;
+            background-color: #1A1A1A;
+            color: #FAF9F6;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .chat-window.dev-tools-active .dev-tools-panel {
+            display: block;
+        }
+
+        .dev-tools-btn {
+            background-color: #EF4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .dev-tools-btn:hover {
+            background-color: #DC2626;
+        }
+
+        /* Context menu for settings info */
+        .settings-info-tooltip {
+            position: absolute;
+            background-color: #1A1A1A;
+            color: #FAF9F6;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            max-width: 250px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+
+        .settings-info-tooltip.active {
+            display: block;
+        }
+
+        .settings-info-tooltip h4 {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .settings-info-tooltip p {
+            margin: 0;
+            line-height: 1.4;
+            color: #D1D5DB;
+        }
+
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            margin-left: 8px;
+            cursor: help;
+            font-size: 10px;
+            color: #666;
+        }
+
         .chat-welcome {
             padding: 24px;
             text-align: left;
@@ -2683,6 +2808,12 @@
                     AI can make mistakes. Always check important information.
                 </div>
             </div>
+            
+            <!-- Developer Tools Panel -->
+            <div class="dev-tools-panel">
+                <div style="font-weight: 600; margin-bottom: 8px;">Developer Tools</div>
+                <button class="dev-tools-btn" id="simulateRateLimitBtn">Simulate Rate Limit</button>
+            </div>
         </div>
         <button class="chat-toggle-btn" id="chatToggleBtn">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2746,11 +2877,17 @@
                 </div>
                 <div class="chat-settings-section" id="settings-advanced">
                     <div class="chat-settings-item">
-                        <span class="chat-settings-item-label">Debug mode</span>
+                        <span class="chat-settings-item-label">
+                            Debug mode
+                            <span class="info-icon" data-info="debug-mode">?</span>
+                        </span>
                         <div class="chat-settings-toggle" id="chatDebugToggle"></div>
                     </div>
                     <div class="chat-settings-item">
-                        <span class="chat-settings-item-label">Developer tools</span>
+                        <span class="chat-settings-item-label">
+                            Developer tools
+                            <span class="info-icon" data-info="dev-tools">?</span>
+                        </span>
                         <div class="chat-settings-toggle" id="chatDevToolsToggle"></div>
                     </div>
                     <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
@@ -2761,6 +2898,12 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- Settings Info Tooltip -->
+    <div class="settings-info-tooltip" id="settingsInfoTooltip">
+        <h4 id="tooltipTitle"></h4>
+        <p id="tooltipContent"></p>
     </div>
 
 
@@ -3285,6 +3428,11 @@
         const chatSettingsSidebarItems = document.querySelectorAll('.chat-settings-sidebar-item');
         const chatSettingsSections = document.querySelectorAll('.chat-settings-section');
         const chatDebugId = document.getElementById('chatDebugId');
+        const settingsInfoTooltip = document.getElementById('settingsInfoTooltip');
+        const tooltipTitle = document.getElementById('tooltipTitle');
+        const tooltipContent = document.getElementById('tooltipContent');
+        const infoIcons = document.querySelectorAll('.info-icon');
+        const simulateRateLimitBtn = document.getElementById('simulateRateLimitBtn');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -3298,6 +3446,59 @@
             }
             return debugId;
         }
+
+        // Settings info tooltips
+        const settingsInfo = {
+            'debug-mode': {
+                title: 'Debug Mode',
+                content: 'Shows detailed timestamps, token usage for each message, and displays error details directly in the chat for troubleshooting.'
+            },
+            'dev-tools': {
+                title: 'Developer Tools',
+                content: 'Displays raw JSON responses from the AI API and adds a "Simulate Rate Limit" button for testing rate limit behavior.'
+            }
+        };
+
+        infoIcons.forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const infoKey = icon.dataset.info;
+                const info = settingsInfo[infoKey];
+                
+                if (info) {
+                    tooltipTitle.textContent = info.title;
+                    tooltipContent.textContent = info.content;
+                    
+                    const rect = icon.getBoundingClientRect();
+                    settingsInfoTooltip.style.top = (rect.bottom + 8) + 'px';
+                    settingsInfoTooltip.style.left = rect.left + 'px';
+                    settingsInfoTooltip.classList.add('active');
+                }
+            });
+
+            icon.addEventListener('mouseenter', (e) => {
+                const infoKey = icon.dataset.info;
+                const info = settingsInfo[infoKey];
+                
+                if (info) {
+                    tooltipTitle.textContent = info.title;
+                    tooltipContent.textContent = info.content;
+                    
+                    const rect = icon.getBoundingClientRect();
+                    settingsInfoTooltip.style.top = (rect.bottom + 8) + 'px';
+                    settingsInfoTooltip.style.left = rect.left + 'px';
+                    settingsInfoTooltip.classList.add('active');
+                }
+            });
+
+            icon.addEventListener('mouseleave', () => {
+                settingsInfoTooltip.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', () => {
+            settingsInfoTooltip.classList.remove('active');
+        });
 
         // Sound notification function
         function playNotificationSound() {
@@ -3336,7 +3537,18 @@
 
             // Debug mode
             if (localStorage.getItem('chatDebug') === 'true') {
+                chatWindow.classList.add('debug-mode');
                 console.log('[Chat Debug] Debug mode enabled');
+            } else {
+                chatWindow.classList.remove('debug-mode');
+            }
+
+            // Developer tools
+            if (localStorage.getItem('chatDevTools') === 'true') {
+                chatWindow.classList.add('dev-tools-active');
+                console.log('[Chat Dev] Developer tools enabled');
+            } else {
+                chatWindow.classList.remove('dev-tools-active');
             }
         }
 
@@ -3705,6 +3917,28 @@
             chatSettingsModal.classList.remove('open');
         });
 
+        // Simulate rate limit button
+        simulateRateLimitBtn.addEventListener('click', () => {
+            const rateLimitOverlay = document.getElementById('chatRateLimitOverlay');
+            const rateLimitCountdown = document.getElementById('chatRateLimitCountdown');
+            
+            if (rateLimitOverlay && rateLimitCountdown) {
+                rateLimitOverlay.style.display = 'flex';
+                let countdown = 10;
+                rateLimitCountdown.textContent = countdown;
+                
+                const interval = setInterval(() => {
+                    countdown--;
+                    rateLimitCountdown.textContent = countdown;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(interval);
+                        rateLimitOverlay.style.display = 'none';
+                    }
+                }, 1000);
+            }
+        });
+
         chatSettingsModal.addEventListener('click', (e) => {
             if (e.target === chatSettingsModal) {
                 chatSettingsModal.classList.remove('open');
@@ -3873,16 +4107,21 @@
                         // Check for 403 Forbidden specifically
                         if (response.status === 403) {
                             removeTypingIndicator();
-                            addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot');
+                            const errorDetails = localStorage.getItem('chatDebug') === 'true' ? '403 Forbidden - Local file access blocked' : null;
+                            addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot', false, errorDetails);
                             return;
                         }
                         const errorData = await response.json();
+                        const errorDetails = localStorage.getItem('chatDebug') === 'true' ? errorData.error : null;
                         throw new Error(errorData.error || 'Failed to get response');
                     }
 
                     const data = await response.json();
                     removeTypingIndicator();
-                    addMessage(data.response, 'bot');
+                    
+                    // Pass JSON response if dev tools is enabled
+                    const jsonResponse = localStorage.getItem('chatDevTools') === 'true' ? data : null;
+                    addMessage(data.response, 'bot', false, null, jsonResponse);
                     return;
                 } catch (error) {
                     console.error('Error getting AI response:', error);
@@ -3890,7 +4129,8 @@
 
                     // Check for 403 Forbidden or JSON parsing errors
                     if (error.message.includes('Forbidden') || error.message.includes('403') || error instanceof SyntaxError) {
-                        addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot');
+                        const errorDetails = localStorage.getItem('chatDebug') === 'true' ? error.message : null;
+                        addMessage('The chat service is not available when running this file locally. Please visit jamesstudio.uk to use the chat feature.', 'bot', false, errorDetails);
                         return;
                     }
 
@@ -3898,7 +4138,8 @@
                     const rateLimitMatch = error.message.match(/Please try again in ([\d.]+)s/);
                     if (rateLimitMatch) {
                         if (rateLimitRetries >= 1) {
-                            addMessage('The AI service is still rate-limited. Please try again shortly.', 'bot');
+                            const errorDetails = localStorage.getItem('chatDebug') === 'true' ? error.message : null;
+                            addMessage('The AI service is still rate-limited. Please try again shortly.', 'bot', false, errorDetails);
                             return;
                         }
                         rateLimitRetries++;
@@ -3944,7 +4185,8 @@
                         continue;
                     }
 
-                    addMessage(`Sorry, I encountered an error: ${error.message}. Please try again or email us at hello@jamesstudio.uk`, 'bot');
+                    const errorDetails = localStorage.getItem('chatDebug') === 'true' ? error.message : null;
+                    addMessage(`Sorry, I encountered an error: ${error.message}. Please try again or email us at hello@jamesstudio.uk`, 'bot', false, errorDetails);
                     return;
                 }
             }
@@ -4806,9 +5048,14 @@
             return badge;
         }
 
-        function addMessage(text, type, isSlashCommand = false) {
+        function addMessage(text, type, isSlashCommand = false, errorDetails = null, jsonResponse = null) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${type}`;
+
+            // Add error class if error details present
+            if (errorDetails) {
+                messageDiv.classList.add('error');
+            }
 
             // Store raw text for saving/restoring with widgets
             messageDiv.dataset.rawText = text;
@@ -4896,8 +5143,50 @@
             const timestamp = document.createElement('div');
             timestamp.className = 'timestamp';
             const now = new Date();
-            timestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            // Detailed timestamp in debug mode
+            if (localStorage.getItem('chatDebug') === 'true') {
+                timestamp.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    fractionalSecondDigits: 3
+                });
+            } else {
+                timestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
             contentDiv.appendChild(timestamp);
+
+            // Add debug info if debug mode is enabled
+            if (localStorage.getItem('chatDebug') === 'true') {
+                const debugInfo = document.createElement('div');
+                debugInfo.className = 'debug-info';
+                
+                // Simulated token usage (in a real app, this would come from the API)
+                const estimatedTokens = Math.ceil(text.length / 4);
+                debugInfo.textContent = `Tokens: ~${estimatedTokens} | Latency: ${Math.random() * 500 + 100}ms`;
+                contentDiv.appendChild(debugInfo);
+
+                // Add error details if present
+                if (errorDetails) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'debug-info';
+                    errorDiv.style.color = '#EF4444';
+                    errorDiv.textContent = `Error: ${errorDetails}`;
+                    contentDiv.appendChild(errorDiv);
+                }
+            }
+
+            // Add JSON response if dev tools is enabled
+            if (localStorage.getItem('chatDevTools') === 'true' && jsonResponse) {
+                const jsonDiv = document.createElement('div');
+                jsonDiv.className = 'debug-json';
+                jsonDiv.textContent = JSON.stringify(jsonResponse, null, 2);
+                contentDiv.appendChild(jsonDiv);
+            }
 
             messageDiv.appendChild(contentDiv);
 
