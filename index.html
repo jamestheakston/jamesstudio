@@ -321,6 +321,12 @@
             justify-content: space-between;
         }
 
+        .chat-header-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
         .chat-header h3 {
             font-size: 18px;
             font-weight: 700;
@@ -378,6 +384,149 @@
         .chat-close-btn svg {
             width: 24px;
             height: 24px;
+        }
+
+        .chat-settings-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+            border-radius: 8px;
+        }
+
+        .chat-settings-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-settings-btn svg {
+            width: 20px;
+            height: 20px;
+            color: #666;
+        }
+
+        .chat-settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .chat-settings-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chat-settings-modal-content {
+            background-color: #FAF9F6;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-settings-modal.open .chat-settings-modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .chat-settings-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .chat-settings-modal-header h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1A1A1A;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .chat-settings-modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .chat-settings-modal-close:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-settings-modal-close svg {
+            width: 20px;
+            height: 20px;
+            color: #666;
+        }
+
+        .chat-settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .chat-settings-item-label {
+            font-size: 14px;
+            color: #1A1A1A;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .chat-settings-toggle {
+            width: 48px;
+            height: 24px;
+            background-color: #E5E5E5;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .chat-settings-toggle.active {
+            background-color: #1A1A1A;
+        }
+
+        .chat-settings-toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+
+        .chat-settings-toggle.active::after {
+            transform: translateX(24px);
         }
 
         .chat-welcome {
@@ -2171,11 +2320,19 @@
                     </button>
                     <h3>Chat with us</h3>
                 </div>
-                <button class="chat-close-btn" id="chatCloseBtn">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <div class="chat-header-right">
+                    <button class="chat-settings-btn" id="chatSettingsBtn">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                    <button class="chat-close-btn" id="chatCloseBtn">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
             <div class="chat-welcome" id="chatWelcome">
                 <h3>Welcome to James Studio 👋</h3>
@@ -2352,6 +2509,32 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
             </svg>
         </button>
+    </div>
+
+    <!-- Chat Settings Modal -->
+    <div class="chat-settings-modal" id="chatSettingsModal">
+        <div class="chat-settings-modal-content">
+            <div class="chat-settings-modal-header">
+                <h3>Chat Settings</h3>
+                <button class="chat-settings-modal-close" id="chatSettingsModalClose">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="chat-settings-item">
+                <span class="chat-settings-item-label">Save chat history</span>
+                <div class="chat-settings-toggle active" id="chatSaveHistoryToggle"></div>
+            </div>
+            <div class="chat-settings-item">
+                <span class="chat-settings-item-label">Sound notifications</span>
+                <div class="chat-settings-toggle" id="chatSoundToggle"></div>
+            </div>
+            <div class="chat-settings-item">
+                <span class="chat-settings-item-label">Auto-open on load</span>
+                <div class="chat-settings-toggle" id="chatAutoOpenToggle"></div>
+            </div>
+        </div>
     </div>
 
 
@@ -2863,6 +3046,12 @@
         const chatPaginationNext = document.getElementById('chatPaginationNext');
         const chatPaginationInfo = document.getElementById('chatPaginationInfo');
         const chatClearAllBtn = document.getElementById('chatClearAllBtn');
+        const chatSettingsBtn = document.getElementById('chatSettingsBtn');
+        const chatSettingsModal = document.getElementById('chatSettingsModal');
+        const chatSettingsModalClose = document.getElementById('chatSettingsModalClose');
+        const chatSaveHistoryToggle = document.getElementById('chatSaveHistoryToggle');
+        const chatSoundToggle = document.getElementById('chatSoundToggle');
+        const chatAutoOpenToggle = document.getElementById('chatAutoOpenToggle');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -3205,6 +3394,48 @@
             chatPreviousChatsBack.classList.remove('visible');
             checkPreviousChats();
         });
+
+        // Settings Modal
+        chatSettingsBtn.addEventListener('click', () => {
+            chatSettingsModal.classList.add('open');
+        });
+
+        chatSettingsModalClose.addEventListener('click', () => {
+            chatSettingsModal.classList.remove('open');
+        });
+
+        chatSettingsModal.addEventListener('click', (e) => {
+            if (e.target === chatSettingsModal) {
+                chatSettingsModal.classList.remove('open');
+            }
+        });
+
+        // Settings Toggles
+        chatSaveHistoryToggle.addEventListener('click', () => {
+            chatSaveHistoryToggle.classList.toggle('active');
+            localStorage.setItem('chatSaveHistory', chatSaveHistoryToggle.classList.contains('active'));
+        });
+
+        chatSoundToggle.addEventListener('click', () => {
+            chatSoundToggle.classList.toggle('active');
+            localStorage.setItem('chatSound', chatSoundToggle.classList.contains('active'));
+        });
+
+        chatAutoOpenToggle.addEventListener('click', () => {
+            chatAutoOpenToggle.classList.toggle('active');
+            localStorage.setItem('chatAutoOpen', chatAutoOpenToggle.classList.contains('active'));
+        });
+
+        // Load saved settings
+        if (localStorage.getItem('chatSaveHistory') === 'false') {
+            chatSaveHistoryToggle.classList.remove('active');
+        }
+        if (localStorage.getItem('chatSound') === 'true') {
+            chatSoundToggle.classList.add('active');
+        }
+        if (localStorage.getItem('chatAutoOpen') === 'true') {
+            chatAutoOpenToggle.classList.add('active');
+        }
 
         // Start chat from welcome screen
         async function startChatWithMessage(message) {
