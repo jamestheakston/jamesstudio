@@ -2852,6 +2852,11 @@
                         <input type="text" id="chatDebugId" class="chat-settings-input" readonly style="width: 100%; padding: 8px 12px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; background-color: rgba(0, 0, 0, 0.05); font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #666;">
                         <span class="text-xs text-neutral-500">This unique identifier helps link your chat sessions to your account for support and debugging purposes.</span>
                     </div>
+                    <div class="chat-settings-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                        <span class="chat-settings-item-label">Local Storage</span>
+                        <div id="localStorageDisplay" style="width: 100%; padding: 8px 12px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; background-color: rgba(0, 0, 0, 0.05); font-family: 'Space Grotesk', monospace; font-size: 11px; color: #666; max-height: 150px; overflow-y: auto; white-space: pre-wrap;"></div>
+                        <button id="refreshLocalStorageBtn" style="margin-top: 4px; padding: 4px 8px; font-size: 11px; background-color: rgba(0, 0, 0, 0.1); border: none; border-radius: 4px; cursor: pointer;">Refresh</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3380,6 +3385,8 @@
         const chatSettingsSections = document.querySelectorAll('.chat-settings-section');
         const chatDebugId = document.getElementById('chatDebugId');
         const simulateRateLimitBtn = document.getElementById('simulateRateLimitBtn');
+        const localStorageDisplay = document.getElementById('localStorageDisplay');
+        const refreshLocalStorageBtn = document.getElementById('refreshLocalStorageBtn');
 
         // Set chat availability
         const chatUnavailableVar = false;
@@ -3392,6 +3399,37 @@
                 localStorage.setItem('chatDebugId', debugId);
             }
             return debugId;
+        }
+
+        // Display localStorage contents
+        function displayLocalStorage() {
+            const chatKeys = [
+                'chatSaveHistory',
+                'chatSound',
+                'chatAutoOpen',
+                'chatDarkMode',
+                'chatCompactMode',
+                'chatDebug',
+                'chatDevTools',
+                'chatDebugId',
+                'jamesstudio_chat_history'
+            ];
+
+            let output = '';
+            chatKeys.forEach(key => {
+                const value = localStorage.getItem(key);
+                if (value !== null) {
+                    // Truncate long values
+                    const displayValue = value.length > 50 ? value.substring(0, 50) + '...' : value;
+                    output += `${key}: ${displayValue}\n`;
+                }
+            });
+
+            if (output === '') {
+                output = 'No chat settings saved yet.';
+            }
+
+            localStorageDisplay.textContent = output;
         }
 
         // Sound notification function
@@ -3850,16 +3888,19 @@
                 localStorage.removeItem('jamesstudio_chat_history');
                 checkPreviousChats();
             }
+            displayLocalStorage();
         });
 
         chatSoundToggle.addEventListener('click', () => {
             chatSoundToggle.classList.toggle('active');
             localStorage.setItem('chatSound', chatSoundToggle.classList.contains('active'));
+            displayLocalStorage();
         });
 
         chatAutoOpenToggle.addEventListener('click', () => {
             chatAutoOpenToggle.classList.toggle('active');
             localStorage.setItem('chatAutoOpen', chatAutoOpenToggle.classList.contains('active'));
+            displayLocalStorage();
         });
 
         // Load saved settings
@@ -3869,6 +3910,12 @@
 
         // Set debug ID
         chatDebugId.value = getDebugId();
+
+        // Display localStorage
+        displayLocalStorage();
+
+        // Refresh localStorage button
+        refreshLocalStorageBtn.addEventListener('click', displayLocalStorage);
         if (localStorage.getItem('chatSound') === 'true') {
             chatSoundToggle.classList.add('active');
         }
@@ -3908,24 +3955,28 @@
             chatDarkModeToggle.classList.toggle('active');
             localStorage.setItem('chatDarkMode', chatDarkModeToggle.classList.contains('active'));
             applyChatSettings();
+            displayLocalStorage();
         });
 
         chatCompactModeToggle.addEventListener('click', () => {
             chatCompactModeToggle.classList.toggle('active');
             localStorage.setItem('chatCompactMode', chatCompactModeToggle.classList.contains('active'));
             applyChatSettings();
+            displayLocalStorage();
         });
 
         chatDebugToggle.addEventListener('click', () => {
             chatDebugToggle.classList.toggle('active');
             localStorage.setItem('chatDebug', chatDebugToggle.classList.contains('active'));
             applyChatSettings();
+            displayLocalStorage();
         });
 
         chatDevToolsToggle.addEventListener('click', () => {
             chatDevToolsToggle.classList.toggle('active');
             localStorage.setItem('chatDevTools', chatDevToolsToggle.classList.contains('active'));
             applyChatSettings();
+            displayLocalStorage();
         });
 
         // Start chat from welcome screen
