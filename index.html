@@ -2214,14 +2214,89 @@
                 </svg>
             </button>
 
-            <div class="flex justify-center gap-2 mt-10" aria-label="Choose testimonial">
+            <div class="flex justify-center items-center gap-2 mt-10" aria-label="Choose testimonial">
                 <button type="button" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-[#1A1A1A] transition-all" aria-label="Show testimonial 1" aria-current="true"></button>
                 <button type="button" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-[#1A1A1A]/20 transition-all" aria-label="Show testimonial 2" aria-current="false"></button>
                 <button type="button" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-[#1A1A1A]/20 transition-all" aria-label="Show testimonial 3" aria-current="false"></button>
+                <button id="testimonialPause" type="button" aria-label="Pause testimonial slideshow"
+                        class="ml-3 w-8 h-8 rounded-full border border-[#1A1A1A]/15 bg-white flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors">
+                    <svg id="testimonialPauseIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 5h4v14H6zM14 5h4v14h-4z"></path>
+                    </svg>
+                    <svg id="testimonialPlayIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 5l12 7-12 7z"></path>
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
 </section>
+
+    <!-- News Section -->
+    <section id="news" class="border-t border-[#1A1A1A]/10 bg-neutral-100/50 py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+                <div class="space-y-4">
+                    <p class="text-xs uppercase font-bold tracking-widest text-neutral-400">03 / News</p>
+                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">News</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News Article - Pinned -->
+                <a href="/news/ai-and-our-view" class="group cursor-pointer block">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
+                             alt="AI and our POV"
+                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                             loading="lazy">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+                            <svg class="w-4 h-4 text-[#1A1A1A]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.9894 4.9502L16.52 4.42014L16.52 4.42014L15.9894 4.9502ZM19.0717 8.03562L18.5411 8.56568L18.5411 8.56568L19.0717 8.03562ZM8.73845 19.429L8.20785 19.9591L8.73845 19.429ZM4.62176 15.3081L5.15236 14.7781L4.62176 15.3081ZM17.567 14.9943L17.3032 14.2922L17.567 14.9943ZM15.6499 15.7146L15.9137 16.4167L15.6499 15.7146ZM8.33227 8.38177L7.62805 8.12375H7.62805L8.33227 8.38177ZM9.02673 6.48636L9.73095 6.74438L9.02673 6.48636ZM5.84512 10.6735L6.04445 11.3965H6.04445L5.84512 10.6735ZM7.30174 10.1351L6.86354 9.52646L6.86354 9.52646L7.30174 10.1351ZM7.6759 9.79038L8.24673 10.2768H8.24673L7.6759 9.79038ZM14.2511 16.3805L14.7421 16.9475L14.7421 16.9475L14.2511 16.3805ZM13.3807 18.2012L12.6575 18.0022V18.0022L13.3807 18.2012ZM13.917 16.7466L13.3076 16.3094L13.3076 16.3094L13.917 16.7466ZM2.71854 12.7552L1.96855 12.76V12.76L2.71854 12.7552ZM2.93053 11.9521L2.28061 11.5778H2.28061L2.93053 11.9521ZM11.3053 21.3431L11.3064 20.5931H11.3064L11.3053 21.3431ZM12.0933 21.1347L11.7216 20.4833L11.7216 20.4833L12.0933 21.1347ZM11.6973 2.03606L11.8589 2.76845L11.6973 2.03606ZM15.4588 5.48026L18.5411 8.56568L19.6023 7.50556L16.52 4.42014L15.4588 5.48026ZM9.26905 18.8989L5.15236 14.7781L4.09116 15.8382L8.20785 19.9591L9.26905 18.8989ZM17.3032 14.2922L15.3861 15.0125L15.9137 16.4167L17.8308 15.6964L17.3032 14.2922ZM9.03649 8.63979L9.73095 6.74438L8.32251 6.22834L7.62805 8.12375L9.03649 8.63979ZM6.04445 11.3965C6.75591 11.2003 7.29726 11.0625 7.73995 10.7438L6.86354 9.52646C6.6906 9.65097 6.46608 9.72428 5.64578 9.95044L6.04445 11.3965ZM7.62805 8.12375C7.3351 8.92332 7.24345 9.14153 7.10507 9.30391L8.24673 10.2768C8.60048 9.86175 8.78237 9.33337 9.03649 8.63979L7.62805 8.12375ZM7.73995 10.7438C7.92704 10.6091 8.09719 10.4523 8.24673 10.2768L7.10507 9.30391C7.03377 9.38757 6.95268 9.46229 6.86354 9.52646L7.73995 10.7438ZM15.3861 15.0125C14.697 15.2714 14.1717 15.4571 13.7601 15.8135L14.7421 16.9475C14.9029 16.8082 15.1193 16.7152 15.9137 16.4167L15.3861 15.... [truncated 2512 chars]
+                                <path opacity="0.5" d="M1.4694 21.4697C1.17666 21.7627 1.1769 22.2376 1.46994 22.5304C1.76298 22.8231 2.23786 22.8229 2.5306 22.5298L1.4694 21.4697ZM7.18383 17.8719C7.47657 17.5788 7.47633 17.1039 7.18329 16.8112C6.89024 16.5185 6.41537 16.5187 6.12263 16.8117L7.18383 17.8719ZM2.5306 22.5298L7.18383 17.8719L6.12263 16.8117L1.4694 21.4697L2.5306 22.5298Z" fill="#1C274C"></path>
+                            </svg>
+                            <span class="text-xs font-semibold text-[#1A1A1A]">Pinned</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <span class="text-xs uppercase font-semibold text-neutral-400">November 2026</span>
+                        <h3 class="text-xl font-bold group-hover:underline">AI and our POV</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed">Our perspective on artificial intelligence and its role in modern web development.</p>
+                    </div>
+                </a>
+
+                <!-- News Article - Security -->
+                <a href="/news/security-and-php" class="group cursor-pointer block">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
+                             alt="Security and PHP"
+                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                             loading="lazy">
+                    </div>
+                    <div class="space-y-3">
+                        <span class="text-xs uppercase font-semibold text-neutral-400">October 2026</span>
+                        <h3 class="text-xl font-bold group-hover:underline">Security & PHP</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed">Our response to the recent PHP security vulnerability and what it means for our clients.</p>
+                    </div>
+                </a>
+
+                <!-- News Article - Intelligent Suggestions -->
+                <a href="/news/intelligent_suggestions" class="group cursor-pointer block">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+                             alt="Data visualization dashboard"
+                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                             loading="lazy">
+                    </div>
+                    <div class="space-y-3">
+                        <span class="text-xs uppercase font-semibold text-neutral-400">November 2026</span>
+                        <h3 class="text-xl font-bold group-hover:underline">Intelligent Suggestions</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed">How we use AI to help users find what they're looking for when they hit a dead end.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- About Section -->
     <section id="about" class="border-t border-[#1A1A1A]/10 bg-neutral-100/50 py-24 px-6 md:px-12">
@@ -2304,72 +2379,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- News Section -->
-    <section id="news" class="border-t border-[#1A1A1A]/10 bg-neutral-100/50 py-16 px-6 md:px-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-                <div class="space-y-4">
-                    <p class="text-xs uppercase font-bold tracking-widest text-neutral-400">03 / News</p>
-                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">News</h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- News Article - Pinned -->
-                <a href="/news/ai-and-our-view" class="group cursor-pointer block">
-                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
-                             alt="AI and our POV"
-                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                             loading="lazy">
-                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
-                            <svg class="w-4 h-4 text-[#1A1A1A]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M15.9894 4.9502L16.52 4.42014L16.52 4.42014L15.9894 4.9502ZM19.0717 8.03562L18.5411 8.56568L18.5411 8.56568L19.0717 8.03562ZM8.73845 19.429L8.20785 19.9591L8.73845 19.429ZM4.62176 15.3081L5.15236 14.7781L4.62176 15.3081ZM17.567 14.9943L17.3032 14.2922L17.567 14.9943ZM15.6499 15.7146L15.9137 16.4167L15.6499 15.7146ZM8.33227 8.38177L7.62805 8.12375H7.62805L8.33227 8.38177ZM9.02673 6.48636L9.73095 6.74438L9.02673 6.48636ZM5.84512 10.6735L6.04445 11.3965H6.04445L5.84512 10.6735ZM7.30174 10.1351L6.86354 9.52646L6.86354 9.52646L7.30174 10.1351ZM7.6759 9.79038L8.24673 10.2768H8.24673L7.6759 9.79038ZM14.2511 16.3805L14.7421 16.9475L14.7421 16.9475L14.2511 16.3805ZM13.3807 18.2012L12.6575 18.0022V18.0022L13.3807 18.2012ZM13.917 16.7466L13.3076 16.3094L13.3076 16.3094L13.917 16.7466ZM2.71854 12.7552L1.96855 12.76V12.76L2.71854 12.7552ZM2.93053 11.9521L2.28061 11.5778H2.28061L2.93053 11.9521ZM11.3053 21.3431L11.3064 20.5931H11.3064L11.3053 21.3431ZM12.0933 21.1347L11.7216 20.4833L11.7216 20.4833L12.0933 21.1347ZM11.6973 2.03606L11.8589 2.76845L11.6973 2.03606ZM15.4588 5.48026L18.5411 8.56568L19.6023 7.50556L16.52 4.42014L15.4588 5.48026ZM9.26905 18.8989L5.15236 14.7781L4.09116 15.8382L8.20785 19.9591L9.26905 18.8989ZM17.3032 14.2922L15.3861 15.0125L15.9137 16.4167L17.8308 15.6964L17.3032 14.2922ZM9.03649 8.63979L9.73095 6.74438L8.32251 6.22834L7.62805 8.12375L9.03649 8.63979ZM6.04445 11.3965C6.75591 11.2003 7.29726 11.0625 7.73995 10.7438L6.86354 9.52646C6.6906 9.65097 6.46608 9.72428 5.64578 9.95044L6.04445 11.3965ZM7.62805 8.12375C7.3351 8.92332 7.24345 9.14153 7.10507 9.30391L8.24673 10.2768C8.60048 9.86175 8.78237 9.33337 9.03649 8.63979L7.62805 8.12375ZM7.73995 10.7438C7.92704 10.6091 8.09719 10.4523 8.24673 10.2768L7.10507 9.30391C7.03377 9.38757 6.95268 9.46229 6.86354 9.52646L7.73995 10.7438ZM15.3861 15.0125C14.697 15.2714 14.1717 15.4571 13.7601 15.8135L14.7421 16.9475C14.9029 16.8082 15.1193 16.7152 15.9137 16.4167L15.3861 15.... [truncated 2512 chars]
-                                <path opacity="0.5" d="M1.4694 21.4697C1.17666 21.7627 1.1769 22.2376 1.46994 22.5304C1.76298 22.8231 2.23786 22.8229 2.5306 22.5298L1.4694 21.4697ZM7.18383 17.8719C7.47657 17.5788 7.47633 17.1039 7.18329 16.8112C6.89024 16.5185 6.41537 16.5187 6.12263 16.8117L7.18383 17.8719ZM2.5306 22.5298L7.18383 17.8719L6.12263 16.8117L1.4694 21.4697L2.5306 22.5298Z" fill="#1C274C"></path>
-                            </svg>
-                            <span class="text-xs font-semibold text-[#1A1A1A]">Pinned</span>
-                        </div>
-                    </div>
-                    <div class="space-y-3">
-                        <span class="text-xs uppercase font-semibold text-neutral-400">November 2026</span>
-                        <h3 class="text-xl font-bold group-hover:underline">AI and our POV</h3>
-                        <p class="text-neutral-600 text-sm leading-relaxed">Our perspective on artificial intelligence and its role in modern web development.</p>
-                    </div>
-                </a>
-
-                <!-- News Article - Security -->
-                <a href="/news/security-and-php" class="group cursor-pointer block">
-                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
-                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
-                             alt="Security and PHP"
-                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                             loading="lazy">
-                    </div>
-                    <div class="space-y-3">
-                        <span class="text-xs uppercase font-semibold text-neutral-400">October 2026</span>
-                        <h3 class="text-xl font-bold group-hover:underline">Security & PHP</h3>
-                        <p class="text-neutral-600 text-sm leading-relaxed">Our response to the recent PHP security vulnerability and what it means for our clients.</p>
-                    </div>
-                </a>
-
-                <!-- News Article - Intelligent Suggestions -->
-                <a href="/news/intelligent_suggestions" class="group cursor-pointer block">
-                    <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-neutral-200 border border-[#1A1A1A]/5 mb-6">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
-                             alt="Data visualization dashboard"
-                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                             loading="lazy">
-                    </div>
-                    <div class="space-y-3">
-                        <span class="text-xs uppercase font-semibold text-neutral-400">November 2026</span>
-                        <h3 class="text-xl font-bold group-hover:underline">Intelligent Suggestions</h3>
-                        <p class="text-neutral-600 text-sm leading-relaxed">How we use AI to help users find what they're looking for when they hit a dead end.</p>
-                    </div>
-                </a>
             </div>
         </div>
     </section>
@@ -2924,11 +2933,31 @@
             });
         }
 
+        const testimonialPause = document.getElementById('testimonialPause');
+        const testimonialPauseIcon = document.getElementById('testimonialPauseIcon');
+        const testimonialPlayIcon = document.getElementById('testimonialPlayIcon');
+        // Start paused for visitors who prefer reduced motion
+        let testimonialPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function updatePauseButton() {
+            testimonialPauseIcon.classList.toggle('hidden', testimonialPaused);
+            testimonialPlayIcon.classList.toggle('hidden', !testimonialPaused);
+            testimonialPause.setAttribute('aria-label', testimonialPaused ? 'Play testimonial slideshow' : 'Pause testimonial slideshow');
+            testimonialPause.setAttribute('aria-pressed', String(testimonialPaused));
+        }
+
         function startTestimonialTimer() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             clearInterval(testimonialTimer);
+            if (testimonialPaused) return;
             testimonialTimer = setInterval(() => showTestimonial(testimonialIndex + 1), 7000);
         }
+
+        testimonialPause.addEventListener('click', () => {
+            testimonialPaused = !testimonialPaused;
+            updatePauseButton();
+            startTestimonialTimer();
+        });
+        updatePauseButton();
 
         testimonialPrevious.addEventListener('click', () => {
             showTestimonial(testimonialIndex - 1);
