@@ -147,8 +147,8 @@
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-4">Email Warning</h3>
-                        <div id="pdfViewer" class="w-full">
-                            <canvas id="pdfCanvas" class="w-full border border-[#1A1A1A]/10"></canvas>
+                        <div id="pdfViewer" class="w-full overflow-hidden">
+                            <canvas id="pdfCanvas" class="max-w-full h-auto border border-[#1A1A1A]/10"></canvas>
                             <div class="flex justify-between items-center mt-4">
                                 <button id="prevPage" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                                     Previous
@@ -162,8 +162,8 @@
                     </div>
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-4">Public Summary</h3>
-                        <div id="pdfViewer2" class="w-full">
-                            <canvas id="pdfCanvas2" class="w-full border border-[#1A1A1A]/10"></canvas>
+                        <div id="pdfViewer2" class="w-full overflow-hidden">
+                            <canvas id="pdfCanvas2" class="max-w-full h-auto border border-[#1A1A1A]/10"></canvas>
                             <div class="flex justify-between items-center mt-4">
                                 <button id="prevPage2" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                                     Previous
@@ -445,10 +445,10 @@
         function renderPage(num) {
             pageRendering = true;
             pdfDoc.getPage(num).then(function(page) {
-                const containerWidth = canvas.parentElement.clientWidth;
+                const containerWidth = canvas.parentElement.clientWidth || 400;
                 const dpr = window.devicePixelRatio || 1;
                 const unscaledViewport = page.getViewport({scale: 1});
-                const scale = (containerWidth / unscaledViewport.width) * 0.95;
+                const scale = Math.min((containerWidth / unscaledViewport.width) * 0.95, 1.5);
                 const viewport = page.getViewport({scale: scale * dpr});
                 
                 canvas.height = viewport.height;
@@ -521,10 +521,10 @@
         function renderPage2(num) {
             pageRendering2 = true;
             pdfDoc2.getPage(num).then(function(page) {
-                const containerWidth = canvas2.parentElement.clientWidth;
+                const containerWidth = canvas2.parentElement.clientWidth || 400;
                 const dpr = window.devicePixelRatio || 1;
                 const unscaledViewport = page.getViewport({scale: 1});
-                const scale = (containerWidth / unscaledViewport.width) * 0.95;
+                const scale = Math.min((containerWidth / unscaledViewport.width) * 0.95, 1.5);
                 const viewport = page.getViewport({scale: scale * dpr});
                 
                 canvas2.height = viewport.height;
