@@ -387,7 +387,7 @@
         function renderPage(num) {
             pageRendering = true;
             pdfDoc.getPage(num).then(function(page) {
-                const viewport = page.getViewport({scale: 1.5});
+                const viewport = page.getViewport({scale: 0.8});
                 canvas.height = viewport.height;
                 canvas.width = viewport.width;
 
@@ -456,7 +456,7 @@
         function renderPage2(num) {
             pageRendering2 = true;
             pdfDoc2.getPage(num).then(function(page) {
-                const viewport = page.getViewport({scale: 1.5});
+                const viewport = page.getViewport({scale: 0.8});
                 canvas2.height = viewport.height;
                 canvas2.width = viewport.width;
 
