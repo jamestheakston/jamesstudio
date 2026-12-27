@@ -88,7 +88,9 @@
                     Our security team has been working around the clock to investigate the incident, secure our systems, and restore full functionality to all affected services.
                 </p>
                 <div class="flex justify-center">
-                    <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7723722329544527137?embed_from=webapp_share&music_info=1&description=1" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="We got hit on Boxing Day. Not our proudest moment. Here's what we did, and we're rebuilding stronger. #cybersecurity #smallbusiness #webdev" loading="lazy"></iframe>
+                    <button id="videoModalBtn" class="bg-[#1A1A1A] text-[#FAF9F6] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-neutral-800 transition-all">
+                        View our overview video
+                    </button>
                 </div>
             </section>
 
@@ -242,6 +244,19 @@
         </div>
     </main>
 
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80" id="videoModalOverlay"></div>
+        <button id="videoModalClose" class="absolute top-4 right-4 text-white hover:text-white/80 transition-colors z-10">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7723722329544527137?embed_from=webapp_share&music_info=1&description=1" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="We got hit on Boxing Day. Not our proudest moment. Here's what we did, and we're rebuilding stronger. #cybersecurity #smallbusiness #webdev"></iframe>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="border-t border-[#1A1A1A]/10 py-12 px-6 md:px-12 bg-white">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
@@ -254,5 +269,43 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const videoModalBtn = document.getElementById('videoModalBtn');
+        const videoModal = document.getElementById('videoModal');
+        const videoModalOverlay = document.getElementById('videoModalOverlay');
+        const videoModalClose = document.getElementById('videoModalClose');
+        const videoIframe = videoModal.querySelector('iframe');
+
+        videoModalBtn.addEventListener('click', () => {
+            videoModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            // Add autoplay and muted to start playing
+            videoIframe.src = videoIframe.src + '&autoplay=1&muted=1';
+        });
+
+        videoModalClose.addEventListener('click', () => {
+            videoModal.classList.add('hidden');
+            document.body.style.overflow = '';
+            // Remove autoplay and muted to stop playing
+            videoIframe.src = videoIframe.src.replace('&autoplay=1&muted=1', '');
+        });
+
+        videoModalOverlay.addEventListener('click', () => {
+            videoModal.classList.add('hidden');
+            document.body.style.overflow = '';
+            // Remove autoplay and muted to stop playing
+            videoIframe.src = videoIframe.src.replace('&autoplay=1&muted=1', '');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+                videoModal.classList.add('hidden');
+                document.body.style.overflow = '';
+                // Remove autoplay and muted to stop playing
+                videoIframe.src = videoIframe.src.replace('&autoplay=1&muted=1', '');
+            }
+        });
+    </script>
 </body>
 </html>
