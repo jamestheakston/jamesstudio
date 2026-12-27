@@ -100,6 +100,9 @@
                     <a href="/assets/incidents/jamesstudio_security_warning.pdf" download class="border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
                         Download email warning
                     </a>
+                    <a href="/assets/incidents/publicsummary_26_12_26.pdf" download class="border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
+                        Download public summary
+                    </a>
                 </div>
             </section>
 
@@ -151,6 +154,27 @@
                             </button>
                             <span id="pageInfo" class="text-sm text-neutral-600">Page 1 of 1</span>
                             <button id="nextPage" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">Public Summary</h2>
+                <p class="text-neutral-600 leading-relaxed mb-6">
+                    This public summary provides an overview of the incident for general reference. You can view it below or download it for your records.
+                </p>
+                <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                    <div id="pdfViewer2" class="w-full">
+                        <canvas id="pdfCanvas2" class="w-full border border-[#1A1A1A]/10"></canvas>
+                        <div class="flex justify-between items-center mt-4">
+                            <button id="prevPage2" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Previous
+                            </button>
+                            <span id="pageInfo2" class="text-sm text-neutral-600">Page 1 of 1</span>
+                            <button id="nextPage2" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                                 Next
                             </button>
                         </div>
@@ -405,6 +429,75 @@
             if (pageNum >= pdfDoc.numPages) return;
             pageNum++;
             queueRenderPage(pageNum);
+        });
+
+        // Second PDF Viewer for Public Summary
+        let pdfDoc2 = null;
+        let pageNum2 = 1;
+        let pageRendering2 = false;
+        let pageNumPending2 = null;
+        const canvas2 = document.getElementById('pdfCanvas2');
+        const ctx2 = canvas2.getContext('2d');
+        const prevPageBtn2 = document.getElementById('prevPage2');
+        const nextPageBtn2 = document.getElementById('nextPage2');
+        const pageInfo2 = document.getElementById('pageInfo2');
+
+        pdfjsLib.getDocument('/assets/incidents/publicsummary_26_12_26.pdf').promise.then(function(pdfDoc_) {
+            pdfDoc2 = pdfDoc_;
+            pageInfo2.textContent = `Page ${pageNum2} of ${pdfDoc2.numPages}`;
+            renderPage2(pageNum2);
+        }).catch(function(error) {
+            console.error('Error loading PDF:', error);
+            ctx2.font = '16px sans-serif';
+            ctx2.fillStyle = '#666';
+            ctx2.fillText('Failed to load PDF. Please download the file instead.', 20, 50);
+        });
+
+        function renderPage2(num) {
+            pageRendering2 = true;
+            pdfDoc2.getPage(num).then(function(page) {
+                const viewport = page.getViewport({scale: 1.5});
+                canvas2.height = viewport.height;
+                canvas2.width = viewport.width;
+
+                const renderContext = {
+                    canvasContext: ctx2,
+                    viewport: viewport
+                };
+                const renderTask = page.render(renderContext);
+
+                renderTask.promise.then(function() {
+                    pageRendering2 = false;
+                    if (pageNumPending2 !== null) {
+                        renderPage2(pageNumPending2);
+                        pageNumPending2 = null;
+                    }
+                });
+            });
+
+            pageInfo2.textContent = `Page ${num} of ${pdfDoc2.numPages}`;
+            prevPageBtn2.disabled = num <= 1;
+            nextPageBtn2.disabled = num >= pdfDoc2.numPages;
+        }
+
+        function queueRenderPage2(num) {
+            if (pageRendering2) {
+                pageNumPending2 = num;
+            } else {
+                renderPage2(num);
+            }
+        }
+
+        prevPageBtn2.addEventListener('click', function() {
+            if (pageNum2 <= 1) return;
+            pageNum2--;
+            queueRenderPage2(pageNum2);
+        });
+
+        nextPageBtn2.addEventListener('click', function() {
+            if (pageNum2 >= pdfDoc2.numPages) return;
+            pageNum2++;
+            queueRenderPage2(pageNum2);
         });
     </script>
 </body>
