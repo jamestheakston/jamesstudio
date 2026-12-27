@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Incident Report - 26/12/26 | James Studio</title>
+    <title>Security Incident — 26/12/26 — James Studio</title>
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Security incident report for the cyber attacks on December 26, 2026. Learn what happened and how we're rebuilding stronger.">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Information about the security incident on 26 December 2026 affecting James Studio services.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jamesstudio.uk/incident/26_12_26_attack">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Security Incident — 26/12/26 — James Studio">
+    <meta property="og:description" content="Details about the cyber attacks on 26 December 2026 and our recovery efforts.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jamesstudio.uk/incident/26_12_26_attack">
+    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="752">
+    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
+    <meta property="og:site_name" content="James Studio">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,179 +35,222 @@
             font-family: 'Space Grotesk', sans-serif;
             background-color: #FAF9F6;
             color: #1A1A1A;
-            margin: 0;
-            padding: 0;
         }
-        h1, h2, h3 {
+        h1, h2, h3, .geometric-font {
             font-family: 'Syne', sans-serif;
             letter-spacing: -0.03em;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .alert {
-            background-color: #FEF2F2;
-            border-left: 4px solid #DC2626;
-            padding: 16px;
-            margin-bottom: 32px;
-            border-radius: 8px;
-        }
-        .alert-title {
-            font-weight: 700;
-            color: #DC2626;
-            margin-bottom: 8px;
-        }
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-            margin: 32px 0;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background-color: #DC2626;
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 24px;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -26px;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            background-color: #DC2626;
-            border-radius: 50%;
-            border: 2px solid #FAF9F6;
-        }
-        .timeline-time {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-        .timeline-title {
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .timeline-content {
-            font-size: 14px;
-            color: #444;
-            line-height: 1.6;
-        }
-        .video-container {
-            margin: 32px 0;
-            display: flex;
-            justify-content: center;
-        }
-        .status {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .status.recovering {
-            background-color: #FEF3C7;
-            color: #92400E;
-        }
-        .nav-link {
-            display: inline-block;
-            margin-top: 32px;
-            color: #1A1A1A;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .nav-link:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
-<body>
-    <div class="container">
-        <a href="/" class="nav-link">← Back to Home</a>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center transition-all duration-300">
+        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
+        </a>
         
-        <h1 style="margin-top: 32px;">Security Incident Report</h1>
-        <p style="color: #666; margin-bottom: 32px;">December 26, 2026</p>
-        
-        <div class="alert">
-            <div class="alert-title">⚠️ Active Recovery</div>
-            <p>We are currently recovering from a cyber attack. Some services including payments, downgrades, and the billing portal remain temporarily disabled as a precaution.</p>
+        <div class="flex items-center gap-6 md:gap-8 font-medium text-sm tracking-tight">
+            <a href="/#services" class="hover:text-black/60 transition-colors">Services</a>
+            <a href="/#work" class="hover:text-black/60 transition-colors">Selected Work</a>
+            <a href="/#about" class="hover:text-black/60 transition-colors">About Us</a>
+            <a href="/#news" class="hover:text-black/60 transition-colors">News</a>
+            <a href="/#contact" class="bg-[#1A1A1A] text-[#FAF9F6] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider hover:bg-neutral-800 transition-all shadow-sm">
+                Get in Touch
+            </a>
         </div>
-        
-        <div class="status recovering">Status: Recovering</div>
-        
-        <h2 style="margin-top: 40px;">What Happened</h2>
-        
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-time">26 December 2026 - Early Morning</div>
-                <div class="timeline-title">Initial Attack Detected</div>
-                <div class="timeline-content">Our security monitoring systems detected unusual activity indicating a coordinated cyber attack targeting our infrastructure.</div>
-            </div>
-            
-            <div class="timeline-item">
-                <div class="timeline-time">26 December 2026 - Morning</div>
-                <div class="timeline-title">Immediate Response</div>
-                <div class="timeline-content">We initiated our incident response protocol, temporarily disabling payment processing and billing systems to protect customer data and prevent unauthorized access.</div>
-            </div>
-            
-            <div class="timeline-item">
-                <div class="timeline-time">26 December 2026 - Afternoon</div>
-                <div class="timeline-title">Investigation & Mitigation</div>
-                <div class="timeline-content">Our security team worked to identify the source of the attack, patch vulnerabilities, and implement additional security measures.</div>
-            </div>
-            
-            <div class="timeline-item">
-                <div class="timeline-time">27 December 2026 - Present</div>
-                <div class="timeline-title">Recovery in Progress</div>
-                <div class="timeline-content">We are rebuilding affected systems with enhanced security. Payment, downgrade, and billing portal services remain disabled as we complete this process.</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="px-6 py-16 md:py-24 md:px-12 max-w-4xl mx-auto">
+        <!-- Incident Alert Banner -->
+        <div class="bg-red-600 text-white rounded-2xl p-6 md:p-8 mb-12">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Security Incident</h1>
+                    <p class="text-red-100">We're recovering from cyber attacks on 26 December 2026.</p>
+                </div>
             </div>
         </div>
-        
-        <h2 style="margin-top: 40px;">Update</h2>
-        <div class="video-container">
-            <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7723722329544527137?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="We got hit on Boxing Day. Not our proudest moment. Here's what we did, and we're rebuilding stronger. #cybersecurity #smallbusiness #webdev" allowfullscreen loading="lazy"></iframe>
+
+        <!-- Incident Details -->
+        <div class="space-y-12">
+            <section>
+                <h2 class="text-3xl font-bold mb-6">What Happened</h2>
+                <p class="text-neutral-600 leading-relaxed mb-4">
+                    On 26 December 2026, James Studio experienced targeted cyber attacks that affected certain systems and services. We detected unusual activity and immediately initiated our incident response protocols.
+                </p>
+                <p class="text-neutral-600 leading-relaxed">
+                    Our security team has been working around the clock to investigate the incident, secure our systems, and restore full functionality to all affected services.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">What Was Affected</h2>
+                <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-semibold">Payment Processing</h3>
+                            <p class="text-sm text-neutral-600">Temporarily disabled as a precautionary measure.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-semibold">Account Downgrades</h3>
+                            <p class="text-sm text-neutral-600">Temporarily unavailable.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-semibold">Billing Portal</h3>
+                            <p class="text-sm text-neutral-600">Temporarily inaccessible.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-semibold">Websites & Applications</h3>
+                            <p class="text-sm text-neutral-600">Not affected. All client websites remain fully operational.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
+                        <div>
+                            <h3 class="font-semibold">Client Data</h3>
+                            <p class="text-sm text-neutral-600">No evidence of unauthorized access to client data.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">What We're Doing</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                        <h3 class="font-bold mb-2">Investigation</h3>
+                        <p class="text-sm text-neutral-600">Working with cybersecurity experts to fully understand the scope and nature of the attacks.</p>
+                    </div>
+                    <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                        <h3 class="font-bold mb-2">System Hardening</h3>
+                        <p class="text-sm text-neutral-600">Implementing additional security measures to prevent future incidents.</p>
+                    </div>
+                    <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                        <h3 class="font-bold mb-2">Service Restoration</h3>
+                        <p class="text-sm text-neutral-600">Working to restore payment, billing, and account management services as soon as it's safe to do so.</p>
+                    </div>
+                    <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                        <h3 class="font-bold mb-2">Communication</h3>
+                        <p class="text-sm text-neutral-600">Keeping affected parties informed with regular updates on our progress.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">Timeline</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-0.5 h-full bg-[#1A1A1A]/10"></div>
+                        </div>
+                        <div class="pb-6">
+                            <p class="font-semibold">26 December 2026</p>
+                            <p class="text-sm text-neutral-600">Cyber attacks detected. Incident response initiated. Affected services taken offline as a precaution.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-0.5 h-full bg-[#1A1A1A]/10"></div>
+                        </div>
+                        <div class="pb-6">
+                            <p class="font-semibold">27 December 2026 - Present</p>
+                            <p class="text-sm text-neutral-600">Ongoing investigation and system hardening. Working to restore services safely.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 rounded-full bg-[#1A1A1A]/20"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold">To Be Announced</p>
+                            <p class="text-sm text-neutral-600">Full service restoration. We will provide updates as soon as we have more information.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">What You Should Do</h2>
+                <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
+                    <ul class="space-y-3 text-neutral-600">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Your websites and applications are not affected and continue to operate normally.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span>If you need to make payments or manage billing, please contact us directly for assistance.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>We recommend monitoring this page for updates and checking your email for communications from us.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-bold mb-6">Questions or Concerns?</h2>
+                <p class="text-neutral-600 leading-relaxed mb-6">
+                    If you have any questions about this incident or need assistance with services that are currently affected, please don't hesitate to reach out to us.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="mailto:hello@jamesstudio.uk" class="inline-flex items-center justify-center gap-2 bg-[#1A1A1A] text-[#FAF9F6] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-neutral-800 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Email Us
+                    </a>
+                    <a href="/#contact" class="inline-flex items-center justify-center gap-2 border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
+                        Contact Form
+                    </a>
+                </div>
+            </section>
+
+            <section class="bg-neutral-100 rounded-xl p-6">
+                <p class="text-sm text-neutral-500">
+                    <strong>Last Updated:</strong> 27 December 2026<br>
+                    This page will be updated as new information becomes available.
+                </p>
+            </section>
         </div>
-        
-        <h2 style="margin-top: 40px;">What We're Doing</h2>
-        <ul style="line-height: 1.8; color: #444;">
-            <li>Implementing additional security layers across all systems</li>
-            <li>Conducting a thorough security audit with external experts</li>
-            <li>Enhancing monitoring and alerting systems</li>
-            <li>Reviewing and updating all access controls</li>
-            <li>Working to restore full service as quickly and safely as possible</li>
-        </ul>
-        
-        <h2 style="margin-top: 40px;">Impact on Services</h2>
-        <div style="background-color: #F3F4F6; padding: 20px; border-radius: 8px;">
-            <p style="margin: 8px 0;"><strong>Temporarily Disabled:</strong></p>
-            <ul style="margin: 8px 0 8px 20px; color: #666;">
-                <li>Payment processing</li>
-                <li>Plan downgrades</li>
-                <li>Billing portal access</li>
-            </ul>
-            <p style="margin: 16px 0 8px 0;"><strong>Operational:</strong></p>
-            <ul style="margin: 8px 0 8px 20px; color: #666;">
-                <li>All existing services remain online</li>
-                <li>Customer support is available</li>
-                <li>New project inquiries are being accepted</li>
-            </ul>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#1A1A1A]/10 py-12 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+            <p class="text-xs text-neutral-400">
+                &copy; 2026 Pillar Group. Trading as James Studio Web Design™ UK.
+            </p>
+            <div class="flex gap-4 sm:gap-6 text-xs text-neutral-500">
+                <a href="/" class="hover:underline py-2 px-2">Home</a>
+                <a href="/#contact" class="hover:underline py-2 px-2">Contact</a>
+            </div>
         </div>
-        
-        <h2 style="margin-top: 40px;">Questions?</h2>
-        <p style="color: #444; line-height: 1.6;">If you have any questions or concerns about this incident, please contact us at <a href="mailto:hello@jamesstudio.uk" style="color: #1A1A1A;">hello@jamesstudio.uk</a>.</p>
-        
-        <p style="margin-top: 40px; color: #666; font-size: 14px;">Last updated: December 27, 2026</p>
-    </div>
+    </footer>
 </body>
 </html>
