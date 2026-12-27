@@ -180,7 +180,7 @@
                     <h3 class="font-bold mb-4">Internal Investigation</h3>
                     <div class="w-full flex flex-col items-center justify-center p-8 border border-[#1A1A1A]/10 rounded-lg bg-neutral-50">
                         <svg class="w-12 h-12 text-neutral-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a2 2 0 00-2-2H9a2 2 0 00-2 2v7m0 0 0 0 1.5 1.5 1.5 0 0 0 1.5 1.5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a2 2 0 00-2-2H9a2 2 0 00-2 2v4"></path>
                         </svg>
                         <p class="text-sm text-neutral-600 text-center">
                             <strong>Coming Soon</strong><br>
@@ -445,12 +445,16 @@
         function renderPage(num) {
             pageRendering = true;
             pdfDoc.getPage(num).then(function(page) {
+                const containerWidth = canvas.parentElement.clientWidth;
                 const dpr = window.devicePixelRatio || 1;
-                const viewport = page.getViewport({scale: 0.8 * dpr});
+                const unscaledViewport = page.getViewport({scale: 1});
+                const scale = (containerWidth / unscaledViewport.width) * 0.95;
+                const viewport = page.getViewport({scale: scale * dpr});
+                
                 canvas.height = viewport.height;
                 canvas.width = viewport.width;
-                canvas.style.width = (viewport.width / dpr) + 'px';
-                canvas.style.height = (viewport.height / dpr) + 'px';
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
 
                 const renderContext = {
                     canvasContext: ctx,
@@ -517,12 +521,16 @@
         function renderPage2(num) {
             pageRendering2 = true;
             pdfDoc2.getPage(num).then(function(page) {
+                const containerWidth = canvas2.parentElement.clientWidth;
                 const dpr = window.devicePixelRatio || 1;
-                const viewport = page.getViewport({scale: 0.8 * dpr});
+                const unscaledViewport = page.getViewport({scale: 1});
+                const scale = (containerWidth / unscaledViewport.width) * 0.95;
+                const viewport = page.getViewport({scale: scale * dpr});
+                
                 canvas2.height = viewport.height;
                 canvas2.width = viewport.width;
-                canvas2.style.width = (viewport.width / dpr) + 'px';
-                canvas2.style.height = (viewport.height / dpr) + 'px';
+                canvas2.style.width = '100%';
+                canvas2.style.height = 'auto';
 
                 const renderContext = {
                     canvasContext: ctx2,
