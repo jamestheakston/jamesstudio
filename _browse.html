@@ -161,6 +161,41 @@ function getFileIcon(filename) {
     return icons[ext] || icons['default'];
 }
 
+function getFileDescription(filename) {
+    const ext = filename.split('.').pop().toLowerCase();
+    
+    const descriptions = {
+        'html': 'HTML web page',
+        'htm': 'HTML web page',
+        'css': 'CSS stylesheet',
+        'js': 'JavaScript file',
+        'json': 'JSON data file',
+        'xml': 'XML data file',
+        'svg': 'SVG image',
+        'png': 'PNG image',
+        'jpg': 'JPEG image',
+        'jpeg': 'JPEG image',
+        'gif': 'GIF image',
+        'ico': 'Icon file',
+        'webp': 'WebP image',
+        'pdf': 'PDF document',
+        'zip': 'ZIP archive',
+        'tar': 'TAR archive',
+        'gz': 'GZIP archive',
+        'mp4': 'MP4 video',
+        'mov': 'QuickTime video',
+        'avi': 'AVI video',
+        'mp3': 'MP3 audio',
+        'wav': 'WAV audio',
+        'ogg': 'OGG audio',
+        'php': 'PHP script',
+        'py': 'Python script',
+        'rb': 'Ruby script'
+    };
+    
+    return descriptions[ext] || 'Web page or server resource';
+}
+
 function renderDirectory(categories) {
     const directory = document.getElementById('directory');
     directory.classList.remove('hidden');
@@ -187,13 +222,13 @@ function renderDirectory(categories) {
     let output = '<table style="width: 100%; border-collapse: collapse; font-family: monospace;">';
     
     // Add header row
-    output += '<tr><th style="text-align: left; padding: 5px;"><a href="?C=N;O=D">Name</a></th><th style="text-align: left; padding: 5px; width: 200px;"><a href="?C=S;O=A">Last modified</a></th><th style="text-align: left; padding: 5px; width: 100px;"><a href="?C=S;O=D">Size</a></th></tr>';
-    output += '<tr><td colspan="3"><hr></td></tr>';
+    output += '<tr><th style="text-align: left; padding: 5px;"><a href="?C=N;O=D">Name</a></th><th style="text-align: left; padding: 5px; width: 200px;"><a href="?C=S;O=A">Last modified</a></th><th style="text-align: left; padding: 5px; width: 100px;"><a href="?C=S;O=D">Size</a></th><th style="text-align: left; padding: 5px; width: 250px;">Most likely</th></tr>';
+    output += '<tr><td colspan="4"><hr></td></tr>';
     
     if (currentFolder) {
         // Viewing a specific folder - show return link and folder contents
         const backIcon = '<img src="https://www.apache.org/icons/back.gif" alt="[BACK]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="/_browse">${backIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
+        output += `<tr><td style="padding: 5px;"><a href="/_browse">${backIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td><td style="padding: 5px;">-</td></tr>`;
         
         // Show only the requested folder's contents
         // Try multiple possible folder path formats
@@ -230,13 +265,14 @@ function renderDirectory(categories) {
                 const fileSize = formatSize(page.size || 0);
                 const fileDate = new Date().toLocaleDateString('en-GB');
                 const fileIcon = `<img src="${getFileIcon(fileName)}" alt="[${fileName.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-                output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td></tr>`;
+                const fileDesc = getFileDescription(fileName);
+                output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td><td style="padding: 5px;">${fileDesc}</td></tr>`;
             });
         }
     } else {
         // Viewing root - show parent directory link
         const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
+        output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td><td style="padding: 5px;">-</td></tr>`;
         
         // Render folders (collapsed)
         Object.keys(categories).forEach(category => {
@@ -259,7 +295,7 @@ function renderDirectory(categories) {
             const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
             
             // Render folder as clickable link
-            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderLink}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
+            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderLink}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td><td style="padding: 5px;">-</td></tr>`;
         });
         
         // Render other files (in root)
@@ -268,11 +304,12 @@ function renderDirectory(categories) {
             const size = formatSize(page.size || 0);
             const date = new Date().toLocaleDateString('en-GB');
             const fileIcon = `<img src="${getFileIcon(name)}" alt="[${name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-            output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td></tr>`;
+            const fileDesc = getFileDescription(name);
+            output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td><td style="padding: 5px;">${fileDesc}</td></tr>`;
         });
     }
     
-    output += '<tr><td colspan="3"><hr></td></tr>';
+    output += '<tr><td colspan="4"><hr></td></tr>';
     output += '</table>';
     
     directory.innerHTML = output;
