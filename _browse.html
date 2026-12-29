@@ -89,33 +89,10 @@ async function loadDirectory() {
 
 function getPageTitle(url) {
     const path = url.replace('https://jamesstudio.uk', '');
-    const names = {
-        '/': 'home',
-        '/student': 'student',
-        '/changelog.html': 'changelog.html',
-        '/pillargroup.html': 'pillargroup.html',
-        '/news/ai-and-our-view': 'ai-and-our-view',
-        '/news/intelligent_suggestions': 'intelligent_suggestions',
-        '/news/introducing-pillar-group': 'introducing-pillar-group',
-        '/news/security-and-php': 'security-and-php',
-        '/securityalerts': 'securityalerts',
-        '/incidents': 'incidents',
-        '/incident/26_12_26_attack': '26_12_26_attack',
-        '/privacy.html': 'privacy.html',
-        '/terms.html': 'terms.html',
-        '/compliance.html': 'compliance.html',
-        '/student/app.html': 'app.html',
-        '/student/signin.html': 'signin.html',
-        '/student/signup.html': 'signup.html',
-        '/quotecallback.html': 'quotecallback.html',
-        '/unsubscribe.html': 'unsubscribe.html',
-        '/404.html': '404.html',
-        '/error-directory.html': 'error-directory.html',
-        '/businesscard.html': 'businesscard.html',
-        '/startmail.html': 'startmail.html',
-        '/_browse': '_browse'
-    };
-    return names[path] || path.split('/').pop() || path;
+    // Just return the filename/path directly - no hardcoded mapping
+    if (path === '/' || path === '') return 'home';
+    if (path.endsWith('/')) return path.slice(0, -1); // Remove trailing slash
+    return path.split('/').pop() || path;
 }
 
 function formatSize(bytes) {
