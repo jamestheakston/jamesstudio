@@ -131,7 +131,8 @@ function renderDirectory(categories) {
     let output = '';
     
     // Add parent directory link
-    output += '<a href="../">../</a>                                                  - ' + new Date().toLocaleDateString('en-GB') + '  -\n';
+    const parentIcon = '<img src="https://www.apache.org/icons/folder.open.png" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+    output += `<a href="../">${parentIcon} ../</a>                                            - ` + new Date().toLocaleDateString('en-GB') + '  -\n';
     
     // Render folders first
     const folders = [];
@@ -177,18 +178,20 @@ function renderDirectory(categories) {
     // Render folders
     folders.forEach(folder => {
         const name = folder.name === 'root' ? folder.name : folder.name + '/';
-        const paddedName = name.padEnd(50, ' ');
-        const folderSize = folder.size; // Use the size from the object
+        const paddedName = name.padEnd(46, ' ');
+        const folderSize = folder.size;
         const paddedSize = folderSize.padEnd(15, ' ');
-        output += `<a href="${folder.url}">${name}</a>${paddedName}${paddedSize}${folder.date}\n`;
+        const folderIcon = '<img src="https://www.apache.org/icons/folder.png" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<a href="${folder.url}">${folderIcon}${name}</a>${paddedName}${paddedSize}${folder.date}\n`;
     });
 
     // Render files
     files.forEach(file => {
-        const paddedName = file.name.padEnd(50, ' ');
-        const fileSize = file.size; // Already formatted
+        const paddedName = file.name.padEnd(46, ' ');
+        const fileSize = file.size;
         const paddedSize = fileSize.padEnd(15, ' ');
-        output += `<a href="${file.url}">${file.name}</a>${paddedName}${paddedSize}${file.date}\n`;
+        const fileIcon = '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="[   ]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<a href="${file.url}">${fileIcon}${file.name}</a>${paddedName}${paddedSize}${file.date}\n`;
     });
     
     directory.innerHTML = output;
