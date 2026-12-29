@@ -41,11 +41,6 @@ async function loadDirectory() {
         // Render directory
         renderDirectory(files);
         
-        // Update stats with actual sizes
-        document.getElementById('pageCount').textContent = `${files.length} items`;
-        document.getElementById('totalSize').textContent = formatSize(fetchData.totalSize);
-        document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
-        
     } catch (error) {
         console.error('Error loading directory:', error);
         const loading = document.getElementById('loading');
@@ -245,6 +240,14 @@ function renderDirectory(files) {
     output += `<p style="font-family: monospace; font-size: 12px; margin-top: 10px;">This view is inspired by Apache. Icons from Apache.</p>`;
     
     directory.innerHTML = output;
+    
+    // Update stats for current folder
+    const folderSize = here.reduce((sum, f) => sum + (f.size || 0), 0) + 
+                      [...folders.values()].reduce((sum, size) => sum + size, 0);
+    const folderItemCount = here.length + folders.size;
+    document.getElementById('pageCount').textContent = `${folderItemCount} items`;
+    document.getElementById('totalSize').textContent = formatSize(folderSize);
+    document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
 }
 
 // Load directory on page load
