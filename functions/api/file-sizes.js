@@ -33,18 +33,31 @@ export async function onRequest(context) {
       const priority = priorities[i] || 0.5;
       
       try {
-        // Make HEAD request to get Content-Length
+        // Try HEAD request first
         const headResponse = await fetch(loc, { method: 'HEAD' });
         const contentLength = headResponse.headers.get('Content-Length');
-        const size = contentLength ? parseInt(contentLength) : 0;
         
-        totalSize += size;
-        
-        files.push({
-          url: loc,
-          size: size,
-          priority: priority
-        });
+        if (contentLength) {
+          const size = parseInt(contentLength);
+          totalSize += size;
+          files.push({
+            url: loc,
+            size: size,
+            priority: priority
+          });
+        } else {
+          // If no Content-Length, make GET request and use body size
+          const getResponse = await fetch(loc);
+          const text = await getResponse.text();
+          const size = text.length;
+          totalSize += size;
+          files.push({
+            url: loc,
+            size: size,
+            priority: priority,
+            estimated: true
+          });
+        }
       } catch (error) {
         // If fetch fails, estimate size based on priority
         const estimatedSize = (priority * 100 + 50) * 1024;
