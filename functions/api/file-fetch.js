@@ -14,6 +14,10 @@ export async function onRequest(context) {
     
     if (!repoResponse.ok) {
       const errorText = await repoResponse.text();
+      // Check for rate limit error
+      if (repoResponse.status === 403 && errorText.includes('rate limit')) {
+        throw new Error('GitHub API rate limit exceeded. Please try again in 1 hour.');
+      }
       throw new Error(`GitHub API error: ${repoResponse.status} - ${errorText}`);
     }
     
@@ -30,6 +34,10 @@ export async function onRequest(context) {
     
     if (!treeResponse.ok) {
       const errorText = await treeResponse.text();
+      // Check for rate limit error
+      if (treeResponse.status === 403 && errorText.includes('rate limit')) {
+        throw new Error('GitHub API rate limit exceeded. Please try again in 1 hour.');
+      }
       throw new Error(`GitHub API error: ${treeResponse.status} - ${errorText}`);
     }
     
