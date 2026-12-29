@@ -51,13 +51,8 @@ async function loadDirectory() {
         const directory = document.getElementById('directory');
         directory.classList.remove('hidden');
         
-        // Check for rate limit error and show helpful message
-        let errorMessage = error.message;
-        if (error.message.includes('rate limit')) {
-            errorMessage = 'GitHub API rate limit exceeded. The directory listing uses GitHub\'s public API which has a limit of 60 requests per hour. Please try again in about 1 hour.';
-        }
-        
-        directory.innerHTML = `<p style="color: red; font-family: monospace;">Error loading directory: ${errorMessage}</p>`;
+        // Show the error message from the function
+        directory.innerHTML = `<p style="color: red; font-family: monospace;">Error loading directory: ${error.message}</p>`;
     }
 }
 
