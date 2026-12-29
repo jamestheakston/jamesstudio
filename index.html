@@ -2430,6 +2430,29 @@
 
             <!-- Contact Form -->
             <div class="bg-white p-8 md:p-10 rounded-2xl border border-[#1A1A1A]/10 shadow-sm relative">
+                <div id="securityIssueMessage" class="hidden space-y-6">
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2 text-red-900">Report a Security Issue</h3>
+                                <p class="text-sm text-red-800 leading-relaxed mb-4">
+                                    For security issues, please report directly to our security team via email. Do not use this contact form for security reports.
+                                </p>
+                                <p class="text-sm text-red-800 font-semibold">
+                                    Email: <a href="mailto:security@jamesstudio.uk" class="underline hover:text-red-600">security@jamesstudio.uk</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="backToForm" class="w-full border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
+                        ← Back to Contact Form
+                    </button>
+                </div>
                 <form id="contactForm" class="space-y-6" name="contactForm">
                     <div>
                         <label for="name" class="block text-xs uppercase font-bold tracking-widest mb-2">Name</label>
@@ -2497,6 +2520,10 @@
                                     <button type="button" class="dropdown-option w-full px-4 py-3 text-sm text-left hover:bg-[#FAF9F6] transition-colors flex items-center gap-3" data-value="other-enquiry" data-icon="enquiry">
                                         <svg class="w-4 h-4 text-neutral-500 option-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                                         Other Enquiry
+                                    </button>
+                                    <button type="button" id="reportSecurityIssue" class="w-full px-4 py-3 text-sm text-left hover:bg-[#FAF9F6] transition-colors flex items-center gap-3 text-red-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                        Report a Security Issue
                                     </button>
                                 </div>
                             </div>
@@ -3124,6 +3151,28 @@
             mainMenu.classList.remove('hidden');
         });
 
+        // Report Security Issue button
+        const reportSecurityIssueBtn = document.getElementById('reportSecurityIssue');
+        const securityIssueMessage = document.getElementById('securityIssueMessage');
+        const backToFormBtn = document.getElementById('backToForm');
+
+        reportSecurityIssueBtn.addEventListener('click', () => {
+            dropdownMenu.classList.remove('show');
+            dropdownMenu.classList.add('hide');
+            dropdownArrow.classList.remove('rotate-180');
+            setTimeout(() => {
+                dropdownMenu.classList.add('hidden');
+                dropdownMenu.classList.remove('hide');
+            }, 200);
+            contactForm.classList.add('hidden');
+            securityIssueMessage.classList.remove('hidden');
+        });
+
+        backToFormBtn.addEventListener('click', () => {
+            securityIssueMessage.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        });
+
         dropdownOptions.forEach(option => {
             option.addEventListener('click', () => {
                 const icon = option.querySelector('.option-icon');
@@ -3420,6 +3469,13 @@
         const contactForm = document.getElementById('contactForm');
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
+
+            // Prevent submission if security-breach is selected
+            const projectType = document.getElementById('projectType').value;
+            if (projectType === 'security-breach') {
+                alert('Security breach reports must be sent directly to security@jamesstudio.uk. Please use the "Report a Security Issue" option instead.');
+                return false;
+            }
 
             if (!turnstileToken) {
                 alert('Please complete the security verification.');
