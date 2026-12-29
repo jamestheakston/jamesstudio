@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index of /</title>
+    <title id="pageTitleText">Index of /</title>
     <meta name="robots" content="noindex, nofollow">
 </head>
 <body style="font-family: monospace; margin: 0; padding: 20px; background: #fff; color: #000;">
@@ -173,10 +173,15 @@ function renderDirectory(categories) {
     const urlParams = new URLSearchParams(window.location.search);
     const currentFolder = urlParams.get('folder');
     
-    // Update page title heading
+    // Update page title heading and document title
     const pageTitle = document.getElementById('pageTitle');
+    const pageTitleText = document.getElementById('pageTitleText');
     if (currentFolder) {
         pageTitle.textContent = `Index of /${currentFolder}/`;
+        pageTitleText.textContent = `Index of /${currentFolder}/`;
+    } else {
+        pageTitle.textContent = 'Index of /';
+        pageTitleText.textContent = 'Index of /';
     }
     
     let output = '<table style="width: 100%; border-collapse: collapse; font-family: monospace;">';
