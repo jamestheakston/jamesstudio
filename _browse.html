@@ -125,6 +125,11 @@ function categorizePage(url) {
 }
 
 function getFileIcon(filename) {
+    // Special case for _browse page
+    if (filename === '_browse' || filename === '_browse.html') {
+        return 'https://www.apache.org/icons/index.gif';
+    }
+    
     const ext = filename.split('.').pop().toLowerCase();
     
     const icons = {
@@ -162,6 +167,11 @@ function getFileIcon(filename) {
 }
 
 function getFileDescription(filename) {
+    // Special case for _browse page
+    if (filename === '_browse' || filename === '_browse.html') {
+        return 'Directory listing';
+    }
+    
     const ext = filename.split('.').pop().toLowerCase();
     
     const descriptions = {
