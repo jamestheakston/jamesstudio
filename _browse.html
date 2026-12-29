@@ -22,24 +22,35 @@
 <script>
 async function loadDirectory() {
     try {
-        const response = await fetch('/sitemap.xml');
-        const text = await response.text();
+        // Fetch actual file sizes from Cloudflare function
+        const sizesResponse = await fetch('/api/file-sizes');
+        const sizesData = await sizesResponse.json();
+        
+        // Also fetch sitemap for additional metadata
+        const sitemapResponse = await fetch('/sitemap.xml');
+        const sitemapText = await sitemapResponse.text();
         const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(text, 'text/xml');
+        const xmlDoc = parser.parseFromString(sitemapText, 'text/xml');
         const urls = xmlDoc.getElementsByTagName('url');
         
+        // Merge sitemap data with size data
         const pages = [];
         for (let url of urls) {
             const loc = url.getElementsByTagName('loc')[0].textContent;
             const changefreq = url.getElementsByTagName('changefreq')[0]?.textContent || 'unknown';
             const priority = url.getElementsByTagName('priority')[0]?.textContent || '0.5';
             
+            // Find matching size data
+            const sizeData = sizesData.files.find(f => f.url === loc);
+            const actualSize = sizeData ? sizeData.size : 0;
+            
             pages.push({
                 url: loc,
                 changefreq,
                 priority: parseFloat(priority),
                 title: getPageTitle(loc),
-                isFolder: isFolder(loc)
+                isFolder: isFolder(loc),
+                size: actualSize
             });
         }
         
@@ -71,14 +82,9 @@ async function loadDirectory() {
         // Render directory
         renderDirectory(categories);
         
-        // Update stats
+        // Update stats with actual sizes
         document.getElementById('pageCount').textContent = `${pages.length} items`;
-        
-        // Simulate total server size (estimate based on page count)
-        const estimatedSize = (pages.length * 150) + (pages.length * 50); // Average 150KB per page + 50KB overhead
-        const sizeFormatted = formatSize(estimatedSize);
-        document.getElementById('totalSize').textContent = sizeFormatted;
-        
+        document.getElementById('totalSize').textContent = formatSize(sizesData.totalSize);
         document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
         
     } catch (error) {
@@ -136,8 +142,14 @@ function renderDirectory(categories) {
         if (categories[category].length === 0) return;
 
         const folderName = category.replace('/', '') || 'root';
-        const itemCount = categories[category].length;
-        const folderSize = folderName === 'root' ? '3.2M' : (itemCount * 100) + 'K';
+        
+        // Calculate actual folder size by summing file sizes
+        let folderTotalSize = 0;
+        categories[category].forEach(page => {
+            folderTotalSize += page.size || 0;
+        });
+        
+        const folderSize = formatSize(folderTotalSize);
         const folderDate = new Date().toLocaleDateString('en-GB');
 
         folders.push({
@@ -151,7 +163,7 @@ function renderDirectory(categories) {
     // Add other files
     categories['other'].forEach(page => {
         const name = page.title;
-        const size = (page.priority * 100 + 50).toFixed(0); // Calculate size from priority
+        const size = formatSize(page.size || 0); // Use actual size
         const date = new Date().toLocaleDateString('en-GB');
 
         files.push({
@@ -174,7 +186,7 @@ function renderDirectory(categories) {
     // Render files
     files.forEach(file => {
         const paddedName = file.name.padEnd(50, ' ');
-        const fileSize = file.size + 'K'; // Based on priority
+        const fileSize = file.size; // Already formatted
         const paddedSize = fileSize.padEnd(15, ' ');
         output += `<a href="${file.url}">${file.name}</a>${paddedName}${paddedSize}${file.date}\n`;
     });
