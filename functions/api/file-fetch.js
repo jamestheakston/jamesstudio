@@ -16,7 +16,7 @@ export async function onRequest(context) {
       const errorText = await repoResponse.text();
       // Check for rate limit error
       if (repoResponse.status === 403 && errorText.includes('rate limit')) {
-        throw new Error('GitHub API rate limit exceeded. Please try again in 1 hour.');
+        throw new Error('GitHub API rate limit exceeded. The directory listing uses GitHub\'s public API which has a limit of 60 requests per hour. Please try again in about 1 hour.');
       }
       throw new Error(`GitHub API error: ${repoResponse.status} - ${errorText}`);
     }
@@ -36,7 +36,7 @@ export async function onRequest(context) {
       const errorText = await treeResponse.text();
       // Check for rate limit error
       if (treeResponse.status === 403 && errorText.includes('rate limit')) {
-        throw new Error('GitHub API rate limit exceeded. Please try again in 1 hour.');
+        throw new Error('GitHub API rate limit exceeded. The directory listing uses GitHub\'s public API which has a limit of 60 requests per hour. Please try again in about 1 hour.');
       }
       throw new Error(`GitHub API error: ${treeResponse.status} - ${errorText}`);
     }
