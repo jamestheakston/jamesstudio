@@ -38,6 +38,9 @@ async function loadDirectory() {
         
         const files = fetchData.files;
         
+        // Debug: log first file to check if lastModified is present
+        console.log('First file:', files[0]);
+        
         // Render directory
         renderDirectory(files);
         
