@@ -190,8 +190,38 @@ function renderDirectory(categories) {
         output += `<tr><td style="padding: 5px;"><a href="/_browse">${backIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
         
         // Show only the requested folder's contents
-        const folderPath = currentFolder === 'root' ? '/' : '/' + currentFolder + '/';
-        const folderData = categories[folderPath];
+        // Try multiple possible folder path formats
+        let folderData = null;
+        const possiblePaths = [
+            '/' + currentFolder + '/',
+            '/' + currentFolder,
+            currentFolder + '/',
+            currentFolder,
+            '/' + currentFolder
+        ];
+        
+        console.log('Looking for folder:', currentFolder);
+        console.log('Available categories:', Object.keys(categories));
+        
+        for (const path of possiblePaths) {
+            if (categories[path]) {
+                folderData = categories[path];
+                console.log('Found folder at path:', path);
+                break;
+            }
+        }
+        
+        // If still not found, try matching by comparing the folder name
+        if (!folderData) {
+            for (const category of Object.keys(categories)) {
+                const catName = category.replace('/', '') || 'root';
+                if (catName === currentFolder || catName === currentFolder + '/') {
+                    folderData = categories[category];
+                    console.log('Found folder by name match:', category);
+                    break;
+                }
+            }
+        }
         
         if (folderData && folderData.length > 0) {
             folderData.forEach(page => {
@@ -214,6 +244,7 @@ function renderDirectory(categories) {
 
             const folderName = category.replace('/', '') || 'root';
             const folderQueryName = folderName === 'root' ? 'root' : folderName;
+            const folderLink = category === '/' ? 'root' : folderName;
             
             // Calculate actual folder size by summing file sizes
             let folderTotalSize = 0;
@@ -227,7 +258,7 @@ function renderDirectory(categories) {
             const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
             
             // Render folder as clickable link
-            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderQueryName}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
+            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderLink}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
         });
         
         // Render other files (in root)
