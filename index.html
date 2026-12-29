@@ -1922,23 +1922,6 @@
 </head>
 <body class="antialiased selection:bg-[#1A1A1A] selection:text-[#FAF9F6]">
 
-    <!-- Security Incident Banner -->
-    <div id="securityBanner" class="bg-red-600 text-white py-3 px-6 text-center relative">
-        <button onclick="this.parentElement.style.display='none'" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors" aria-label="Close banner">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-        </button>
-        <div class="flex items-center justify-center gap-4 pr-8">
-            <p class="text-sm font-medium">
-                Security Incident: We're recovering from cyber attacks on 26/12/26.
-            </p>
-            <a href="/incident/26_12_26_attack" class="text-sm font-semibold bg-white text-red-600 px-3 py-1 rounded-full hover:bg-red-50 transition-colors whitespace-nowrap">
-                Learn More
-            </a>
-        </div>
-    </div>
-
     <!-- Navigation -->
     <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center transition-all duration-300">
         <a href="#" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2 shrink-0" aria-label="James Studio — home">
@@ -2613,13 +2596,14 @@
                         <li><a href="https://docs.jamesstudio.uk" class="hover:text-black transition">API Documentation</a></li>
                         <li><a href="/changelog.html" class="hover:text-black transition">Changelog</a></li>
                         <li><a href="/error-directory.html" class="hover:text-black transition">Error Directory</a></li>
+                        <li><a href="/incidents" class="hover:text-black transition">Security Incidents</a></li>
                         <li><a href="https://jtheako.dev" class="hover:text-black transition">jtheako.dev (James Personal Site)</a></li>
                     </ul>
                 </div>
             </div>
             <div class="border-t border-[#1A1A1A]/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p class="text-xs text-neutral-1000">
-                    Website created by<a href="https://jtheako.dev" class="hover:underline py-2 px-2">James Theakston</a>
+                <p class="text-xs text-neutral-500">
+                    Website by <a href="https://jtheako.dev" class="hover:underline">James Theakston</a>
                 </p>
                 <p class="text-xs text-neutral-400">
                     &copy; <span id="year">2026</span> Pillar Group. Trading as James Studio Web Design™ UK.
