@@ -175,10 +175,7 @@ function renderDirectory(categories) {
     const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
     output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
     
-    // Render folders first
-    const folders = [];
-    const files = [];
-    
+    // Render folders first with their contents
     Object.keys(categories).forEach(category => {
         if (category === 'other') return;
         if (categories[category].length === 0) return;
@@ -193,42 +190,29 @@ function renderDirectory(categories) {
         
         const folderSize = formatSize(folderTotalSize);
         const folderDate = new Date().toLocaleDateString('en-GB');
-
-        folders.push({
-            name: folderName,
-            url: folderName === 'root' ? '/' : category,
-            size: folderSize,
-            date: folderDate
+        const name = folderName === 'root' ? folderName : folderName + '/';
+        const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        
+        // Render folder row
+        output += `<tr><td style="padding: 5px;">${folderIcon}${name}</td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
+        
+        // Render files inside folder
+        categories[category].forEach(page => {
+            const fileName = getPageTitle(page.url);
+            const fileSize = formatSize(page.size || 0);
+            const fileDate = new Date().toLocaleDateString('en-GB');
+            const fileIcon = `<img src="${getFileIcon(fileName)}" alt="[${fileName.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+            output += `<tr><td style="padding: 5px; padding-left: 40px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td></tr>`;
         });
     });
     
-    // Add other files
+    // Render other files (in root)
     categories['other'].forEach(page => {
         const name = page.title;
-        const size = formatSize(page.size || 0); // Use actual size
+        const size = formatSize(page.size || 0);
         const date = new Date().toLocaleDateString('en-GB');
-
-        files.push({
-            name: name,
-            url: page.url,
-            size: size,
-            date: date
-        });
-    });
-    
-    // Render folders
-    folders.forEach(folder => {
-        const name = folder.name === 'root' ? folder.name : folder.name + '/';
-        const folderSize = folder.size;
-        const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="${folder.url}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folder.date}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
-    });
-
-    // Render files
-    files.forEach(file => {
-        const fileSize = file.size;
-        const fileIcon = `<img src="${getFileIcon(file.name)}" alt="[${file.name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-        output += `<tr><td style="padding: 5px;"><a href="${file.url}">${fileIcon}${file.name}</a></td><td style="padding: 5px;">${file.date}</td><td style="padding: 5px;">${fileSize}</td></tr>`;
+        const fileIcon = `<img src="${getFileIcon(name)}" alt="[${name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+        output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td></tr>`;
     });
     
     output += '<tr><td colspan="3"><hr></td></tr>';
