@@ -92,14 +92,13 @@ export async function onRequest(context) {
     
     // Add special URLs that might not be in GitHub (like /incidents)
     const specialUrls = [
-      { url: 'https://jamesstudio.uk/incidents', priority: 0.5 },
-      { url: 'https://jamesstudio.uk/securityalerts', priority: 0.5 }
+      { url: 'https://jamesstudio.uk/incidents', priority: 0.5, path: 'incidents/index.html' },
+      { url: 'https://jamesstudio.uk/securityalerts', priority: 0.5, path: 'securityalerts.html' }
     ];
     
     for (const special of specialUrls) {
-      const path = new URL(special.url).pathname.slice(1);
       // Don't list it twice if the repo already has this page
-      if (siteFiles.some(f => f.path === path || f.path === `${path}.html`)) continue;
+      if (siteFiles.some(f => f.path === special.path)) continue;
       
       try {
         const response = await fetch(special.url, { method: 'HEAD' });
@@ -109,7 +108,7 @@ export async function onRequest(context) {
           const size = parseInt(contentLength, 10);
           totalSize += size;
           siteFiles.push({
-            path,
+            path: special.path,
             url: special.url,
             size,
             priority: special.priority
