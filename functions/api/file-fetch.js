@@ -44,8 +44,9 @@ export async function onRequest(context) {
       let priority = 0.5;
       
       if (file.path.startsWith('functions/')) {
-        // Functions are not directly accessible via URL
-        continue;
+        // Functions - show as .js files
+        url = `https://jamesstudio.uk/${file.path}`;
+        priority = 0.1;
       } else if (file.path.startsWith('projects/')) {
         url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.8;
@@ -81,28 +82,39 @@ export async function onRequest(context) {
           url = 'https://jamesstudio.uk/_browse';
           priority = 0.1;
         }
+      } else if (file.path.endsWith('.js') || file.path.endsWith('.json') || file.path.endsWith('.md')) {
+        // Include JS, JSON, and MD files
+        url = `https://jamesstudio.uk/${file.path}`;
+        priority = 0.1;
       } else {
-        // Skip non-HTML files that aren't directly accessible
+        // Skip other files
         continue;
       }
       
       // Fetch actual file size
       let size = 0;
-      try {
-        const response = await fetch(url, { method: 'HEAD' });
-        const contentLength = response.headers.get('Content-Length');
-        
-        if (contentLength) {
-          size = parseInt(contentLength, 10);
-        } else {
-          // Fallback to GET
-          const getResponse = await fetch(url);
-          const buffer = await getResponse.arrayBuffer();
-          size = buffer.byteLength;
+      
+      if (file.path.startsWith('functions/')) {
+        // For functions, use GitHub API to get size
+        size = file.size || 0;
+      } else {
+        // For other files, fetch from the site
+        try {
+          const response = await fetch(url, { method: 'HEAD' });
+          const contentLength = response.headers.get('Content-Length');
+          
+          if (contentLength) {
+            size = parseInt(contentLength, 10);
+          } else {
+            // Fallback to GET
+            const getResponse = await fetch(url);
+            const buffer = await getResponse.arrayBuffer();
+            size = buffer.byteLength;
+          }
+        } catch (error) {
+          // If file doesn't exist on the site, skip it
+          continue;
         }
-      } catch (error) {
-        // If file doesn't exist on the site, skip it
-        continue;
       }
       
       totalSize += size;

@@ -44,6 +44,7 @@ async function loadDirectory() {
             '/student/': [],
             '/incident/': [],
             '/incidents/': [],
+            '/functions/': [],
             'other': []
         };
         
@@ -95,7 +96,8 @@ function formatSize(bytes) {
 
 function isFolder(url) {
     return url.includes('/projects/') || url.includes('/news/') || url.includes('/student/') || 
-           url.includes('/incident') || url.includes('/incidents') || url === 'https://jamesstudio.uk/student';
+           url.includes('/incident') || url.includes('/incidents') || url.includes('/functions/') ||
+           url === 'https://jamesstudio.uk/student';
 }
 
 function categorizePage(url) {
@@ -105,6 +107,7 @@ function categorizePage(url) {
     if (url.includes('/student/')) return '/student/';
     if (url === 'https://jamesstudio.uk/student') return '/student/';
     if (url.includes('/incident') || url.includes('/incidents')) return '/incident/';
+    if (url.includes('/functions/')) return '/functions/';
     return 'other';
 }
 
@@ -114,13 +117,18 @@ function getFileIcon(filename) {
         return 'https://www.apache.org/icons/index.gif';
     }
     
+    // Special case for functions
+    if (filename.startsWith('functions/')) {
+        return 'https://www.apache.org/icons/script.gif';
+    }
+    
     const ext = filename.split('.').pop().toLowerCase();
     
     const icons = {
         'html': 'https://www.apache.org/icons/text.gif',
         'htm': 'https://www.apache.org/icons/text.gif',
         'css': 'https://www.apache.org/icons/text.gif',
-        'js': 'https://www.apache.org/icons/text.gif',
+        'js': 'https://www.apache.org/icons/script.gif',
         'json': 'https://www.apache.org/icons/text.gif',
         'xml': 'https://www.apache.org/icons/text.gif',
         'svg': 'https://www.apache.org/icons/image2.gif',
@@ -143,7 +151,7 @@ function getFileIcon(filename) {
         'php': 'https://www.apache.org/icons/layout.gif',
         'py': 'https://www.apache.org/icons/script.gif',
         'rb': 'https://www.apache.org/icons/script.gif',
-        'js': 'https://www.apache.org/icons/script.gif',
+        'md': 'https://www.apache.org/icons/text.gif',
         'default': 'https://www.apache.org/icons/unknown.gif'
     };
     
@@ -154,6 +162,11 @@ function getFileDescription(filename) {
     // Special case for _browse page
     if (filename === '_browse' || filename === '_browse.html') {
         return 'Directory listing';
+    }
+    
+    // Special case for functions
+    if (filename.startsWith('functions/')) {
+        return 'Cloudflare Function';
     }
     
     const ext = filename.split('.').pop().toLowerCase();
@@ -184,7 +197,8 @@ function getFileDescription(filename) {
         'ogg': 'OGG audio',
         'php': 'PHP script',
         'py': 'Python script',
-        'rb': 'Ruby script'
+        'rb': 'Ruby script',
+        'md': 'Markdown document'
     };
     
     return descriptions[ext] || 'Web page or server resource';
