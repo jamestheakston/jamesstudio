@@ -4,12 +4,23 @@ export async function onRequest(context) {
     const repo = 'jamesstudio';
     const branch = 'main';
     
-    // Use the Git Tree API to get all files at once (more efficient)
-    const treeResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`);
+    // Use the Git Tree API to get all files at once
+    const treeResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`, {
+      headers: {
+        'User-Agent': 'JamesStudio-Site',
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+    
+    if (!treeResponse.ok) {
+      const errorText = await treeResponse.text();
+      throw new Error(`GitHub API error: ${treeResponse.status} - ${errorText}`);
+    }
+    
     const treeData = await treeResponse.json();
     
     if (!treeData.tree) {
-      throw new Error('Failed to fetch git tree');
+      throw new Error('Failed to fetch git tree - no tree data');
     }
     
     const allFiles = treeData.tree.filter(item => item.type === 'file');
