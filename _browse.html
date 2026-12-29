@@ -96,7 +96,7 @@ async function loadDirectory() {
 function getPageTitle(url) {
     const path = url.replace('https://jamesstudio.uk', '');
     // Just return the filename/path directly - no hardcoded mapping
-    if (path === '/' || path === '') return 'home';
+    if (path === '/' || path === '') return 'index.html';
     if (path.endsWith('/')) return path.slice(0, -1); // Remove trailing slash
     return path.split('/').pop() || path;
 }
@@ -114,7 +114,7 @@ function isFolder(url) {
 }
 
 function categorizePage(url) {
-    if (url === 'https://jamesstudio.uk/' || url === 'https://jamesstudio.uk') return '/';
+    if (url === 'https://jamesstudio.uk/' || url === 'https://jamesstudio.uk') return 'other'; // Put homepage in root as a file
     if (url.includes('/projects/')) return '/projects/';
     if (url.includes('/news/')) return '/news/';
     if (url.includes('/student/')) return '/student/';
