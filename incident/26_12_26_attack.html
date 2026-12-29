@@ -75,16 +75,16 @@
     <!-- Main Content -->
     <main class="px-6 py-16 md:py-24 md:px-12 max-w-4xl mx-auto">
         <!-- Incident Alert Banner -->
-        <div class="bg-red-600 text-white rounded-2xl p-6 md:p-8 mb-12">
+        <div class="bg-green-600 text-white rounded-2xl p-6 md:p-8 mb-12">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Security Incident</h1>
-                    <p class="text-red-100">We're recovering from cyber attacks on 26 December 2026.</p>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Security Incident — Resolved</h1>
+                    <p class="text-green-100">The security incident from 26 December 2026 has been resolved. All services are now operational.</p>
                 </div>
             </div>
         </div>
@@ -109,6 +109,9 @@
                     <a href="/assets/incidents/publicsummary_26_12_26.pdf" download class="border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
                         Download public summary
                     </a>
+                    <a href="/assets/incidents/internal_investigation_26_12_26.pdf" download class="border border-[#1A1A1A] text-[#1A1A1A] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all">
+                        Download internal investigation
+                    </a>
                 </div>
             </section>
 
@@ -116,24 +119,24 @@
                 <h2 class="text-3xl font-bold mb-6">What Was Affected</h2>
                 <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6 space-y-4">
                     <div class="flex items-start gap-3">
-                        <div class="w-2 h-2 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
                         <div>
                             <h3 class="font-semibold">Developer Portal & Dynamic Payments</h3>
-                            <p class="text-sm text-neutral-600">Unavailable.</p>
+                            <p class="text-sm text-neutral-600">Operational. Services have been restored.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-2 h-2 rounded-full bg-yellow-500 mt-2 flex-shrink-0"></div>
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
                         <div>
                             <h3 class="font-semibold">Client Data</h3>
-                            <p class="text-sm text-neutral-600">We have not confirmed whether any data was accessed.</p>
+                            <p class="text-sm text-neutral-600">Investigation completed. No unauthorised data access was confirmed.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-2 h-2 rounded-full bg-yellow-500 mt-2 flex-shrink-0"></div>
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
                         <div>
                             <h3 class="font-semibold">Cloudflare Challenges</h3>
-                            <p class="text-sm text-neutral-600">You may encounter Cloudflare challenges when visiting James Studio pages as an added security measure.</p>
+                            <p class="text-sm text-neutral-600">Normal access restored. Enhanced security measures remain in place.</p>
                         </div>
                     </div>
                 </div>
@@ -178,40 +181,43 @@
                 </div>
                 <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6 mt-6">
                     <h3 class="font-bold mb-4">Internal Investigation</h3>
-                    <div class="w-full flex flex-col items-center justify-center p-8 border border-[#1A1A1A]/10 rounded-lg bg-neutral-50">
-                        <svg class="w-12 h-12 text-neutral-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a2 2 0 00-2-2H9a2 2 0 00-2 2v4"></path>
-                        </svg>
-                        <p class="text-sm text-neutral-600 text-center">
-                            <strong>Coming Soon</strong><br>
-                            Most parts of the internal investigation will be made available here after the investigation is complete.
-                        </p>
+                    <div id="pdfViewer3" class="w-full overflow-hidden">
+                        <canvas id="pdfCanvas3" class="max-w-full h-auto border border-[#1A1A1A]/10"></canvas>
+                        <div class="flex justify-between items-center mt-4">
+                            <button id="prevPage3" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Previous
+                            </button>
+                            <span id="pageInfo3" class="text-sm text-neutral-600">Page 1 of 1</span>
+                            <button id="nextPage3" class="border border-[#1A1A1A] text-[#1A1A1A] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Next
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section>
-                <h2 class="text-3xl font-bold mb-6">What We're Doing</h2>
+                <h2 class="text-3xl font-bold mb-6">What We Did</h2>
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-2">Investigation</h3>
-                        <p class="text-sm text-neutral-600">Reviewing logs to understand the scope and nature of the attacks.</p>
+                        <p class="text-sm text-neutral-600">Completed full log review to understand the scope and nature of the attacks.</p>
                     </div>
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-2">System Hardening</h3>
-                        <p class="text-sm text-neutral-600">Replacing keys, rebuilding access rules, and adding sign-up protection.</p>
+                        <p class="text-sm text-neutral-600">Replaced keys, rebuilt access rules, and added sign-up protection.</p>
                     </div>
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-2">Service Restoration</h3>
-                        <p class="text-sm text-neutral-600">Testing before reopening the developer portal and dynamic payments.</p>
+                        <p class="text-sm text-neutral-600">Tested and restored the developer portal and dynamic payments.</p>
                     </div>
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-2">Communication</h3>
-                        <p class="text-sm text-neutral-600">Keeping affected parties informed with regular updates on our progress.</p>
+                        <p class="text-sm text-neutral-600">Informed affected parties directly and published this incident report.</p>
                     </div>
                     <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                         <h3 class="font-bold mb-2">IT & Infrastructure</h3>
-                        <p class="text-sm text-neutral-600">Auditing and reinforcing our IT infrastructure, access controls, and monitoring systems to prevent unauthorised access.</p>
+                        <p class="text-sm text-neutral-600">Audited and reinforced IT infrastructure, access controls, and monitoring systems to prevent unauthorised access.</p>
                     </div>
                 </div>
             </section>
@@ -291,11 +297,11 @@
                     </div>
                     <div class="flex gap-4">
                         <div class="flex flex-col items-center">
-                            <div class="w-3 h-3 rounded-full bg-[#1A1A1A]/20"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
                         </div>
                         <div>
-                            <p class="font-semibold">To Be Announced</p>
-                            <p class="text-sm text-neutral-600">Full service restoration. We will provide updates as soon as we have more information.</p>
+                            <p class="font-semibold">29 December 2026</p>
+                            <p class="text-sm text-neutral-600">Incident resolved. All services restored and operational.</p>
                         </div>
                     </div>
                 </div>
@@ -306,22 +312,22 @@
                 <div class="bg-white border border-[#1A1A1A]/10 rounded-xl p-6">
                     <ul class="space-y-3 text-neutral-600">
                         <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <span>If you need to access the developer portal or make dynamic payments, please contact us directly for assistance.</span>
+                            <span>All services are now operational. You can access the developer portal and make dynamic payments as normal.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <span>We recommend monitoring this page for updates.</span>
+                            <span>Enhanced security measures remain in place to protect your data.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <span>You may encounter Cloudflare challenges when visiting James Studio pages as an added security measure during this time.</span>
+                            <span>Review the internal investigation report for full details.</span>
                         </li>
                     </ul>
                 </div>
@@ -330,7 +336,7 @@
             <section>
                 <h2 class="text-3xl font-bold mb-6">Questions or Concerns?</h2>
                 <p class="text-neutral-600 leading-relaxed mb-6">
-                    If you have any questions about this incident or need assistance with services that are currently affected, please don't hesitate to reach out to us.
+                    If you have any questions about this incident, please don't hesitate to reach out to us.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
                     <a href="mailto:hello@jamesstudio.uk" class="inline-flex items-center justify-center gap-2 bg-[#1A1A1A] text-[#FAF9F6] px-6 py-3 rounded-full text-sm font-semibold tracking-wider hover:bg-neutral-800 transition-all">
@@ -347,8 +353,8 @@
 
             <section class="bg-neutral-100 rounded-xl p-6">
                 <p class="text-sm text-neutral-500">
-                    <strong>Last Updated:</strong> 27 December 2026<br>
-                    This page will be updated as new information becomes available.
+                    <strong>Last Updated:</strong> 29 December 2026<br>
+                    This incident has been resolved.
                 </p>
             </section>
         </div>
@@ -574,6 +580,82 @@
             if (pageNum2 >= pdfDoc2.numPages) return;
             pageNum2++;
             queueRenderPage2(pageNum2);
+        });
+
+        // Third PDF Viewer for Internal Investigation
+        let pdfDoc3 = null;
+        let pageNum3 = 1;
+        let pageRendering3 = false;
+        let pageNumPending3 = null;
+        const canvas3 = document.getElementById('pdfCanvas3');
+        const ctx3 = canvas3.getContext('2d');
+        const prevPageBtn3 = document.getElementById('prevPage3');
+        const nextPageBtn3 = document.getElementById('nextPage3');
+        const pageInfo3 = document.getElementById('pageInfo3');
+
+        pdfjsLib.getDocument('/assets/incidents/internal_investigation_26_12_26.pdf').promise.then(function(pdfDoc_) {
+            pdfDoc3 = pdfDoc_;
+            pageInfo3.textContent = `Page ${pageNum3} of ${pdfDoc3.numPages}`;
+            renderPage3(pageNum3);
+        }).catch(function(error) {
+            console.error('Error loading PDF:', error);
+            ctx3.font = '16px sans-serif';
+            ctx3.fillStyle = '#666';
+            ctx3.fillText('Failed to load PDF. Please download the file instead.', 20, 50);
+        });
+
+        function renderPage3(num) {
+            pageRendering3 = true;
+            pdfDoc3.getPage(num).then(function(page) {
+                const containerWidth = canvas3.parentElement.clientWidth || 400;
+                const dpr = window.devicePixelRatio || 1;
+                const unscaledViewport = page.getViewport({scale: 1});
+                const scale = Math.min((containerWidth / unscaledViewport.width) * 0.95, 1.5);
+                const viewport = page.getViewport({scale: scale * dpr});
+
+                canvas3.height = viewport.height;
+                canvas3.width = viewport.width;
+                canvas3.style.width = '100%';
+                canvas3.style.height = 'auto';
+
+                const renderContext = {
+                    canvasContext: ctx3,
+                    viewport: viewport
+                };
+                const renderTask = page.render(renderContext);
+
+                renderTask.promise.then(function() {
+                    pageRendering3 = false;
+                    if (pageNumPending3 !== null) {
+                        renderPage3(pageNumPending3);
+                        pageNumPending3 = null;
+                    }
+                });
+            });
+
+            pageInfo3.textContent = `Page ${num} of ${pdfDoc3.numPages}`;
+            prevPageBtn3.disabled = num <= 1;
+            nextPageBtn3.disabled = num >= pdfDoc3.numPages;
+        }
+
+        function queueRenderPage3(num) {
+            if (pageRendering3) {
+                pageNumPending3 = num;
+            } else {
+                renderPage3(num);
+            }
+        }
+
+        prevPageBtn3.addEventListener('click', function() {
+            if (pageNum3 <= 1) return;
+            pageNum3--;
+            queueRenderPage3(pageNum3);
+        });
+
+        nextPageBtn3.addEventListener('click', function() {
+            if (pageNum3 >= pdfDoc3.numPages) return;
+            pageNum3++;
+            queueRenderPage3(pageNum3);
         });
     </script>
 </body>
