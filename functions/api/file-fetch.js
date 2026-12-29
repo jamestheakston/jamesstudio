@@ -28,21 +28,7 @@ export async function onRequest(context) {
       throw new Error('Git tree was truncated - too many files');
     }
     
-    const allFiles = treeData.tree.filter(item => item.type === 'file');
-    
-    // DEBUG: Return the raw tree data for debugging
-    if (allFiles.length === 0) {
-      return new Response(JSON.stringify({
-        debug: 'No files found in tree',
-        treeCount: treeData.tree.length,
-        sampleTree: treeData.tree.slice(0, 5),
-        allFilesLength: allFiles.length
-      }), {
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-    }
+    const allFiles = treeData.tree.filter(item => item.type === 'blob');
     
     // Convert GitHub files to site URLs and fetch sizes
     const siteFiles = [];
