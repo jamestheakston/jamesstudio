@@ -1,12 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- Main Pages -->
   <url>
     <loc>https://jamesstudio.uk/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
+  <url>
+    <loc>https://jamesstudio.uk/student</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/changelog.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/pillargroup.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Projects -->
+  <url>
+    <loc>https://jamesstudio.uk/projects/classchartsimprover.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/projects/scoutscarwash.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/projects/montecuredogs.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/projects/404.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
+  </url>
+
+  <!-- News -->
   <url>
     <loc>https://jamesstudio.uk/news/ai-and-our-view</loc>
     <changefreq>monthly</changefreq>
@@ -31,30 +76,26 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Security & Incidents -->
   <url>
-    <loc>https://jamesstudio.uk/projects/classchartsimprover.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://jamesstudio.uk/securityalerts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://jamesstudio.uk/projects/scoutscarwash.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://jamesstudio.uk/incidents</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://jamesstudio.uk/projects/montecuredogs.html</loc>
+    <loc>https://jamesstudio.uk/incident/26_12_26_attack</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.4</priority>
   </url>
 
-  <url>
-    <loc>https://jamesstudio.uk/quotecallback.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
+  <!-- Legal & Compliance -->
   <url>
     <loc>https://jamesstudio.uk/privacy.html</loc>
     <changefreq>yearly</changefreq>
@@ -68,27 +109,65 @@
   </url>
 
   <url>
-    <loc>https://jamesstudio.uk/changelog.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-
-  <url>
-    <loc>https://jamesstudio.uk/pillargroup.html</loc>
+    <loc>https://jamesstudio.uk/compliance.html</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- Student Pages -->
+  <url>
+    <loc>https://jamesstudio.uk/student/app.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://jamesstudio.uk/student</loc>
+    <loc>https://jamesstudio.uk/student/signin.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.2</priority>
   </url>
 
   <url>
-    <loc>https://jamesstudio.uk/securityalerts</loc>
+    <loc>https://jamesstudio.uk/student/signup.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.2</priority>
+  </url>
+
+  <!-- Utility Pages -->
+  <url>
+    <loc>https://jamesstudio.uk/quotecallback.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/unsubscribe.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/404.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/error-directory.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/businesscard.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
+  </url>
+
+  <url>
+    <loc>https://jamesstudio.uk/startmail.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
   </url>
 
 </urlset>
