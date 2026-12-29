@@ -186,8 +186,8 @@ function renderDirectory(categories) {
     
     if (currentFolder) {
         // Viewing a specific folder - show return link and folder contents
-        const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="/_browse">${parentIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
+        const backIcon = '<img src="https://www.apache.org/icons/back.gif" alt="[BACK]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<tr><td style="padding: 5px;"><a href="/_browse">${backIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
         
         // Show only the requested folder's contents
         const folderPath = currentFolder === 'root' ? '/' : '/' + currentFolder + '/';
