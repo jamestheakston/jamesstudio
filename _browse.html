@@ -265,8 +265,7 @@ function renderDirectory(categories) {
             '/' + currentFolder + '/',
             '/' + currentFolder,
             currentFolder + '/',
-            currentFolder,
-            '/' + currentFolder
+            currentFolder
         ];
         
         for (const path of possiblePaths) {
@@ -280,12 +279,18 @@ function renderDirectory(categories) {
         if (!folderData) {
             for (const category of Object.keys(categories)) {
                 const catName = category.replace('/', '') || 'root';
-                if (catName === currentFolder || catName === currentFolder + '/') {
+                if (catName === currentFolder || catName === currentFolder + '/' || 
+                    category === '/' + currentFolder + '/' || category === '/' + currentFolder) {
                     folderData = categories[category];
                     break;
                 }
             }
         }
+        
+        // DEBUG: Log what we found
+        console.log('Current folder:', currentFolder);
+        console.log('Available categories:', Object.keys(categories));
+        console.log('Folder data:', folderData);
         
         if (folderData && folderData.length > 0) {
             folderData.forEach(page => {
