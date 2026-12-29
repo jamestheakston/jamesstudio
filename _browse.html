@@ -9,7 +9,7 @@
 <body style="font-family: monospace; margin: 0; padding: 20px; background: #fff; color: #000;">
     <h1 style="margin: 0 0 10px 0;">Index of /</h1>
     <p style="margin: 0 0 20px 0; font-size: 12px;">
-        <span id="pageCount">Loading...</span> | <span id="lastUpdated">Loading...</span>
+        <span id="pageCount">Loading...</span> | <span id="totalSize">Loading...</span> | <span id="lastUpdated">Loading...</span>
     </p>
     <pre id="loading" style="margin: 0;">Loading directory...</pre>
     <pre id="directory" class="hidden" style="margin: 0;"></pre>
@@ -73,6 +73,12 @@ async function loadDirectory() {
         
         // Update stats
         document.getElementById('pageCount').textContent = `${pages.length} items`;
+        
+        // Simulate total server size (estimate based on page count)
+        const estimatedSize = (pages.length * 150) + (pages.length * 50); // Average 150KB per page + 50KB overhead
+        const sizeFormatted = formatSize(estimatedSize);
+        document.getElementById('totalSize').textContent = sizeFormatted;
+        
         document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
         
     } catch (error) {
@@ -112,6 +118,13 @@ function getPageTitle(url) {
     return names[path] || path.split('/').pop() || path;
 }
 
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+}
+
 function isFolder(url) {
     return url.includes('/projects/') || url.includes('/news/') || url.includes('/student/') || 
            url.includes('/incident') || url.includes('/incidents') || url === 'https://jamesstudio.uk/student';
@@ -144,11 +157,12 @@ function renderDirectory(categories) {
     Object.keys(categories).forEach(category => {
         if (category === 'other') return;
         if (categories[category].length === 0) return;
-        
+
         const folderName = category.replace('/', '') || 'root';
-        const folderSize = categories[category].length + ' items';
+        const itemCount = categories[category].length;
+        const folderSize = folderName === 'root' ? '3.2M' : (itemCount * 100) + 'K';
         const folderDate = new Date().toLocaleDateString('en-GB');
-        
+
         folders.push({
             name: folderName,
             url: folderName === 'root' ? '/' : category,
@@ -160,9 +174,9 @@ function renderDirectory(categories) {
     // Add other files
     categories['other'].forEach(page => {
         const name = page.title;
-        const size = page.priority.toFixed(1);
+        const size = (page.priority * 100 + 50).toFixed(0); // Calculate size from priority
         const date = new Date().toLocaleDateString('en-GB');
-        
+
         files.push({
             name: name,
             url: page.url,
@@ -175,14 +189,16 @@ function renderDirectory(categories) {
     folders.forEach(folder => {
         const name = folder.name === 'root' ? folder.name : folder.name + '/';
         const paddedName = name.padEnd(50, ' ');
-        const paddedSize = folder.size.padEnd(15, ' ');
+        const folderSize = folder.size; // Use the size from the object
+        const paddedSize = folderSize.padEnd(15, ' ');
         output += `<a href="${folder.url}">${name}</a>${paddedName}${paddedSize}${folder.date}\n`;
     });
-    
+
     // Render files
     files.forEach(file => {
         const paddedName = file.name.padEnd(50, ' ');
-        const paddedSize = file.size.padEnd(15, ' ');
+        const fileSize = file.size + 'K'; // Based on priority
+        const paddedSize = fileSize.padEnd(15, ' ');
         output += `<a href="${file.url}">${file.name}</a>${paddedName}${paddedSize}${file.date}\n`;
     });
     
