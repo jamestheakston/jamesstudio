@@ -48,6 +48,10 @@ export async function onRequest(context) {
         // Functions - show as .js files
         url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.1;
+      } else if (file.path.startsWith('assets/')) {
+        // Assets - show with full path
+        url = `https://jamesstudio.uk/${file.path}`;
+        priority = 0.1;
       } else if (file.path.startsWith('projects/')) {
         url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.8;

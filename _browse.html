@@ -37,24 +37,14 @@ async function loadDirectory() {
         }));
         
         // Group pages by category (simulating folders)
-        const categories = {
-            '/': [],
-            '/projects/': [],
-            '/news/': [],
-            '/student/': [],
-            '/incident/': [],
-            '/incidents/': [],
-            '/functions/': [],
-            'other': []
-        };
+        const categories = {};
         
         pages.forEach(page => {
             const category = categorizePage(page.url);
-            if (categories[category]) {
-                categories[category].push(page);
-            } else {
-                categories['other'].push(page);
+            if (!categories[category]) {
+                categories[category] = [];
             }
+            categories[category].push(page);
         });
         
         // Sort within each category
@@ -95,19 +85,35 @@ function formatSize(bytes) {
 }
 
 function isFolder(url) {
-    return url.includes('/projects/') || url.includes('/news/') || url.includes('/student/') || 
-           url.includes('/incident') || url.includes('/incidents') || url.includes('/functions/') ||
-           url === 'https://jamesstudio.uk/student';
+    const path = url.replace('https://jamesstudio.uk', '');
+    // A URL is a folder if it doesn't have a file extension
+    // or if it ends with a slash
+    return !path.includes('.') || path.endsWith('/');
 }
 
 function categorizePage(url) {
-    if (url === 'https://jamesstudio.uk/' || url === 'https://jamesstudio.uk') return 'other'; // Put homepage in root as a file
-    if (url.includes('/projects/')) return '/projects/';
-    if (url.includes('/news/')) return '/news/';
-    if (url.includes('/student/')) return '/student/';
-    if (url === 'https://jamesstudio.uk/student') return '/student/';
-    if (url.includes('/incident') || url.includes('/incidents')) return '/incident/';
-    if (url.includes('/functions/')) return '/functions/';
+    const path = url.replace('https://jamesstudio.uk', '');
+    
+    // Homepage goes to other
+    if (path === '/' || path === '') return 'other';
+    
+    // Extract the first directory level
+    const parts = path.split('/').filter(p => p);
+    if (parts.length === 0) return 'other';
+    
+    const firstDir = '/' + parts[0] + '/';
+    
+    // Check if it's a known top-level directory
+    const knownDirs = ['/projects/', '/news/', '/student/', '/incident/', '/incidents/', '/functions/', '/assets/'];
+    if (knownDirs.includes(firstDir)) {
+        return firstDir;
+    }
+    
+    // For deeper paths, return the full path as a category
+    if (parts.length > 1) {
+        return '/' + parts.slice(0, -1).join('/') + '/';
+    }
+    
     return 'other';
 }
 
