@@ -123,6 +123,43 @@ function categorizePage(url) {
     return 'other';
 }
 
+function getFileIcon(filename) {
+    const ext = filename.split('.').pop().toLowerCase();
+    
+    const icons = {
+        'html': 'https://www.apache.org/icons/text.gif',
+        'htm': 'https://www.apache.org/icons/text.gif',
+        'css': 'https://www.apache.org/icons/text.gif',
+        'js': 'https://www.apache.org/icons/text.gif',
+        'json': 'https://www.apache.org/icons/text.gif',
+        'xml': 'https://www.apache.org/icons/text.gif',
+        'svg': 'https://www.apache.org/icons/image2.gif',
+        'png': 'https://www.apache.org/icons/image2.gif',
+        'jpg': 'https://www.apache.org/icons/image2.gif',
+        'jpeg': 'https://www.apache.org/icons/image2.gif',
+        'gif': 'https://www.apache.org/icons/image2.gif',
+        'ico': 'https://www.apache.org/icons/image2.gif',
+        'webp': 'https://www.apache.org/icons/image2.gif',
+        'pdf': 'https://www.apache.org/icons/layout.gif',
+        'zip': 'https://www.apache.org/icons/compressed.gif',
+        'tar': 'https://www.apache.org/icons/tar.gif',
+        'gz': 'https://www.apache.org/icons/compressed.gif',
+        'mp4': 'https://www.apache.org/icons/movie.gif',
+        'mov': 'https://www.apache.org/icons/movie.gif',
+        'avi': 'https://www.apache.org/icons/movie.gif',
+        'mp3': 'https://www.apache.org/icons/sound2.gif',
+        'wav': 'https://www.apache.org/icons/sound2.gif',
+        'ogg': 'https://www.apache.org/icons/sound2.gif',
+        'php': 'https://www.apache.org/icons/layout.gif',
+        'py': 'https://www.apache.org/icons/script.gif',
+        'rb': 'https://www.apache.org/icons/script.gif',
+        'js': 'https://www.apache.org/icons/script.gif',
+        'default': 'https://www.apache.org/icons/unknown.gif'
+    };
+    
+    return icons[ext] || icons['default'];
+}
+
 function renderDirectory(categories) {
     const directory = document.getElementById('directory');
     directory.classList.remove('hidden');
@@ -130,9 +167,13 @@ function renderDirectory(categories) {
     
     let output = '';
     
+    // Add header row
+    output += `<a href="?C=N;O=D">Name</a>                                                    <a href="?C=S;O=A">Last modified</a>    <a href="?C=S;O=D">Size</a>\n`;
+    output += '<hr>\n';
+    
     // Add parent directory link
-    const parentIcon = '<img src="https://www.apache.org/icons/folder.open.png" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-    output += `<a href="../">${parentIcon} ../</a>                                                        - ` + new Date().toLocaleDateString('en-GB') + '  -\n';
+    const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+    output += `<a href="../">${parentIcon} ../</a>                                                        ${new Date().toLocaleDateString('en-GB').padEnd(20, ' ')}  -\n`;
     
     // Render folders first
     const folders = [];
@@ -179,15 +220,15 @@ function renderDirectory(categories) {
     folders.forEach(folder => {
         const name = folder.name === 'root' ? folder.name : folder.name + '/';
         const folderSize = folder.size;
-        const folderIcon = '<img src="https://www.apache.org/icons/folder.png" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<a href="${folder.url}">${folderIcon}${name}</a>                                                    ${folderSize.padEnd(12, ' ')}  ${folderDate}\n`;
+        const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<a href="${folder.url}">${folderIcon}${name}</a>                                                    ${folder.date.padEnd(20, ' ')}  ${folderSize.padEnd(12, ' ')}\n`;
     });
 
     // Render files
     files.forEach(file => {
         const fileSize = file.size;
-        const fileIcon = '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="[   ]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<a href="${file.url}">${fileIcon}${file.name}</a>                                                    ${fileSize.padEnd(12, ' ')}  ${file.date}\n`;
+        const fileIcon = `<img src="${getFileIcon(file.name)}" alt="[${file.name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+        output += `<a href="${file.url}">${fileIcon}${file.name}</a>                                                    ${file.date.padEnd(20, ' ')}  ${fileSize.padEnd(12, ' ')}\n`;
     });
     
     directory.innerHTML = output;
