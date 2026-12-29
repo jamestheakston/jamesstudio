@@ -44,25 +44,18 @@ export async function onRequest(context) {
       let url;
       let priority = 0.5;
       
+      url = `https://jamesstudio.uk/${file.path}`;
+      
+      // Assign priority based on path
       if (file.path.startsWith('functions/')) {
-        // Functions - show as .js files
-        url = `https://jamesstudio.uk/${file.path}`;
-        priority = 0.1;
-      } else if (file.path.startsWith('assets/')) {
-        // Assets - show with full path
-        url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.1;
       } else if (file.path.startsWith('projects/')) {
-        url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.8;
       } else if (file.path.startsWith('news/')) {
-        url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.7;
       } else if (file.path.startsWith('student/')) {
-        url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.3;
       } else if (file.path.startsWith('incident/')) {
-        url = `https://jamesstudio.uk/${file.path}`;
         priority = 0.4;
       } else if (file.path === 'index.html') {
         url = 'https://jamesstudio.uk/';
@@ -70,30 +63,19 @@ export async function onRequest(context) {
       } else if (file.path === 'student.html') {
         url = 'https://jamesstudio.uk/student';
         priority = 0.5;
-      } else if (file.path.endsWith('.html')) {
-        url = `https://jamesstudio.uk/${file.path}`;
-        // Assign priority based on filename
-        if (file.path.includes('privacy') || file.path.includes('terms') || file.path.includes('compliance')) {
-          priority = 0.3;
-        } else if (file.path.includes('404') || file.path.includes('error') || file.path.includes('businesscard') || file.path.includes('startmail')) {
-          priority = 0.1;
-        } else if (file.path.includes('changelog')) {
-          priority = 0.4;
-        } else if (file.path.includes('securityalerts')) {
-          priority = 0.5;
-        } else if (file.path.includes('quotecallback') || file.path.includes('unsubscribe')) {
-          priority = 0.3;
-        } else if (file.path === '_browse.html') {
-          url = 'https://jamesstudio.uk/_browse';
-          priority = 0.1;
-        }
-      } else if (file.path.endsWith('.js') || file.path.endsWith('.json') || file.path.endsWith('.md')) {
-        // Include JS, JSON, and MD files
-        url = `https://jamesstudio.uk/${file.path}`;
+      } else if (file.path.includes('privacy') || file.path.includes('terms') || file.path.includes('compliance')) {
+        priority = 0.3;
+      } else if (file.path.includes('404') || file.path.includes('error') || file.path.includes('businesscard') || file.path.includes('startmail')) {
         priority = 0.1;
-      } else {
-        // Skip other files
-        continue;
+      } else if (file.path.includes('changelog')) {
+        priority = 0.4;
+      } else if (file.path.includes('securityalerts')) {
+        priority = 0.5;
+      } else if (file.path.includes('quotecallback') || file.path.includes('unsubscribe')) {
+        priority = 0.3;
+      } else if (file.path === '_browse.html') {
+        url = 'https://jamesstudio.uk/_browse';
+        priority = 0.1;
       }
       
       // Fetch actual file size
