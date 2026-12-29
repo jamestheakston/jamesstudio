@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
 </head>
 <body style="font-family: monospace; margin: 0; padding: 20px; background: #fff; color: #000;">
-    <h1 style="margin: 0 0 10px 0;">Index of /</h1>
+    <h1 id="pageTitle" style="margin: 0 0 10px 0;">Index of /</h1>
     <p style="margin: 0 0 20px 0; font-size: 12px;">
         <span id="pageCount">Loading...</span> | <span id="totalSize">Loading...</span> | <span id="lastUpdated">Loading...</span>
     </p>
@@ -168,55 +168,77 @@ function renderDirectory(categories) {
         loading.remove();
     }
     
+    // Check if viewing a specific folder
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentFolder = urlParams.get('folder');
+    
+    // Update page title heading
+    const pageTitle = document.getElementById('pageTitle');
+    if (currentFolder) {
+        pageTitle.textContent = `Index of /${currentFolder}/`;
+    }
+    
     let output = '<table style="width: 100%; border-collapse: collapse; font-family: monospace;">';
     
     // Add header row
     output += '<tr><th style="text-align: left; padding: 5px;"><a href="?C=N;O=D">Name</a></th><th style="text-align: left; padding: 5px; width: 200px;"><a href="?C=S;O=A">Last modified</a></th><th style="text-align: left; padding: 5px; width: 100px;"><a href="?C=S;O=D">Size</a></th></tr>';
     output += '<tr><td colspan="3"><hr></td></tr>';
     
-    // Add parent directory link
-    const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-    output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
-    
-    // Render folders first with their contents
-    Object.keys(categories).forEach(category => {
-        if (category === 'other') return;
-        if (categories[category].length === 0) return;
+    if (currentFolder) {
+        // Viewing a specific folder - show return link and folder contents
+        const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<tr><td style="padding: 5px;"><a href="/_browse">${parentIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
+        
+        // Show only the requested folder's contents
+        const folderPath = currentFolder === 'root' ? '/' : '/' + currentFolder + '/';
+        const folderData = categories[folderPath];
+        
+        if (folderData && folderData.length > 0) {
+            folderData.forEach(page => {
+                const fileName = getPageTitle(page.url);
+                const fileSize = formatSize(page.size || 0);
+                const fileDate = new Date().toLocaleDateString('en-GB');
+                const fileIcon = `<img src="${getFileIcon(fileName)}" alt="[${fileName.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+                output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td></tr>`;
+            });
+        }
+    } else {
+        // Viewing root - show parent directory link
+        const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+        output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td></tr>`;
+        
+        // Render folders (collapsed)
+        Object.keys(categories).forEach(category => {
+            if (category === 'other') return;
+            if (categories[category].length === 0) return;
 
-        const folderName = category.replace('/', '') || 'root';
-        
-        // Calculate actual folder size by summing file sizes
-        let folderTotalSize = 0;
-        categories[category].forEach(page => {
-            folderTotalSize += page.size || 0;
+            const folderName = category.replace('/', '') || 'root';
+            const folderQueryName = folderName === 'root' ? 'root' : folderName;
+            
+            // Calculate actual folder size by summing file sizes
+            let folderTotalSize = 0;
+            categories[category].forEach(page => {
+                folderTotalSize += page.size || 0;
+            });
+            
+            const folderSize = formatSize(folderTotalSize);
+            const folderDate = new Date().toLocaleDateString('en-GB');
+            const name = folderName === 'root' ? folderName : folderName + '/';
+            const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
+            
+            // Render folder as clickable link
+            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderQueryName}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
         });
         
-        const folderSize = formatSize(folderTotalSize);
-        const folderDate = new Date().toLocaleDateString('en-GB');
-        const name = folderName === 'root' ? folderName : folderName + '/';
-        const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        
-        // Render folder row
-        output += `<tr><td style="padding: 5px;">${folderIcon}${name}</td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td></tr>`;
-        
-        // Render files inside folder
-        categories[category].forEach(page => {
-            const fileName = getPageTitle(page.url);
-            const fileSize = formatSize(page.size || 0);
-            const fileDate = new Date().toLocaleDateString('en-GB');
-            const fileIcon = `<img src="${getFileIcon(fileName)}" alt="[${fileName.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-            output += `<tr><td style="padding: 5px; padding-left: 40px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td></tr>`;
+        // Render other files (in root)
+        categories['other'].forEach(page => {
+            const name = page.title;
+            const size = formatSize(page.size || 0);
+            const date = new Date().toLocaleDateString('en-GB');
+            const fileIcon = `<img src="${getFileIcon(name)}" alt="[${name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+            output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td></tr>`;
         });
-    });
-    
-    // Render other files (in root)
-    categories['other'].forEach(page => {
-        const name = page.title;
-        const size = formatSize(page.size || 0);
-        const date = new Date().toLocaleDateString('en-GB');
-        const fileIcon = `<img src="${getFileIcon(name)}" alt="[${name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-        output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td></tr>`;
-    });
+    }
     
     output += '<tr><td colspan="3"><hr></td></tr>';
     output += '</table>';
