@@ -23,6 +23,11 @@ export async function onRequest(context) {
       throw new Error('Failed to fetch git tree - no tree data');
     }
     
+    // Check if tree was truncated
+    if (treeData.truncated) {
+      throw new Error('Git tree was truncated - too many files');
+    }
+    
     const allFiles = treeData.tree.filter(item => item.type === 'file');
     
     // Convert GitHub files to site URLs and fetch sizes
@@ -160,7 +165,8 @@ export async function onRequest(context) {
   } catch (error) {
     return new Response(JSON.stringify({
       error: 'Failed to load file list',
-      message: error.message
+      message: error.message,
+      debug: error.toString()
     }), {
       status: 500,
       headers: {
