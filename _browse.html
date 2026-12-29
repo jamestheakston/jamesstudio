@@ -18,7 +18,6 @@
     <address style="font-size: 12px; font-style: normal;">
         <a href="https://jamesstudio.uk/">Server</a> at <a href="https://jamesstudio.uk/">jamesstudio.uk</a> Port 443
     </address>
-    <p style="font-size: 12px; margin-top: 10px;">This view is inspired by Apache.</p>
 </body>
 
 <script>
@@ -313,6 +312,7 @@ function renderDirectory(categories) {
     
     output += '<tr><td colspan="4"><hr></td></tr>';
     output += '</table>';
+    output += `<p style="font-family: monospace; font-size: 12px; margin-top: 10px;">This view is inspired by Apache. Icons from Apache.</p>`;
     
     directory.innerHTML = output;
 }
