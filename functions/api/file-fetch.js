@@ -30,6 +30,20 @@ export async function onRequest(context) {
     
     const allFiles = treeData.tree.filter(item => item.type === 'file');
     
+    // DEBUG: Return the raw tree data for debugging
+    if (allFiles.length === 0) {
+      return new Response(JSON.stringify({
+        debug: 'No files found in tree',
+        treeCount: treeData.tree.length,
+        sampleTree: treeData.tree.slice(0, 5),
+        allFilesLength: allFiles.length
+      }), {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+    }
+    
     // Convert GitHub files to site URLs and fetch sizes
     const siteFiles = [];
     let totalSize = 0;
