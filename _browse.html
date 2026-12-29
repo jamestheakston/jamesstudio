@@ -25,7 +25,16 @@ async function loadDirectory() {
     try {
         // Fetch file list from Cloudflare function (uses GitHub API)
         const fetchResponse = await fetch('/api/file-fetch');
+        
+        if (!fetchResponse.ok) {
+            throw new Error(`HTTP ${fetchResponse.status}: ${fetchResponse.statusText}`);
+        }
+        
         const fetchData = await fetchResponse.json();
+        
+        if (fetchData.error) {
+            throw new Error(fetchData.message);
+        }
         
         // Convert to pages format
         const pages = fetchData.files.map(file => ({
@@ -64,8 +73,12 @@ async function loadDirectory() {
         console.error('Error loading directory:', error);
         const loading = document.getElementById('loading');
         if (loading) {
-            loading.textContent = 'Error loading directory';
+            loading.remove();
         }
+        
+        const directory = document.getElementById('directory');
+        directory.classList.remove('hidden');
+        directory.innerHTML = `<p style="color: red; font-family: monospace;">Error loading directory: ${error.message}</p>`;
     }
 }
 
