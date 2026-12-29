@@ -4,6 +4,22 @@ export async function onRequest(context) {
     const repo = 'jamesstudio';
     const branch = 'main';
     
+    // Fetch the repository's last commit date
+    const repoResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+      headers: {
+        'User-Agent': 'JamesStudio-Site',
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+    
+    if (!repoResponse.ok) {
+      const errorText = await repoResponse.text();
+      throw new Error(`GitHub API error: ${repoResponse.status} - ${errorText}`);
+    }
+    
+    const repoData = await repoResponse.json();
+    const lastCommitDate = repoData.pushed_at ? new Date(repoData.pushed_at) : new Date();
+    
     // Use the Git Tree API to get all files at once
     const treeResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`, {
       headers: {
@@ -86,7 +102,8 @@ export async function onRequest(context) {
         path: file.path,
         url,
         size,
-        priority
+        priority,
+        lastModified: lastCommitDate.toISOString()
       });
     }
     
@@ -111,7 +128,8 @@ export async function onRequest(context) {
             path: special.path,
             url: special.url,
             size,
-            priority: special.priority
+            priority: special.priority,
+            lastModified: lastCommitDate.toISOString()
           });
         }
       } catch (error) {

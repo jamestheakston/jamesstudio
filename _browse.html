@@ -166,9 +166,9 @@ function icon(src, alt) {
     return `<img src="${src}" alt="[${alt}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
 }
 
-function row(link, size, description) {
-    const date = new Date().toLocaleDateString('en-GB');
-    return `<tr><td style="padding: 5px;">${link}</td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td><td style="padding: 5px;">${description}</td></tr>`;
+function row(link, size, description, date) {
+    const dateStr = date ? new Date(date).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB');
+    return `<tr><td style="padding: 5px;">${link}</td><td style="padding: 5px;">${dateStr}</td><td style="padding: 5px;">${size}</td><td style="padding: 5px;">${description}</td></tr>`;
 }
 
 function renderDirectory(files) {
@@ -178,6 +178,9 @@ function renderDirectory(files) {
     if (loading) {
         loading.remove();
     }
+    
+    // Get the repository's last modified date
+    const repoLastModified = files.length > 0 && files[0].lastModified ? new Date(files[0].lastModified) : new Date();
     
     // Which folder are we in? '' means the root
     const currentFolder = (new URLSearchParams(window.location.search).get('folder') || '')
@@ -216,23 +219,23 @@ function renderDirectory(files) {
     if (currentFolder) {
         const parent = currentFolder.split('/').slice(0, -1).join('/');
         const backIcon = icon('https://www.apache.org/icons/back.gif', 'BACK');
-        output += row(`<a href="${folderHref(parent)}">${backIcon} Return to ./ folder</a>`, '-', '-');
+        output += row(`<a href="${folderHref(parent)}">${backIcon} Return to ./ folder</a>`, '-', '-', repoLastModified.toISOString());
     } else {
         const parentIcon = icon('https://www.apache.org/icons/folder.open.gif', 'PARENTDIR');
-        output += row(`<a href="../">${parentIcon} ../</a>`, '-', '-');
+        output += row(`<a href="../">${parentIcon} ../</a>`, '-', '-', repoLastModified.toISOString());
     }
     
     // Folders first
     [...folders.keys()].sort((a, b) => a.localeCompare(b)).forEach(name => {
         const folderIcon = icon('https://www.apache.org/icons/folder.gif', 'DIR');
-        output += row(`<a href="${folderHref(prefix + name)}">${folderIcon}${escapeHtml(name)}/</a>`, formatSize(folders.get(name)), '-');
+        output += row(`<a href="${folderHref(prefix + name)}">${folderIcon}${escapeHtml(name)}/</a>`, formatSize(folders.get(name)), '-', repoLastModified.toISOString());
     });
     
     // Then files
     here.sort((a, b) => a.name.localeCompare(b.name)).forEach(file => {
         const ext = escapeHtml(file.name.split('.').pop().toUpperCase());
         const fileIcon = icon(getFileIcon(file.path), ext);
-        output += row(`<a href="${escapeHtml(file.url)}">${fileIcon}${escapeHtml(file.name)}</a>`, formatSize(file.size || 0), getFileDescription(file.path));
+        output += row(`<a href="${escapeHtml(file.url)}">${fileIcon}${escapeHtml(file.name)}</a>`, formatSize(file.size || 0), getFileDescription(file.path), file.lastModified);
     });
     
     output += '<tr><td colspan="4"><hr></td></tr>';
@@ -247,7 +250,7 @@ function renderDirectory(files) {
     const folderItemCount = here.length + folders.size;
     document.getElementById('pageCount').textContent = `${folderItemCount} items`;
     document.getElementById('totalSize').textContent = formatSize(folderSize);
-    document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
+    document.getElementById('lastUpdated').textContent = repoLastModified.toLocaleDateString('en-GB');
 }
 
 // Load directory on page load
