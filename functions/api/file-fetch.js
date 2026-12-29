@@ -4,30 +4,15 @@ export async function onRequest(context) {
     const repo = 'jamesstudio';
     const branch = 'main';
     
-    // Fetch all directories recursively
-    const allFiles = [];
+    // Use the Git Tree API to get all files at once (more efficient)
+    const treeResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`);
+    const treeData = await treeResponse.json();
     
-    async function fetchDirectory(path) {
-      try {
-        const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`);
-        const data = await response.json();
-        
-        if (Array.isArray(data)) {
-          for (const item of data) {
-            if (item.type === 'file') {
-              allFiles.push(item);
-            } else if (item.type === 'dir') {
-              await fetchDirectory(item.path);
-            }
-          }
-        }
-      } catch (error) {
-        console.error(`Error fetching ${path}:`, error);
-      }
+    if (!treeData.tree) {
+      throw new Error('Failed to fetch git tree');
     }
     
-    // Fetch root and all subdirectories
-    await fetchDirectory('');
+    const allFiles = treeData.tree.filter(item => item.type === 'file');
     
     // Convert GitHub files to site URLs and fetch sizes
     const siteFiles = [];
