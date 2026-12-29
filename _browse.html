@@ -1,263 +1,195 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site Directory — James Studio</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Browse all pages on the James Studio website.">
+    <title>Index of /</title>
     <meta name="robots" content="noindex, nofollow">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Site Directory — James Studio">
-    <meta property="og:description" content="Browse all pages on the James Studio website.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://jamesstudio.uk/_browse">
-    <meta property="og:image" content="https://jamesstudio.uk/assets/og-image.jpg">
-    <meta property="og:image:width" content="1424">
-    <meta property="og:image:height" content="752">
-    <meta property="og:image:alt" content="James Studio - Minimalist Web Development & Design Agency UK">
-    <meta property="og:site_name" content="James Studio">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #FAF9F6;
-            color: #1A1A1A;
-        }
-        h1, h2, h3, .geometric-font {
-            font-family: 'Syne', sans-serif;
-            letter-spacing: -0.03em;
-        }
-    </style>
 </head>
-<body class="antialiased">
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center transition-all duration-300">
-        <a href="/" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
-            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
-        </a>
+<body style="font-family: monospace; margin: 0; padding: 20px; background: #fff; color: #000;">
+    <h1 style="margin: 0 0 10px 0;">Index of /</h1>
+    <p style="margin: 0 0 20px 0; font-size: 12px;">
+        <span id="pageCount">Loading...</span> | <span id="lastUpdated">Loading...</span>
+    </p>
+    <pre id="loading" style="margin: 0;">Loading directory...</pre>
+    <pre id="directory" class="hidden" style="margin: 0;"></pre>
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #ccc;">
+    <address style="font-size: 12px; font-style: normal;">
+        <a href="/">Server</a> at <a href="/">jamesstudio.uk</a> Port 443
+    </address>
+</body>
+
+<script>
+async function loadDirectory() {
+    try {
+        const response = await fetch('/sitemap.xml');
+        const text = await response.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(text, 'text/xml');
+        const urls = xmlDoc.getElementsByTagName('url');
         
-        <div class="flex items-center gap-6 md:gap-8 font-medium text-sm tracking-tight">
-            <a href="/#services" class="hover:text-black/60 transition-colors">Services</a>
-            <a href="/#work" class="hover:text-black/60 transition-colors">Selected Work</a>
-            <a href="/#about" class="hover:text-black/60 transition-colors">About Us</a>
-            <a href="/#news" class="hover:text-black/60 transition-colors">News</a>
-            <a href="/#contact" class="bg-[#1A1A1A] text-[#FAF9F6] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider hover:bg-neutral-800 transition-all shadow-sm">
-                Get in Touch
-            </a>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="px-6 py-16 md:py-24 md:px-12 max-w-6xl mx-auto">
-        <div class="mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Site Directory</h1>
-            <p class="text-neutral-600 text-lg">Browse all pages on the James Studio website.</p>
-            <div class="mt-4 flex items-center gap-2 text-sm text-neutral-500">
-                <span id="pageCount">Loading...</span>
-                <span>•</span>
-                <span id="lastUpdated">Loading...</span>
-            </div>
-        </div>
-
-        <div id="loading" class="flex items-center justify-center py-20">
-            <div class="inline-block w-12 h-12 border-4 border-[#1A1A1A]/10 border-t-[#1A1A1A] rounded-full animate-spin"></div>
-            <p class="mt-6 text-neutral-500">Loading directory...</p>
-        </div>
-
-        <div id="directory" class="hidden space-y-8">
-            <!-- Sections will be populated by JavaScript -->
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-[#1A1A1A]/10 py-12 px-6 md:px-12 bg-white">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-            <p class="text-xs text-neutral-400">
-                &copy; <span id="year">2026</span> Pillar Group. Trading as James Studio Web Design™ UK.
-            </p>
-            <div class="flex gap-4 sm:gap-6 text-xs text-neutral-500">
-                <a href="/" class="hover:underline py-2 px-2">Home</a>
-                <a href="/#contact" class="hover:underline py-2 px-2">Contact</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        async function loadDirectory() {
-            try {
-                const response = await fetch('/sitemap.xml');
-                const text = await response.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(text, 'text/xml');
-                const urls = xmlDoc.getElementsByTagName('url');
-                
-                const pages = [];
-                for (let url of urls) {
-                    const loc = url.getElementsByTagName('loc')[0].textContent;
-                    const changefreq = url.getElementsByTagName('changefreq')[0]?.textContent || 'unknown';
-                    const priority = url.getElementsByTagName('priority')[0]?.textContent || '0.5';
-                    
-                    pages.push({
-                        url: loc,
-                        changefreq,
-                        priority: parseFloat(priority),
-                        title: getPageTitle(loc)
-                    });
-                }
-                
-                // Group pages by category
-                const categories = {
-                    'Main Pages': [],
-                    'Projects': [],
-                    'News': [],
-                    'Security & Incidents': [],
-                    'Legal & Compliance': [],
-                    'Student Pages': [],
-                    'Utility Pages': []
-                };
-                
-                pages.forEach(page => {
-                    const category = categorizePage(page.url);
-                    if (categories[category]) {
-                        categories[category].push(page);
-                    } else {
-                        categories['Utility Pages'].push(page);
-                    }
-                });
-                
-                // Sort pages within each category by priority
-                Object.keys(categories).forEach(key => {
-                    categories[key].sort((a, b) => b.priority - a.priority);
-                });
-                
-                // Render directory
-                renderDirectory(categories);
-                
-                // Update stats
-                document.getElementById('pageCount').textContent = `${pages.length} pages`;
-                document.getElementById('lastUpdated').textContent = `Last updated: ${new Date().toLocaleDateString('en-GB')}`;
-                
-            } catch (error) {
-                console.error('Error loading directory:', error);
-                document.getElementById('loading').innerHTML = `
-                    <div class="text-center py-20">
-                        <p class="text-red-600 mb-4">Failed to load directory</p>
-                        <p class="text-sm text-neutral-500">Please try refreshing the page</p>
-                    </div>
-                `;
-            }
-        }
-        
-        function getPageTitle(url) {
-            const path = url.replace('https://jamesstudio.uk', '');
+        const pages = [];
+        for (let url of urls) {
+            const loc = url.getElementsByTagName('loc')[0].textContent;
+            const changefreq = url.getElementsByTagName('changefreq')[0]?.textContent || 'unknown';
+            const priority = url.getElementsByTagName('priority')[0]?.textContent || '0.5';
             
-            const titles = {
-                '/': 'Homepage',
-                '/student': 'Student Discount',
-                '/changelog.html': 'Changelog',
-                '/pillargroup.html': 'Pillar Group',
-                '/news/ai-and-our-view': 'AI and Our View',
-                '/news/intelligent_suggestions': 'Intelligent Suggestions',
-                '/news/introducing-pillar-group': 'Introducing Pillar Group',
-                '/news/security-and-php': 'Security & PHP',
-                '/securityalerts': 'Security Alerts',
-                '/incidents': 'Security Incidents',
-                '/incident/26_12_26_attack': '26/12/26 Security Incident',
-                '/privacy.html': 'Privacy Policy',
-                '/terms.html': 'Terms of Service',
-                '/compliance.html': 'Compliance',
-                '/student/app.html': 'Student Dashboard',
-                '/student/signin.html': 'Student Sign In',
-                '/student/signup.html': 'Student Sign Up',
-                '/quotecallback.html': 'Quote Callback',
-                '/unsubscribe.html': 'Unsubscribe',
-                '/404.html': '404 Error Page',
-                '/error-directory.html': 'Error Directory',
-                '/businesscard.html': 'Business Card',
-                '/startmail.html': 'Start Mail'
-            };
-            
-            return titles[path] || path;
-        }
-        
-        function categorizePage(url) {
-            if (url === 'https://jamesstudio.uk/' || url === 'https://jamesstudio.uk') return 'Main Pages';
-            if (url.includes('/projects/')) return 'Projects';
-            if (url.includes('/news/')) return 'News';
-            if (url.includes('/incident') || url.includes('/incidents') || url.includes('/securityalerts')) return 'Security & Incidents';
-            if (url.includes('/privacy') || url.includes('/terms') || url.includes('/compliance')) return 'Legal & Compliance';
-            if (url.includes('/student/')) return 'Student Pages';
-            if (url === 'https://jamesstudio.uk/student') return 'Student Pages';
-            if (url.includes('/changelog') || url.includes('/pillargroup')) return 'Main Pages';
-            return 'Utility Pages';
-        }
-        
-        function renderDirectory(categories) {
-            const directory = document.getElementById('directory');
-            directory.classList.remove('hidden');
-            document.getElementById('loading').classList.add('hidden');
-            
-            Object.keys(categories).forEach(category => {
-                if (categories[category].length === 0) return;
-                
-                const section = document.createElement('section');
-                section.className = 'bg-white border border-[#1A1A1A]/10 rounded-xl p-6';
-                
-                const categoryTitle = document.createElement('h2');
-                categoryTitle.className = 'text-2xl font-bold mb-4';
-                categoryTitle.textContent = category;
-                section.appendChild(categoryTitle);
-                
-                const grid = document.createElement('div');
-                grid.className = 'grid md:grid-cols-2 lg:grid-cols-3 gap-4';
-                
-                categories[category].forEach(page => {
-                    const card = document.createElement('a');
-                    card.href = page.url;
-                    card.className = 'block p-4 border border-[#1A1A1A]/10 rounded-lg hover:border-[#1A1A1A]/30 hover:bg-[#FAF9F6] transition-all';
-                    
-                    const title = document.createElement('div');
-                    title.className = 'font-semibold text-sm mb-1';
-                    title.textContent = page.title;
-                    
-                    const path = document.createElement('div');
-                    path.className = 'text-xs text-neutral-500 font-mono mb-2';
-                    path.textContent = page.url.replace('https://jamesstudio.uk', '');
-                    
-                    const meta = document.createElement('div');
-                    meta.className = 'flex items-center gap-2 text-xs text-neutral-400';
-                    meta.innerHTML = `
-                        <span class="px-2 py-0.5 bg-[#1A1A1A]/5 rounded">${page.changefreq}</span>
-                        <span class="px-2 py-0.5 bg-[#1A1A1A]/5 rounded">Priority: ${page.priority}</span>
-                    `;
-                    
-                    card.appendChild(title);
-                    card.appendChild(path);
-                    card.appendChild(meta);
-                    grid.appendChild(card);
-                });
-                
-                section.appendChild(grid);
-                directory.appendChild(section);
+            pages.push({
+                url: loc,
+                changefreq,
+                priority: parseFloat(priority),
+                title: getPageTitle(loc),
+                isFolder: isFolder(loc)
             });
         }
         
-        // Load directory on page load
-        loadDirectory();
-    </script>
-</body>
+        // Group pages by category (simulating folders)
+        const categories = {
+            '/': [],
+            '/projects/': [],
+            '/news/': [],
+            '/student/': [],
+            '/incident/': [],
+            '/incidents/': [],
+            'other': []
+        };
+        
+        pages.forEach(page => {
+            const category = categorizePage(page.url);
+            if (categories[category]) {
+                categories[category].push(page);
+            } else {
+                categories['other'].push(page);
+            }
+        });
+        
+        // Sort within each category
+        Object.keys(categories).forEach(key => {
+            categories[key].sort((a, b) => a.url.localeCompare(b.url));
+        });
+        
+        // Render directory
+        renderDirectory(categories);
+        
+        // Update stats
+        document.getElementById('pageCount').textContent = `${pages.length} items`;
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
+        
+    } catch (error) {
+        console.error('Error loading directory:', error);
+        document.getElementById('loading').textContent = 'Error loading directory';
+    }
+}
+
+function getPageTitle(url) {
+    const path = url.replace('https://jamesstudio.uk', '');
+    const names = {
+        '/': 'home',
+        '/student': 'student',
+        '/changelog.html': 'changelog.html',
+        '/pillargroup.html': 'pillargroup.html',
+        '/news/ai-and-our-view': 'ai-and-our-view',
+        '/news/intelligent_suggestions': 'intelligent_suggestions',
+        '/news/introducing-pillar-group': 'introducing-pillar-group',
+        '/news/security-and-php': 'security-and-php',
+        '/securityalerts': 'securityalerts',
+        '/incidents': 'incidents',
+        '/incident/26_12_26_attack': '26_12_26_attack',
+        '/privacy.html': 'privacy.html',
+        '/terms.html': 'terms.html',
+        '/compliance.html': 'compliance.html',
+        '/student/app.html': 'app.html',
+        '/student/signin.html': 'signin.html',
+        '/student/signup.html': 'signup.html',
+        '/quotecallback.html': 'quotecallback.html',
+        '/unsubscribe.html': 'unsubscribe.html',
+        '/404.html': '404.html',
+        '/error-directory.html': 'error-directory.html',
+        '/businesscard.html': 'businesscard.html',
+        '/startmail.html': 'startmail.html',
+        '/_browse': '_browse'
+    };
+    return names[path] || path.split('/').pop() || path;
+}
+
+function isFolder(url) {
+    return url.includes('/projects/') || url.includes('/news/') || url.includes('/student/') || 
+           url.includes('/incident') || url.includes('/incidents') || url === 'https://jamesstudio.uk/student';
+}
+
+function categorizePage(url) {
+    if (url === 'https://jamesstudio.uk/' || url === 'https://jamesstudio.uk') return '/';
+    if (url.includes('/projects/')) return '/projects/';
+    if (url.includes('/news/')) return '/news/';
+    if (url.includes('/student/')) return '/student/';
+    if (url === 'https://jamesstudio.uk/student') return '/student/';
+    if (url.includes('/incident') || url.includes('/incidents')) return '/incident/';
+    return 'other';
+}
+
+function renderDirectory(categories) {
+    const directory = document.getElementById('directory');
+    directory.classList.remove('hidden');
+    document.getElementById('loading').classList.add('hidden');
+    
+    let output = '';
+    
+    // Add parent directory link
+    output += '<a href="../">../</a>                                                  - ' + new Date().toLocaleDateString('en-GB') + '  -\n';
+    
+    // Render folders first
+    const folders = [];
+    const files = [];
+    
+    Object.keys(categories).forEach(category => {
+        if (category === 'other') return;
+        if (categories[category].length === 0) return;
+        
+        const folderName = category.replace('/', '') || 'root';
+        const folderSize = categories[category].length + ' items';
+        const folderDate = new Date().toLocaleDateString('en-GB');
+        
+        folders.push({
+            name: folderName,
+            url: folderName === 'root' ? '/' : category,
+            size: folderSize,
+            date: folderDate
+        });
+    });
+    
+    // Add other files
+    categories['other'].forEach(page => {
+        const name = page.title;
+        const size = page.priority.toFixed(1);
+        const date = new Date().toLocaleDateString('en-GB');
+        
+        files.push({
+            name: name,
+            url: page.url,
+            size: size,
+            date: date
+        });
+    });
+    
+    // Render folders
+    folders.forEach(folder => {
+        const name = folder.name === 'root' ? folder.name : folder.name + '/';
+        const paddedName = name.padEnd(50, ' ');
+        const paddedSize = folder.size.padEnd(15, ' ');
+        output += `<a href="${folder.url}">${name}</a>${paddedName}${paddedSize}${folder.date}\n`;
+    });
+    
+    // Render files
+    files.forEach(file => {
+        const paddedName = file.name.padEnd(50, ' ');
+        const paddedSize = file.size.padEnd(15, ' ');
+        output += `<a href="${file.url}">${file.name}</a>${paddedName}${paddedSize}${file.date}\n`;
+    });
+    
+    directory.innerHTML = output;
+}
+
+// Load directory on page load
+loadDirectory();
+</script>
 </html>
