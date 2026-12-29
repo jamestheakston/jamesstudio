@@ -163,7 +163,10 @@ function getFileIcon(filename) {
 function renderDirectory(categories) {
     const directory = document.getElementById('directory');
     directory.classList.remove('hidden');
-    document.getElementById('loading').classList.add('hidden');
+    const loading = document.getElementById('loading');
+    if (loading) {
+        loading.remove();
+    }
     
     let output = '<table style="width: 100%; border-collapse: collapse; font-family: monospace;">';
     
