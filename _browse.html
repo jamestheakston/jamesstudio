@@ -23,12 +23,12 @@
 <script>
 async function loadDirectory() {
     try {
-        // Fetch file list from Cloudflare function
-        const fileListResponse = await fetch('/api/file-list');
-        const fileListData = await fileListResponse.json();
+        // Fetch file sizes from Cloudflare function (uses sitemap)
+        const sizesResponse = await fetch('/api/file-sizes');
+        const sizesData = await sizesResponse.json();
         
-        // Convert file list to pages format
-        const pages = fileListData.files.map(file => ({
+        // Convert to pages format
+        const pages = sizesData.files.map(file => ({
             url: file.url,
             priority: file.priority,
             title: getPageTitle(file.url),
@@ -66,7 +66,7 @@ async function loadDirectory() {
         
         // Update stats with actual sizes
         document.getElementById('pageCount').textContent = `${pages.length} items`;
-        document.getElementById('totalSize').textContent = formatSize(fileListData.totalSize);
+        document.getElementById('totalSize').textContent = formatSize(sizesData.totalSize);
         document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
         
     } catch (error) {
