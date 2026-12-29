@@ -201,13 +201,9 @@ function renderDirectory(categories) {
             '/' + currentFolder
         ];
         
-        console.log('Looking for folder:', currentFolder);
-        console.log('Available categories:', Object.keys(categories));
-        
         for (const path of possiblePaths) {
             if (categories[path]) {
                 folderData = categories[path];
-                console.log('Found folder at path:', path);
                 break;
             }
         }
@@ -218,7 +214,6 @@ function renderDirectory(categories) {
                 const catName = category.replace('/', '') || 'root';
                 if (catName === currentFolder || catName === currentFolder + '/') {
                     folderData = categories[category];
-                    console.log('Found folder by name match:', category);
                     break;
                 }
             }
