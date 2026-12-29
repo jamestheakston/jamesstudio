@@ -30,7 +30,7 @@ export async function onRequest(context) {
     
     const allFiles = treeData.tree.filter(item => item.type === 'blob');
     
-    // Convert GitHub files to site URLs and fetch sizes
+    // Convert GitHub files to site URLs
     const siteFiles = [];
     let totalSize = 0;
     
@@ -78,34 +78,12 @@ export async function onRequest(context) {
         priority = 0.1;
       }
       
-      // Fetch actual file size
-      let size = 0;
-      
-      if (file.path.startsWith('functions/')) {
-        // For functions, use GitHub API to get size
-        size = file.size || 0;
-      } else {
-        // For other files, fetch from the site
-        try {
-          const response = await fetch(url, { method: 'HEAD' });
-          const contentLength = response.headers.get('Content-Length');
-          
-          if (contentLength) {
-            size = parseInt(contentLength, 10);
-          } else {
-            // Fallback to GET
-            const getResponse = await fetch(url);
-            const buffer = await getResponse.arrayBuffer();
-            size = buffer.byteLength;
-          }
-        } catch (error) {
-          // If file doesn't exist on the site, skip it
-          continue;
-        }
-      }
+      // The git tree already includes each file's size, so no extra request is needed
+      const size = file.size || 0;
       
       totalSize += size;
       siteFiles.push({
+        path: file.path,
         url,
         size,
         priority
@@ -119,6 +97,10 @@ export async function onRequest(context) {
     ];
     
     for (const special of specialUrls) {
+      const path = new URL(special.url).pathname.slice(1);
+      // Don't list it twice if the repo already has this page
+      if (siteFiles.some(f => f.path === path || f.path === `${path}.html`)) continue;
+      
       try {
         const response = await fetch(special.url, { method: 'HEAD' });
         const contentLength = response.headers.get('Content-Length');
@@ -127,6 +109,7 @@ export async function onRequest(context) {
           const size = parseInt(contentLength, 10);
           totalSize += size;
           siteFiles.push({
+            path,
             url: special.url,
             size,
             priority: special.priority

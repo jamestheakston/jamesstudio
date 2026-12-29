@@ -36,36 +36,13 @@ async function loadDirectory() {
             throw new Error(fetchData.message);
         }
         
-        // Convert to pages format
-        const pages = fetchData.files.map(file => ({
-            url: file.url,
-            priority: file.priority,
-            title: getPageTitle(file.url),
-            isFolder: isFolder(file.url),
-            size: file.size
-        }));
-        
-        // Group pages by category (simulating folders)
-        const categories = {};
-        
-        pages.forEach(page => {
-            const category = categorizePage(page.url);
-            if (!categories[category]) {
-                categories[category] = [];
-            }
-            categories[category].push(page);
-        });
-        
-        // Sort within each category
-        Object.keys(categories).forEach(key => {
-            categories[key].sort((a, b) => a.url.localeCompare(b.url));
-        });
+        const files = fetchData.files;
         
         // Render directory
-        renderDirectory(categories);
+        renderDirectory(files);
         
         // Update stats with actual sizes
-        document.getElementById('pageCount').textContent = `${pages.length} items`;
+        document.getElementById('pageCount').textContent = `${files.length} items`;
         document.getElementById('totalSize').textContent = formatSize(fetchData.totalSize);
         document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
         
@@ -82,52 +59,11 @@ async function loadDirectory() {
     }
 }
 
-function getPageTitle(url) {
-    const path = url.replace('https://jamesstudio.uk', '');
-    // Just return the filename/path directly - no hardcoded mapping
-    if (path === '/' || path === '') return 'index.html';
-    if (path.endsWith('/')) return path.slice(0, -1); // Remove trailing slash
-    return path.split('/').pop() || path;
-}
-
 function formatSize(bytes) {
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
     if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
-}
-
-function isFolder(url) {
-    const path = url.replace('https://jamesstudio.uk', '');
-    // A URL is a folder if it doesn't have a file extension
-    // or if it ends with a slash
-    return !path.includes('.') || path.endsWith('/');
-}
-
-function categorizePage(url) {
-    const path = url.replace('https://jamesstudio.uk', '');
-    
-    // Homepage goes to other
-    if (path === '/' || path === '') return 'other';
-    
-    // Extract the first directory level
-    const parts = path.split('/').filter(p => p);
-    if (parts.length === 0) return 'other';
-    
-    const firstDir = '/' + parts[0] + '/';
-    
-    // Check if it's a known top-level directory
-    const knownDirs = ['/projects/', '/news/', '/student/', '/incident/', '/incidents/', '/functions/', '/assets/'];
-    if (knownDirs.includes(firstDir)) {
-        return firstDir;
-    }
-    
-    // For deeper paths, return the full path as a category
-    if (parts.length > 1) {
-        return '/' + parts.slice(0, -1).join('/') + '/';
-    }
-    
-    return 'other';
 }
 
 function getFileIcon(filename) {
@@ -223,7 +159,24 @@ function getFileDescription(filename) {
     return descriptions[ext] || 'Web page or server resource';
 }
 
-function renderDirectory(categories) {
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+function folderHref(folder) {
+    return folder ? `/_browse?folder=${folder.split('/').map(encodeURIComponent).join('/')}` : '/_browse';
+}
+
+function icon(src, alt) {
+    return `<img src="${src}" alt="[${alt}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
+}
+
+function row(link, size, description) {
+    const date = new Date().toLocaleDateString('en-GB');
+    return `<tr><td style="padding: 5px;">${link}</td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td><td style="padding: 5px;">${description}</td></tr>`;
+}
+
+function renderDirectory(files) {
     const directory = document.getElementById('directory');
     directory.classList.remove('hidden');
     const loading = document.getElementById('loading');
@@ -231,20 +184,31 @@ function renderDirectory(categories) {
         loading.remove();
     }
     
-    // Check if viewing a specific folder
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentFolder = urlParams.get('folder');
+    // Which folder are we in? '' means the root
+    const currentFolder = (new URLSearchParams(window.location.search).get('folder') || '')
+        .replace(/^\/+|\/+$/g, '');
+    const prefix = currentFolder ? currentFolder + '/' : '';
     
     // Update page title heading and document title
-    const pageTitle = document.getElementById('pageTitle');
-    const pageTitleText = document.getElementById('pageTitleText');
-    if (currentFolder) {
-        pageTitle.textContent = `Index of /${currentFolder}/`;
-        pageTitleText.textContent = `Index of /${currentFolder}/`;
-    } else {
-        pageTitle.textContent = 'Index of /';
-        pageTitleText.textContent = 'Index of /';
-    }
+    const heading = currentFolder ? `Index of /${currentFolder}/` : 'Index of /';
+    document.getElementById('pageTitle').textContent = heading;
+    document.getElementById('pageTitleText').textContent = heading;
+    
+    // Split everything under this folder into direct files and direct subfolders
+    const folders = new Map(); // name -> total size
+    const here = [];
+    
+    files.forEach(file => {
+        if (!file.path.startsWith(prefix)) return;
+        const rest = file.path.slice(prefix.length);
+        const slash = rest.indexOf('/');
+        if (slash === -1) {
+            here.push({ ...file, name: rest });
+        } else {
+            const name = rest.slice(0, slash);
+            folders.set(name, (folders.get(name) || 0) + (file.size || 0));
+        }
+    });
     
     let output = '<table style="width: 100%; border-collapse: collapse; font-family: monospace;">';
     
@@ -253,94 +217,28 @@ function renderDirectory(categories) {
     output += '<tr><td></td><td></td><td></td><td style="font-size: 11px; color: #666; padding: 0 5px 5px 5px;">The server determines what the file is most likely to be</td></tr>';
     output += '<tr><td colspan="4"><hr></td></tr>';
     
+    // Link back up one level
     if (currentFolder) {
-        // Viewing a specific folder - show return link and folder contents
-        const backIcon = '<img src="https://www.apache.org/icons/back.gif" alt="[BACK]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="/_browse">${backIcon} Return to ./ folder</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td><td style="padding: 5px;">-</td></tr>`;
-        
-        // Show only the requested folder's contents
-        // Try multiple possible folder path formats
-        let folderData = null;
-        const possiblePaths = [
-            '/' + currentFolder + '/',
-            '/' + currentFolder,
-            currentFolder + '/',
-            currentFolder
-        ];
-        
-        for (const path of possiblePaths) {
-            if (categories[path]) {
-                folderData = categories[path];
-                break;
-            }
-        }
-        
-        // If still not found, try matching by comparing the folder name
-        if (!folderData) {
-            for (const category of Object.keys(categories)) {
-                const catName = category.replace('/', '') || 'root';
-                if (catName === currentFolder || catName === currentFolder + '/' || 
-                    category === '/' + currentFolder + '/' || category === '/' + currentFolder) {
-                    folderData = categories[category];
-                    break;
-                }
-            }
-        }
-        
-        // DEBUG: Log what we found
-        console.log('Current folder:', currentFolder);
-        console.log('Available categories:', Object.keys(categories));
-        console.log('Folder data:', folderData);
-        
-        if (folderData && folderData.length > 0) {
-            folderData.forEach(page => {
-                const fileName = getPageTitle(page.url);
-                const fileSize = formatSize(page.size || 0);
-                const fileDate = new Date().toLocaleDateString('en-GB');
-                const fileIcon = `<img src="${getFileIcon(fileName)}" alt="[${fileName.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-                const fileDesc = getFileDescription(fileName);
-                output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${fileName}</a></td><td style="padding: 5px;">${fileDate}</td><td style="padding: 5px;">${fileSize}</td><td style="padding: 5px;">${fileDesc}</td></tr>`;
-            });
-        }
+        const parent = currentFolder.split('/').slice(0, -1).join('/');
+        const backIcon = icon('https://www.apache.org/icons/back.gif', 'BACK');
+        output += row(`<a href="${folderHref(parent)}">${backIcon} Return to ./ folder</a>`, '-', '-');
     } else {
-        // Viewing root - show parent directory link
-        const parentIcon = '<img src="https://www.apache.org/icons/folder.open.gif" alt="[PARENTDIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-        output += `<tr><td style="padding: 5px;"><a href="../">${parentIcon} ../</a></td><td style="padding: 5px;">${new Date().toLocaleDateString('en-GB')}</td><td style="padding: 5px;">-</td><td style="padding: 5px;">-</td></tr>`;
-        
-        // Render folders (collapsed)
-        Object.keys(categories).forEach(category => {
-            if (category === 'other') return;
-            if (categories[category].length === 0) return;
-
-            const folderName = category.replace('/', '') || 'root';
-            const folderQueryName = folderName === 'root' ? 'root' : folderName;
-            const folderLink = category === '/' ? 'root' : folderName;
-            
-            // Calculate actual folder size by summing file sizes
-            let folderTotalSize = 0;
-            categories[category].forEach(page => {
-                folderTotalSize += page.size || 0;
-            });
-            
-            const folderSize = formatSize(folderTotalSize);
-            const folderDate = new Date().toLocaleDateString('en-GB');
-            const name = folderName === 'root' ? folderName : folderName + '/';
-            const folderIcon = '<img src="https://www.apache.org/icons/folder.gif" alt="[DIR]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">';
-            
-            // Render folder as clickable link
-            output += `<tr><td style="padding: 5px;"><a href="/_browse?folder=${folderLink}">${folderIcon}${name}</a></td><td style="padding: 5px;">${folderDate}</td><td style="padding: 5px;">${folderSize}</td><td style="padding: 5px;">-</td></tr>`;
-        });
-        
-        // Render other files (in root)
-        categories['other'].forEach(page => {
-            const name = page.title;
-            const size = formatSize(page.size || 0);
-            const date = new Date().toLocaleDateString('en-GB');
-            const fileIcon = `<img src="${getFileIcon(name)}" alt="[${name.split('.').pop().toUpperCase()}]" width="20" height="20" style="vertical-align: middle; margin-right: 5px;">`;
-            const fileDesc = getFileDescription(name);
-            output += `<tr><td style="padding: 5px;"><a href="${page.url}">${fileIcon}${name}</a></td><td style="padding: 5px;">${date}</td><td style="padding: 5px;">${size}</td><td style="padding: 5px;">${fileDesc}</td></tr>`;
-        });
+        const parentIcon = icon('https://www.apache.org/icons/folder.open.gif', 'PARENTDIR');
+        output += row(`<a href="../">${parentIcon} ../</a>`, '-', '-');
     }
+    
+    // Folders first
+    [...folders.keys()].sort((a, b) => a.localeCompare(b)).forEach(name => {
+        const folderIcon = icon('https://www.apache.org/icons/folder.gif', 'DIR');
+        output += row(`<a href="${folderHref(prefix + name)}">${folderIcon}${escapeHtml(name)}/</a>`, formatSize(folders.get(name)), '-');
+    });
+    
+    // Then files
+    here.sort((a, b) => a.name.localeCompare(b.name)).forEach(file => {
+        const ext = escapeHtml(file.name.split('.').pop().toUpperCase());
+        const fileIcon = icon(getFileIcon(file.path), ext);
+        output += row(`<a href="${escapeHtml(file.url)}">${fileIcon}${escapeHtml(file.name)}</a>`, formatSize(file.size || 0), getFileDescription(file.path));
+    });
     
     output += '<tr><td colspan="4"><hr></td></tr>';
     output += '</table>';
