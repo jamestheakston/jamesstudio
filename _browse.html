@@ -23,12 +23,12 @@
 <script>
 async function loadDirectory() {
     try {
-        // Fetch file sizes from Cloudflare function (uses sitemap)
-        const sizesResponse = await fetch('/api/file-sizes');
-        const sizesData = await sizesResponse.json();
+        // Fetch file list from Cloudflare function (uses GitHub API)
+        const fetchResponse = await fetch('/api/file-fetch');
+        const fetchData = await fetchResponse.json();
         
         // Convert to pages format
-        const pages = sizesData.files.map(file => ({
+        const pages = fetchData.files.map(file => ({
             url: file.url,
             priority: file.priority,
             title: getPageTitle(file.url),
@@ -66,12 +66,15 @@ async function loadDirectory() {
         
         // Update stats with actual sizes
         document.getElementById('pageCount').textContent = `${pages.length} items`;
-        document.getElementById('totalSize').textContent = formatSize(sizesData.totalSize);
+        document.getElementById('totalSize').textContent = formatSize(fetchData.totalSize);
         document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB');
         
     } catch (error) {
         console.error('Error loading directory:', error);
-        document.getElementById('loading').textContent = 'Error loading directory';
+        const loading = document.getElementById('loading');
+        if (loading) {
+            loading.textContent = 'Error loading directory';
+        }
     }
 }
 
