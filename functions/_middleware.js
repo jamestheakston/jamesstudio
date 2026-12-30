@@ -6,7 +6,7 @@ export async function onRequest(context) {
   const MAINTENANCE_MODE = false;
 
   // Allow only the favicon during maintenance
-  if (url.pathname === '/assets/favicon.svg') {
+  if (url.pathname === '/assets/favicon.svg' || url.pathname === '/zoho-domain-verification.html') {
     return context.next();
   }
 
