@@ -1,157 +1,49 @@
-export async function onRequest(context) {
-  const { request } = context;
-  const url = new URL(request.url);
+// James Studio maintenance page for Cloudflare Pages.
+// Place at functions/_middleware.js. To bring the site back, set MAINTENANCE_ON to false and redeploy.
 
-  // Toggle maintenance mode here
-  const MAINTENANCE_MODE = false;
+const MAINTENANCE_ON = true; // true shows this page, false shows your site
+const BACK_BY = "We expect to be back on Friday 1 January 2027 at 10:35am GMT.";
+const RETRY_AFTER_SECONDS = 3600;
 
-  // Allow only the favicon during maintenance
-  if (url.pathname === '/assets/favicon.svg') {
-    return context.next();
-  }
-
-  // If maintenance mode is enabled, show the security alert page
-  if (MAINTENANCE_MODE) {
-    const maintenancePage = `<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+const page = `<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Studio — Security Alert</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
-    <meta name="robots" content="noindex, follow">
-
-    <!-- Tailwind CSS for high-fidelity styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Syne (geometric header) & Space Grotesk (modern body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #FAF9F6; /* Premium soft off-white background */
-            color: #1A1A1A;
-            user-select: text;
-            -webkit-user-select: text;
-        }
-        h1, h2, h3, .geometric-font {
-            font-family: 'Syne', sans-serif;
-            letter-spacing: -0.03em;
-        }
-        /* Custom scrollbar matching the minimal layout */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF9F6;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1A1A1A;
-            border-radius: 3px;
-        }
-
-        /* Subtle entrance animation */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-fade-up {
-            opacity: 0;
-            animation: fadeUp 0.6s ease-out forwards;
-        }
-        .delay-100 { animation-delay: 0.1s; }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-300 { animation-delay: 0.3s; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Security maintenance | James Studio</title>
+<link rel="icon" href="/assets/favicon.ico">
+<style>
+  :root { color-scheme: light; }
+  body { background: #fff; color: #111; font-family: system-ui, sans-serif; text-align: center; max-width: 32rem; margin: 20vh auto; padding: 0 1.5rem; line-height: 1.5; }
+</style>
 </head>
-<body class="antialiased selection:bg-[#1A1A1A] selection:text-[#FAF9F6] min-h-screen flex flex-col justify-between">
-
-    <!-- Minimal Top Navigation -->
-    <nav class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 py-4 md:px-12 flex justify-between items-center">
-        <a href="#" class="geometric-font text-xl md:text-2xl font-extrabold tracking-tighter flex items-center gap-2">
-            JAMES<span class="text-xs bg-[#1A1A1A] text-[#FAF9F6] px-2 py-0.5 rounded-full uppercase tracking-widest">Studio</span>
-        </a>
-    </nav>
-
-    <!-- Main Security Alert Content -->
-    <main class="flex-grow flex items-center justify-center px-6 py-20 text-center">
-        <div class="max-w-3xl mx-auto space-y-6 w-full">
-            <p class="animate-fade-up text-xs uppercase font-bold tracking-widest text-red-600">
-                Automated security alert
-            </p>
-
-            <h1 class="animate-fade-up delay-100 text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[0.9] text-[#1A1A1A]">
-                WE'LL BE BACK SOON.
-            </h1>
-
-            <p class="animate-fade-up delay-200 text-base md:text-lg text-neutral-600 max-w-md mx-auto leading-relaxed">
-                The <span class="font-semibold text-black">James Studio</span> website is temporarily offline because of a security breach, flagged by an automated security alert. The database has been paused, and the client, admin and developer portals will not respond. Need to reach us in the meantime?
-            </p>
-
-            <!-- Horizontal Action Cards -->
-            <div class="animate-fade-up delay-300 grid grid-cols-1 max-w-xs mx-auto gap-4 pt-6 text-left">
-                <!-- Email Card -->
-                <a href="mailto:hello@jamesstudio.uk"
-                   class="group bg-white border border-[#1A1A1A]/10 rounded-2xl p-6 hover:border-[#1A1A1A] transition-all duration-300 hover:shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-9 h-9 rounded-full bg-neutral-100 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                </svg>
-                            </div>
-                            <svg class="w-4 h-4 text-neutral-400 group-hover:text-[#1A1A1A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </div>
-                        <h2 class="text-base font-bold text-[#1A1A1A]">Email Us</h2>
-                        <p class="text-xs text-neutral-500 mt-1">hello@jamesstudio.uk</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <!-- Minimal Footer -->
-    <footer class="border-t border-[#1A1A1A]/10 py-6 px-6 md:px-12 bg-white">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p class="text-xs text-neutral-400">
-                &copy; <span id="year">2026</span> James Studio UK &middot; Manchester
-            </p>
-            <div class="flex items-center gap-5 text-xs text-neutral-500 font-medium">
-                <a href="https://github.com/jamesstudiowebdev" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">GitHub</a>
-                <a href="https://www.instagram.com/jamesstudiowebdev" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">Instagram</a>
-                <a href="https://www.tiktok.com/@jamesstudiowebdev" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">TikTok</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Set current copyright year
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+<body>
+  <p><strong>James Studio</strong></p>
+  <main>
+    <h1>Down for security maintenance</h1>
+    <p>We detected a security issue and have taken the website offline as a precaution while we investigate and fix it.</p>
+    <p>Pages and online features are unavailable during this time. Please don’t submit any information until the site is back.</p>
+    ${BACK_BY ? `<p>${BACK_BY}</p>` : ""}
+  </main>
+  <footer>Thank you for your patience.</footer>
 </body>
 </html>`;
 
-    return new Response(maintenancePage, {
-      status: 503,
-      headers: {
-        'Content-Type': 'text/html;charset=UTF-8',
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Retry-After': '3600',
-      },
-    });
-  }
+const FAVICON = /^\/assets\/favicon\.[^/]+$/i; // any /assets/favicon.*
 
-  // If maintenance mode is disabled, proceed normally
-  return context.next();
+export function onRequest(context) {
+  if (!MAINTENANCE_ON) return context.next();
+
+  // Let icon files through so the browser tab still shows the logo.
+  if (FAVICON.test(new URL(context.request.url).pathname)) return context.next();
+
+  return new Response(page, {
+    status: 503,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Retry-After": String(RETRY_AFTER_SECONDS),
+    },
+  });
 }
