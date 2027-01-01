@@ -1,7 +1,7 @@
 // James Studio maintenance page for Cloudflare Pages.
 // Place at functions/_middleware.js. To bring the site back, set MAINTENANCE_ON to false and redeploy.
 
-const MAINTENANCE_ON = true; // true shows this page, false shows your site
+const MAINTENANCE_ON = false; // true shows this page, false shows your site
 const BACK_BY = "We expect to be back on Sun 3 January 2027 at 10:35am GMT.";
 const RETRY_AFTER_SECONDS = 3600;
 
