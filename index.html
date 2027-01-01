@@ -1918,6 +1918,35 @@
             line-height: 1.5;
         }
 
+        .green-web-badge {
+            filter: grayscale(100%);
+            transition: filter 0.2s ease;
+        }
+
+        .green-web-badge:hover {
+            filter: none;
+        }
+
+        .ssl-labs-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid #D4D4D4;
+            border-radius: 6px;
+            color: #1A1A1A;
+            background: #FFFFFF;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ssl-labs-badge:hover {
+            background-color: #F5F5F5;
+            border-color: #A3A3A3;
+        }
+
     </style>
 </head>
 <body class="antialiased selection:bg-[#1A1A1A] selection:text-[#FAF9F6]">
@@ -2659,8 +2688,15 @@
                     <a href="https://admin.jamesstudio.uk" class="hover:underline py-2 px-2">Admin Services</a>
                 </div>
             </div>
-            <div class="mt-8">
-                <img src="https://app.greenweb.org/api/v3/greencheckimage/jamesstudio.uk?nocache=true" alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200px" height="95px">
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <img class="green-web-badge" src="https://app.greenweb.org/api/v3/greencheckimage/jamesstudio.uk?nocache=true" alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200px" height="95px">
+                <a class="ssl-labs-badge" href="https://www.ssllabs.com/ssltest/analyze.html?d=jamesstudio.uk" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3"></path>
+                    </svg>
+                    <span>SSL Grade: A <span>(verified via Qualys SSL Labs)</span></span>
+                </a>
             </div>
         </div>
     </footer>
